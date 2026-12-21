@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a number certifies a system &mdash; Suyash Mishra</title>
+<meta name="description" content="Three pieces of self-certifying mathematics, tested in layout, cryptography and interpretability, and the finding about misspecification that survived all three.">
+<meta property="og:title" content="When a number certifies a system">
+<meta property="og:description" content="Three pieces of self-certifying mathematics, tested in layout, cryptography and interpretability, and the finding about misspecification that survived all three.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap"><a href="index.html" class="home active">Home</a><a href="essay.html">The essay</a><a href="note.html">The note</a><a href="layout.html">Layout</a><a href="crypto.html">Cryptography</a><a href="interpretability.html">Interpretability</a><a href="evidence.html">All the numbers</a></div></nav>
+<div class="wrap">
+<header class="page">
+<p class="kicker">Research notes</p>
+<h1>When a number certifies a system</h1>
+<p class="deck">Three attempts to build mathematics that checks its own work &mdash; in page layout, in cryptography, and in model interpretability &mdash; and the one finding that survived all three.</p>
+<p class="byline">Suyash Mishra &middot; December 2026</p>
+</header>
+<main>
+
+<p>Over four days in December 2026 I built three pieces of mathematics, each designed to
+do something slightly unusual: not just produce an answer, but <strong>certify its own
+answer</strong> &mdash; emit a number saying how much to trust the output.</p>
+
+<p>One arranges elements on a page. One attacks a hard cryptographic problem. One decides
+which part of a neural network's input actually mattered. They share a construction, and
+the point of building all three was to find out whether that construction generalises.</p>
+
+<p>It did, in a way I did not expect and did not want.</p>
+
+<div class="cards">
+<div class="card"><span class="tag">Testbed one</span>
+<h4><a href="layout.html">Spectral Placement Geometry</a></h4>
+<p>Document layout as a spectral energy minimisation, with a sheaf-theoretic repair
+layer. +0.040 IoU on 10,370 held-out PubLayNet pages.</p></div>
+
+<div class="card"><span class="tag">Testbed two</span>
+<h4><a href="crypto.html">LPN and the honest negative</a></h4>
+<p>A working BKW-family attack with a correctness certificate, and the test that showed
+the "new" optimisation was not new.</p></div>
+
+<div class="card"><span class="tag">Testbed three</span>
+<h4><a href="interpretability.html">What counts as ground truth</a></h4>
+<p>27 attribution protocols on a transformer trained from scratch. The best one changes
+when you change the definition of "relevant".</p></div>
+</div>
+
+<h2>The finding</h2>
+
+<blockquote>A yardstick fails in two independent ways. Definitionally, when an arbitrary
+threshold inside it moves the result. By misspecification, when its assumptions about the
+data are wrong. Nearly all the attention goes to the first. The second does more
+damage.</blockquote>
+
+<p>This is not a new observation in statistics &mdash; it is the founding observation of
+robust statistics. What the three testbeds added was a <em>quantitative</em> version of it,
+and an uncomfortable corollary.</p>
+
+<p>The certificate in all three systems has the same form: a quadratic form in whitened
+residuals, with a &chi;<sup>2</sup> reference distribution. That gives a clean separation.
+A definitional change moves the <em>rank</em> of a projection, and the test re-derives its
+own reference &mdash; so it survives. A misspecification moves the <em>distribution</em> of
+the residuals, and nothing inside the test repairs it.</p>
+
+<p>The corollary is the part worth knowing:</p>
+
+<blockquote class="warn">The degrees of freedom <em>k</em> is simultaneously the test's
+detection power and its misspecification exposure. They are the same number. You cannot
+buy robustness by adding constraints.</blockquote>
+
+<p>Measured: under 5% contamination, the false-alarm rate of a nominal 5% test runs from
+0.182 at <em>k</em>=5 to <strong>1.000</strong> at <em>k</em>=1000. Every extra constraint
+that makes the test sharper also makes it more fragile.
+<a href="evidence.html">All the numbers are here.</a></p>
+
+<h2>Two corrections, on the record</h2>
+
+<div class="correction"><strong>Correction 1.</strong> The first version of this work claimed
+that derived yardsticks are robust. That is half true &mdash; they are robust to
+definitional changes only, and that is exactly the easy half.</div>
+
+<div class="correction"><strong>Correction 2.</strong> The second version explained the damage
+by "amount of averaging", arguing heavily-averaged statistics are safer. That is wrong, and
+the <em>k</em>-sweep above disproves it. The real account is about <em>which moment</em> the
+statistic depends on: a t-statistic sums values and rests on the second moment, which the
+CLT protects; a &chi;<sup>2</sup> sums squares and rests on the fourth, which nothing
+protects.</div>
+
+<p>Both are left visible rather than silently edited out. A piece of work arguing for honest
+reporting that quietly rewrote its own history would refute itself.</p>
+
+<h2>Read</h2>
+<p><a class="pdf" href="papers/essay.pdf">Essay (PDF, 9pp)</a>
+<a class="pdf" href="papers/combined.pdf">Note (PDF, 7pp)</a>
+<a class="pdf" href="papers/sheaf_lens_layout.pdf">Layout paper (PDF, 11pp)</a>
+<a class="pdf" href="papers/spectral_sheaf_lpn.pdf">LPN paper (PDF, 7pp)</a>
+<a class="pdf" href="papers/interp.pdf">Interpretability paper (PDF, 4pp)</a></p>
+
+<div class="panel"><h4>How this was made</h4>
+<p>Human and model, over four days, with the model doing the construction and the
+benchmarking and the human setting the direction and repeatedly asking for the negative
+result. Several of the findings here are things the model got wrong first and corrected
+after its own experiment contradicted it &mdash; the bias cascade, the interpretability
+ground truth, and the averaging claim above. That pattern is the honest description of how
+this kind of work now gets done.</p></div>
+
+</main>
+<footer>
+<p>Suyash Mishra &middot; research notes &middot; December 2026<br>
+Built with Claude (Anthropic). Every number on this site came from code that ran;
+the two claims that turned out wrong are marked as corrections rather than quietly replaced.</p>
+<p><a href="index.html">Index</a> &middot; <a href="evidence.html">All the numbers</a></p>
+</footer>
+</div>
+</body>
+</html>

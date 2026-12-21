@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectral Placement Geometry &mdash; layout as energy minimisation</title>
+<meta name="description" content="Layout repair via Bose-Einstein pricing, a Pauli-style selection rule and sheaf projection: +0.040 IoU on 10,370 held-out PubLayNet pages, with full ablations.">
+<meta property="og:title" content="Spectral Placement Geometry">
+<meta property="og:description" content="Layout repair via Bose-Einstein pricing, a Pauli-style selection rule and sheaf projection: +0.040 IoU on 10,370 held-out PubLayNet pages, with full ablations.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap"><a href="index.html" class="home">Home</a><a href="essay.html">The essay</a><a href="note.html">The note</a><a href="layout.html" class="active">Layout</a><a href="crypto.html">Cryptography</a><a href="interpretability.html">Interpretability</a><a href="evidence.html">All the numbers</a></div></nav>
+<div class="wrap">
+<header class="page">
+<p class="kicker">Testbed one</p>
+<h1>Spectral Placement Geometry</h1>
+<p class="deck">Document layout as a spectral energy minimisation with a sheaf repair layer, benchmarked on 10,370 held-out PubLayNet pages.</p>
+<p class="byline">Suyash Mishra &middot; December 2026</p>
+</header>
+<main>
+
+<p>The testbed: given a page whose elements have been perturbed, put them back. The
+benchmark is PubLayNet, the ICDAR-2021 competition test set, split into 1,000 development
+pages and <strong>10,370 held-out pages</strong> that were touched exactly once, at the end.</p>
+
+<h2>The construction</h2>
+
+<p>Each element is decomposed into <em>placed legs</em>: L, C, R for left, centre and right;
+T, M, B for top, middle and bottom; a width jet W and a gap leg G. Constraints act on legs
+rather than on raw coordinates, which turns "these two are left-aligned" from a geometric
+nuisance into a single equation.</p>
+
+<p>Groups of legs are priced by mean width,
+W_S(b) = max&nbsp;&phi;(b) &minus; min&nbsp;&phi;(b), smoothed by a Bose&ndash;Einstein grand
+potential whose derivative is the BE occupation number 1/(e^(r/h) &minus; 1). A
+<em>selection rule</em> with the form of the Pauli principle forbids two elements from
+sharing an x-line unless they are separated on y, and the reverse, implemented as a softplus
+barrier whose derivative is the Fermi&ndash;Dirac occupation.</p>
+
+<p>On top sits a <strong>cellular sheaf</strong> whose coboundary &delta; measures constraint
+disagreement. Repair is M-orthogonal projection onto ker&nbsp;&delta;, which satisfies the
+lens laws &mdash; GetPut, PutGet up to sheaf closure off a Lebesgue-null set, and PutPut
+along refinements.</p>
+
+<h2>Results, 10,370 held-out pages, &sigma; = 0.01</h2>
+
+<div class="tw"><table>
+<tr><th>Metric</th><th class="num">Perturbed</th><th class="num">Repaired</th><th class="num">Ground truth</th></tr>
+<tr><td>IoU</td><td class="num">0.662</td><td class="num ok">0.701</td><td class="num">&mdash;</td></tr>
+<tr><td>L1 error</td><td class="num">0.959</td><td class="num ok">0.690</td><td class="num">&mdash;</td></tr>
+<tr><td>Alignment</td><td class="num">0.283</td><td class="num ok">0.064</td><td class="num">&mdash;</td></tr>
+<tr><td>Overlap</td><td class="num">9.95</td><td class="num ok">0.02</td><td class="num">0.37</td></tr>
+<tr><td>Relation F1</td><td class="num">0.219</td><td class="num ok">0.876</td><td class="num">&mdash;</td></tr>
+</table></div>
+
+<p>The IoU gain is +0.040 with a 95% confidence interval of +0.039 to +0.040, and
+<strong>84% of pages improve</strong>. Runtime is 17.4 ms/page. Two obvious baselines
+&mdash; snapping to a grid, and minimising mean width directly &mdash; gained nothing at
+all, which is the result that made the rest worth pursuing.</p>
+
+<h2>Ablations</h2>
+
+<div class="tw"><table>
+<tr><th>Component removed</th><th class="num">&Delta; IoU</th><th>Note</th></tr>
+<tr><td>Exclusion (selection rule)</td><td class="num pk">&minus;0.0141</td><td>largest single contributor</td></tr>
+<tr><td>Fermionic barrier</td><td class="num pk">&minus;0.0120</td><td></td></tr>
+<tr><td>Rhythm detection</td><td class="num">&minus;0.0103</td><td></td></tr>
+<tr><td>Bose kernel &rarr; Gaussian</td><td class="num">&minus;0.0049</td><td><span class="pk">&minus;0.370 relation&nbsp;F1</span></td></tr>
+<tr><td>Width jet</td><td class="num">&minus;0.0004</td><td>negligible</td></tr>
+<tr><td>Log-circle folding</td><td class="num">0.0000</td><td>no effect at all</td></tr>
+</table></div>
+
+<p>Two of these are worth dwelling on. The Bose&rarr;Gaussian swap barely moves the boxes
+and destroys the structure &mdash; the occupation number's flat region near zero is what
+makes "same line" a stable category. And log-circle folding, one of the ideas the whole
+project started from, does <strong>nothing</strong>. It is reported here because it was
+tested, not because it worked.</p>
+
+<h2>The sheaf layer</h2>
+
+<p>Adding sheaf repair raised relation recall from 0.894 to 0.962 and cut Alignment to
+0.036, at a cost of precision falling from 0.858 to 0.839. IoU was unchanged. It is a
+structural repair, not an accuracy improvement, and it should be judged as one.</p>
+
+<h2>The certificate</h2>
+
+<p>The integrity statistic T = &#8214;b&#771; &minus; &Pi;b&#771;&#8214;&sup2;_M / &sigma;&sup2;
+is predicted to follow &chi;&sup2;_k with k = rank&nbsp;&delta;.</p>
+
+<div class="tw"><table>
+<tr><th>Quantity</th><th class="num">Predicted</th><th class="num">Measured</th></tr>
+<tr><td>Mean</td><td class="num">22</td><td class="num ok">22.13</td></tr>
+<tr><td>Variance</td><td class="num">44</td><td class="num ok">43.41</td></tr>
+<tr><td>KS test</td><td class="num">&mdash;</td><td class="num ok">p = 0.08</td></tr>
+<tr><td>False-alarm rate</td><td class="num">0.050</td><td class="num ok">0.049</td></tr>
+<tr><td>Power</td><td class="num">&mdash;</td><td class="num ok">within 0.006</td></tr>
+</table></div>
+
+<p>This is the exactness that the <a href="essay.html">essay</a> then takes apart: it holds
+precisely when the noise model is right, and degrades predictably when it is not.</p>
+
+<div class="correction"><strong>Reported honestly:</strong> the +0.550 relation-F1 margin
+quoted in the first write-up is the <em>peak</em> of a tolerance sweep that runs
++0.224 / +0.413 / +0.550 / +0.537 / +0.308 / +0.109 / +0.014 across tolerances from 0.0005
+to 0.05. The headline number was the best point on a curve. The certificate's false-alarm
+rate, by contrast, barely moves across the same sweep.</div>
+
+<p><a class="pdf" href="papers/sheaf_lens_layout.pdf">Full paper (PDF, 11pp)</a></p>
+
+</main>
+<footer>
+<p>Suyash Mishra &middot; research notes &middot; December 2026<br>
+Built with Claude (Anthropic). Every number on this site came from code that ran;
+the two claims that turned out wrong are marked as corrections rather than quietly replaced.</p>
+<p><a href="index.html">Index</a> &middot; <a href="evidence.html">All the numbers</a></p>
+</footer>
+</div>
+</body>
+</html>

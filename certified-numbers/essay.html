@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Better than what? &mdash; Suyash Mishra</title>
+<meta name="description" content="An essay on building certificates into mathematics: the spectral construction, the sheaf repair layer, and why detection power and misspecification exposure are the same quantity.">
+<meta property="og:title" content="Better than what?">
+<meta property="og:description" content="An essay on building certificates into mathematics: the spectral construction, the sheaf repair layer, and why detection power and misspecification exposure are the same quantity.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap"><a href="index.html" class="home">Home</a><a href="essay.html" class="active">The essay</a><a href="note.html">The note</a><a href="layout.html">Layout</a><a href="crypto.html">Cryptography</a><a href="interpretability.html">Interpretability</a><a href="evidence.html">All the numbers</a></div></nav>
+<div class="wrap">
+<header class="page">
+<p class="kicker">Essay</p>
+<h1>Better than what?</h1>
+<p class="deck">The motivation, the mathematical construction, why spectral representation is doing real work, and the identity that makes power and brittleness the same number.</p>
+<p class="byline">Suyash Mishra &middot; December 2026</p>
+</header>
+<main>
+
+<h2>The question underneath</h2>
+
+<p>Every automated system that places, decides or explains eventually faces the same
+question from the person relying on it: <em>how do I know this one is right?</em> Not on
+average. This one.</p>
+
+<p>Accuracy on a benchmark does not answer that. A model with 94% accuracy tells you
+nothing about the instance in front of you. What you want is a system that hands back its
+answer together with a number &mdash; a certificate &mdash; that says <em>this particular
+output is trustworthy to this degree</em>. And you want that number to mean something.</p>
+
+<p>That was the motivation. Build the certificate into the mathematics rather than bolting
+it on, then test honestly whether the certificate survives contact with reality.</p>
+
+<h2>The construction</h2>
+
+<p>Start with the object to be certified: a configuration <em>b</em> of continuous
+quantities. Box coordinates on a page. Bits of a secret. Feature attributions. The
+construction is the same.</p>
+
+<p><strong>Step one: legs.</strong> Decompose each element into <em>placed legs</em> &mdash;
+scalar read-outs that a constraint can act on. For a layout box this is
+L, C, R (left, centre, right), T, M, B (top, middle, bottom), a width jet W and a gap leg G.
+The point is that constraints are natural on legs and awkward on raw coordinates: "these
+two boxes are left-aligned" is one equation between legs and a mess between corners.</p>
+
+<p><strong>Step two: a spectral price.</strong> Rather than penalising deviation with a
+quadratic, price each group of legs by its <em>mean width</em>:</p>
+
+<div class="eq">W_S(b) = max &phi;(b) &minus; min &phi;(b)     over the legs &phi; in group S</div>
+
+<p>and smooth that maximum with a grand potential borrowed from Bose&ndash;Einstein
+statistics:</p>
+
+<div class="eq">&Phi;_B(d) = h &middot; log(1 &minus; e^(&minus;r/h))
+
+d&Phi;_B/dr = 1 / (e^(r/h) &minus; 1)        the BE occupation number</div>
+
+<p>This is where spectral representation stops being decorative. The occupation number is a
+soft-min with a specific shape: near-zero gaps are treated as <em>the same line</em> and
+cost nothing, and the cost rises steeply only once a gap is unambiguous. A Gaussian penalty
+cannot do this &mdash; it is smooth through zero, so it is always a little bit unhappy about
+a perfectly aligned pair and always a little bit tolerant of a clearly broken one. The
+ablation is blunt: replacing the Bose kernel with a Gaussian costs only 0.0049 IoU but
+<strong>0.370 relation-F1</strong>. It barely moves the boxes. It destroys the structure.</p>
+
+<p><strong>Step three: exclusion.</strong> Two elements may share an x-line only if they are
+separated on y, and the reverse. This is a selection rule with the form of the Pauli
+principle, implemented as a softplus barrier:</p>
+
+<div class="eq">sp(z) = h_F &middot; log(1 + e^(z/h_F))
+
+d(sp)/dz = 1 / (1 + e^(&minus;z/h_F))       the FD occupation number</div>
+
+<p>Removing it costs 0.0141 IoU &mdash; the largest single ablation in the system. Bosons
+make things agree; fermions stop them from collapsing onto each other. Both are needed, and
+they are the same mathematics with a sign flipped.</p>
+
+<h2>Where the certificate comes from</h2>
+
+<p>The legs plus the constraints form a <strong>cellular sheaf</strong>: a space of local
+data with restriction maps saying how neighbouring pieces must agree. Its coboundary
+&delta; measures disagreement, and the global sections &mdash; the configurations that are
+perfectly consistent &mdash; are exactly ker&nbsp;&delta;. Repair is then projection onto
+that kernel, and because the projection is M-orthogonal it obeys the lens laws (GetPut,
+PutGet up to sheaf closure off a null set, PutPut along refinements). Repair is lawful, not
+heuristic.</p>
+
+<p>And projection is what makes the certificate exact. Write the residual after repair,
+whiten it, and the arithmetic is forced:</p>
+
+<div class="eq">&xi; = M^(1/2) &eta; / &sigma;                 whitened noise
+P = M^(1/2) (I &minus; &Pi;) M^(&minus;1/2)       an orthogonal projection, rank k
+T = &#8214;P&xi;&#8214;&sup2;                      the integrity statistic
+
+If the model is right:  &xi; ~ N(0, I)   &rArr;   T ~ &chi;&sup2;_k   exactly.
+Under a stated departure:              T ~ &chi;&sup2;_k(&lambda;),  non-central.</div>
+
+<p>Measured on 10,370 held-out pages: mean 22.13 against a predicted 22, variance 43.41
+against 44, KS <em>p</em>=0.08, false-alarm rate 0.049 against a nominal 0.05, and predicted
+versus measured <em>power</em> agreeing to within 0.006. The certificate is not calibrated
+against data. It is derived, and the data agrees.</p>
+
+<h2>Why that derivation is also the weakness</h2>
+
+<p>Here is the whole argument in one line. Everything the certificate promises flows from
+<strong>&xi; ~ N(0, I)</strong>. So ask what each kind of change does to that.</p>
+
+<p>A <strong>definitional</strong> change &mdash; a different alignment tolerance, a
+different set of constraints, a different threshold &mdash; changes which constraints are
+in the sheaf. It therefore changes the <em>rank</em> of P. But P remains an orthogonal
+projection and &xi; remains N(0, I), so T is still exactly &chi;&sup2;, now with k'
+degrees of freedom. The test re-derives its own reference. Measured across a tenfold
+tolerance sweep, the false-alarm rate moved 0.045 / 0.057 / 0.057 / 0.047 &mdash; which is
+to say, it did not move.</p>
+
+<p>A <strong>misspecification</strong> changes &xi; itself, and nothing inside the test
+knows:</p>
+
+<div class="eq">scale error c   &rarr;  T ~ c&sup2; &middot; &chi;&sup2;_k
+wrong shape     &rarr;  Var(T) = k(&kappa; &minus; 1), not 2k      [&kappa; = fourth moment]
+dependence      &rarr;  T = &Sigma; &mu;_i &chi;&sup2;_1,  &mu;_i = eig(P &Sigma; P)</div>
+
+<p>At the layout certificate's typical rank k &asymp; 20, those formulas predict false-alarm
+rates of 0.107, 0.428 and 0.351 for heavy tails, contamination and a 20% scale error.
+Measured: 0.104, 0.410, 0.303. The damage is not a vague caution. It is calculable in
+advance.</p>
+
+<h2>The corollary nobody wants</h2>
+
+<p>The relative spread of &chi;&sup2;_k is &radic;(2/k). As k grows the reference
+distribution concentrates &mdash; which is exactly why a higher-rank test detects smaller
+departures. But concentration cuts both ways: a concentrated reference has no room to
+absorb a wrong assumption. Both effects are governed by the same k.</p>
+
+<div class="tw"><table>
+<tr><th>Misspecification</th><th class="num">k=5</th><th class="num">k=20</th><th class="num">k=50</th><th class="num">k=200</th><th class="num">k=1000</th></tr>
+<tr><td>Heavy tails (t&#8323;)</td><td class="num">0.074</td><td class="num">0.107</td><td class="num">0.133</td><td class="num">0.166</td><td class="num">0.203</td></tr>
+<tr><td>Scale error, 20%</td><td class="num">0.174</td><td class="num">0.351</td><td class="num">0.599</td><td class="num">0.976</td><td class="num pk">1.000</td></tr>
+<tr><td>5% contamination</td><td class="num">0.182</td><td class="num">0.428</td><td class="num">0.682</td><td class="num">0.979</td><td class="num pk">1.000</td></tr>
+</table></div>
+
+<p>A nominal 5% test, firing on every single clean case. The engineer's instinct &mdash;
+add more constraints, make the certificate stricter &mdash; makes this strictly worse.</p>
+
+<h2>Which moment, not how much averaging</h2>
+
+<p>I got this wrong once and the correction is the most useful thing here. My first
+explanation was that heavily-averaged statistics are robust because averaging washes out
+contamination. The table above kills that: these <em>are</em> averages, over up to a
+thousand terms, and they get worse with more.</p>
+
+<p>The real distinction is which moment the statistic rests on. A t-statistic is a sum of
+<em>values</em>, so its calibration depends on the second moment &mdash; finite under heavy
+tails, and the CLT does the rest. A &chi;&sup2; is a sum of <em>squares</em>, so it depends
+on the fourth: 3 for a Gaussian, <strong>infinite</strong> for t&#8323;, and 96.6 under 5%
+contamination at 5&times; scale. That single number is why the same data breaks one
+statistic and not the other.</p>
+
+<p>And the exception proves which thing matters. Dependence breaks both, because it violates
+not a moment condition but the independence the whole construction stands on. Measured on
+simulated returns: the t-statistic holds at 0.043 / 0.048 / 0.050 / 0.049 under heavy tails
+across sample sizes, and fails at <strong>0.151</strong> under AR(1) autocorrelation &mdash;
+and failed equally at every sample size, so no amount of data rescues it.</p>
+
+<h2>What the other two testbeds contributed</h2>
+
+<p>The <a href="crypto.html">LPN work</a> produced a working attack and a certificate that
+cleanly separates correct recoveries (z &lt; 2.5) from one-bit-off failures (z = 1390 to
+4132). It also produced the most valuable negative result of the four days. The "new"
+blocking optimisation I had derived turned out, when tested against a general per-step
+optimiser rather than against uniform blocking, to be matched almost everywhere &mdash; and
+in one case <em>beaten</em> by 0.4 bits. The gain had been measured against a strawman.
+Matsui had the core idea in 1993.</p>
+
+<p>The <a href="interpretability.html">interpretability work</a> attacked the same question
+from the other end. Across 27 attribution protocols on a transformer trained from scratch,
+the <em>identity of the best protocol changed</em> when the definition of "relevant" changed
+&mdash; over-inclusive, critical-pair, or counterfactually necessary. Mean AUC 0.717 versus
+best-fixed 0.936 under one definition; 0.848 versus 0.930 versus a consensus-best 0.957
+under another. The ranking is not a property of the methods. It is a property of the
+definition you brought.</p>
+
+<p>Three different fields, three different failure modes, one shape.</p>
+
+<h2>What to do about it</h2>
+
+<ol>
+<li><strong>Sweep the arbitrary constants.</strong> Every threshold, tolerance and cutoff.
+If a conclusion moves, report the range, not the best point. My own layout relation-F1
+margin ran +0.224 to +0.550 across a tolerance sweep &mdash; and the figure I had quoted
+first was, of course, the peak.</li>
+<li><strong>Ask which moment your statistic depends on.</strong> Sums of values rest on the
+second and the CLT will protect you. Sums of squares rest on the fourth and nothing will.
+Neither forgives dependence.</li>
+<li><strong>Treat degrees of freedom as a risk budget.</strong> Power and brittleness are
+the same number; choose k deliberately rather than maximising it.</li>
+<li><strong>Test the assumption, not just the output.</strong> A certificate that cannot
+fail on clean data has not been tested.</li>
+</ol>
+
+<h2>Better than what?</h2>
+
+<p>The honest summary is that the engineering worked and most of the mathematics was
+rediscovery. Residual testing is the general linear hypothesis test. The reliability
+decomposition is Spearman&ndash;Brown, from 1910. Sensitivity to contamination and dependence
+is the founding observation of robust statistics. The piling-up lemma is Matsui 1993.</p>
+
+<p>What is genuinely contributed is narrower and, I think, still worth having: a
+construction where the certificate is <em>derived rather than calibrated</em>, three
+independent demonstrations that it holds exactly when the model is right, and a
+quantitative map of precisely how it fails when the model is wrong &mdash; including the
+power-equals-brittleness identity, which I have not seen stated as a design constraint even
+though it follows in two lines.</p>
+
+<p>Most of the value of the four days was in the negative results. That should probably be
+the expected outcome more often than it is reported as one.</p>
+
+</main>
+<footer>
+<p>Suyash Mishra &middot; research notes &middot; December 2026<br>
+Built with Claude (Anthropic). Every number on this site came from code that ran;
+the two claims that turned out wrong are marked as corrections rather than quietly replaced.</p>
+<p><a href="index.html">Index</a> &middot; <a href="evidence.html">All the numbers</a></p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What counts as ground truth in attribution</title>
+<meta name="description" content="27 attribution protocols on a transformer trained from scratch: the best protocol changes when the definition of relevance changes.">
+<meta property="og:title" content="What counts as ground truth">
+<meta property="og:description" content="27 attribution protocols on a transformer trained from scratch: the best protocol changes when the definition of relevance changes.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap"><a href="index.html" class="home">Home</a><a href="essay.html">The essay</a><a href="note.html">The note</a><a href="layout.html">Layout</a><a href="crypto.html">Cryptography</a><a href="interpretability.html" class="active">Interpretability</a><a href="evidence.html">All the numbers</a></div></nav>
+<div class="wrap">
+<header class="page">
+<p class="kicker">Testbed three</p>
+<h1>What counts as ground truth</h1>
+<p class="deck">27 attribution protocols against a transformer trained from scratch, and the finding that the best one depends on how you define relevance.</p>
+<p class="byline">Suyash Mishra &middot; December 2026</p>
+</header>
+<main>
+
+<p>The question: when an attribution method says a feature mattered, how would you know it
+was right? This needs a task where ground truth is actually knowable, so the task was built
+rather than borrowed.</p>
+
+<h2>Setup</h2>
+
+<p>A synthetic retrieval task: 6 boxes &times; 4 coordinates, vocabulary 16, with a
+unique-match structure planted so that the correct answer depends on an identifiable subset
+of the input. The model is a 3-layer transformer, d=80, 4 heads, with factored box and
+coordinate embeddings and a per-box readout. It was trained from scratch and reaches
+<strong>100% accuracy</strong>.</p>
+
+<p>Against it: <strong>27 attribution protocols</strong> &mdash; 3 methods (occlusion,
+gradient&times;input, integrated gradients) &times; 3 baselines (zero, mean, resample)
+&times; 3 target metrics (logit, logit-difference, log-probability).</p>
+
+<h2>The mistake that became the finding</h2>
+
+<p>The first run counted all 6 queried-coordinate features as relevant. An ablation study
+showed that only about <strong>2.58</strong> of them are counterfactually necessary &mdash;
+removing the others changes nothing. The original ground truth was over-inclusive, and
+correcting it changed the answer.</p>
+
+<div class="tw"><table>
+<tr><th>Definition of "relevant"</th><th class="num">Mean AUC</th><th class="num">Best fixed</th><th class="num">Consensus</th></tr>
+<tr><td>Over-inclusive (6 features)</td><td class="num">0.717</td><td class="num">0.936</td><td class="num">0.867</td></tr>
+<tr><td>Critical pair (2 features)</td><td class="num">0.903</td><td class="num">0.999</td><td class="num">0.999</td></tr>
+<tr><td>Counterfactually necessary (2.58)</td><td class="num">0.848</td><td class="num">0.930</td><td class="num ok">0.957</td></tr>
+</table></div>
+
+<blockquote>The identity of the best protocol changes with the definition of relevance. The
+ranking is not a property of the attribution methods. It is a property of the definition you
+brought to them.</blockquote>
+
+<p>Under one definition a single fixed protocol wins; under another, the consensus across
+protocols wins. A paper reporting either in isolation would be reporting its own choice of
+ground truth, not a fact about attribution.</p>
+
+<h2>The reliability decomposition</h2>
+
+<p>Treating each protocol as a noisy measurement of a latent "true relevance" gives an
+inter-protocol reliability of &rho; = 0.553, and classical test theory then predicts how well
+a single protocol and an average of protocols should correlate with truth:</p>
+
+<div class="tw"><table>
+<tr><th></th><th class="num">Predicted</th><th class="num">Actual</th></tr>
+<tr><td>Single protocol</td><td class="num">0.741</td><td class="num">0.608</td></tr>
+<tr><td>Averaged protocols</td><td class="num">0.984</td><td class="num">0.806</td></tr>
+</table></div>
+
+<p>Both predictions are optimistic, and the gap is itself informative: it means the protocols
+share correlated error, so they are not independent measurements of the same quantity. The
+formula is Spearman&ndash;Brown, from 1910 &mdash; the contribution here is applying it to
+attribution and showing the shortfall, not the formula.</p>
+
+<h2>Why this belongs with the other two</h2>
+
+<p>The layout certificate fails when its noise model is wrong. The LPN speedup evaporates
+when the baseline is changed. The attribution ranking flips when the ground truth is
+redefined. In each case the headline number was stable and the thing underneath it was not.</p>
+
+<p>For interpretability specifically, the practical consequence is sharp: <strong>report the
+ground-truth definition as a primary result, not a methods-section detail</strong>, and sweep
+it the way you would sweep a hyperparameter.</p>
+
+<p><a class="pdf" href="papers/interp.pdf">Full paper (PDF, 4pp)</a></p>
+
+</main>
+<footer>
+<p>Suyash Mishra &middot; research notes &middot; December 2026<br>
+Built with Claude (Anthropic). Every number on this site came from code that ran;
+the two claims that turned out wrong are marked as corrections rather than quietly replaced.</p>
+<p><a href="index.html">Index</a> &middot; <a href="evidence.html">All the numbers</a></p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When to trust a number that certifies a system</title>
+<meta name="description" content="A yardstick fails definitionally and by misspecification. The second does more damage, and the damage is calculable from the fourth moment.">
+<meta property="og:title" content="When to trust a number that certifies a system">
+<meta property="og:description" content="A yardstick fails definitionally and by misspecification. The second does more damage, and the damage is calculable from the fourth moment.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap"><a href="index.html" class="home">Home</a><a href="essay.html">The essay</a><a href="note.html" class="active">The note</a><a href="layout.html">Layout</a><a href="crypto.html">Cryptography</a><a href="interpretability.html">Interpretability</a><a href="evidence.html">All the numbers</a></div></nav>
+<div class="wrap">
+<header class="page">
+<p class="kicker">Technical note</p>
+<h1>When to trust a number that certifies a system</h1>
+<p class="deck">The short version: two failure modes, the formal reason they differ, and a four-item checklist.</p>
+<p class="byline">Suyash Mishra &middot; December 2026</p>
+</header>
+<main>
+
+<p>This is the short version of the <a href="essay.html">essay</a>, written for a reader who
+wants the result and the evidence without the construction.</p>
+
+<h2>The claim</h2>
+
+<blockquote>A yardstick fails in two independent ways. Definitionally, when an arbitrary
+threshold moves the result. By misspecification, when its own assumptions about the data are
+wrong. Nearly all attention goes to the first; the second does more damage.</blockquote>
+
+<h2>Why, formally</h2>
+
+<p>The certificate is a quadratic form in whitened residuals,
+T = &#8214;P&xi;&#8214;&sup2;, with P an orthogonal projection of rank k and
+&xi; = M<sup>1/2</sup>&eta;/&sigma;. Correct specification gives &xi; ~ N(0, I) and
+therefore T ~ &chi;&sup2;_k exactly.</p>
+
+<p><strong>A definitional change moves only the rank.</strong> P stays a projection, &xi;
+stays N(0, I), so T ~ &chi;&sup2;_k'. The test re-derives its own reference. Measured
+false-alarm rate across a tenfold tolerance sweep: 0.045 / 0.057 / 0.057 / 0.047.</p>
+
+<p><strong>A misspecification moves the distribution of &xi;</strong>, and nothing inside
+the test repairs it:</p>
+
+<div class="eq">scale error c   &rarr;  T ~ c&sup2; &chi;&sup2;_k
+wrong shape     &rarr;  Var(T) = k(&kappa; &minus; 1), not 2k
+dependence      &rarr;  T = &Sigma; &mu;_i &chi;&sup2;_1,  &mu;_i = eig(P &Sigma; P)</div>
+
+<p>At k &asymp; 20 these predict 0.107 / 0.428 / 0.351 against measured
+0.104 / 0.410 / 0.303.</p>
+
+<h2>Which assumption bites, and why</h2>
+
+<p>It depends on which moment the statistic uses. A t-statistic sums <em>values</em> and
+rests on the second moment, which stays finite under heavy tails. A &chi;&sup2; sums
+<em>squares</em> and rests on the fourth: 3 for a Gaussian, infinite for t&#8323;, 96.6
+under 5% contamination at 5&times;.</p>
+
+<div class="tw"><table>
+<tr><th>&chi;&sup2; false alarms (nominal 0.05)</th><th class="num">k=5</th><th class="num">k=20</th><th class="num">k=200</th><th class="num">k=1000</th></tr>
+<tr><td>Heavy tails (t&#8323;)</td><td class="num">0.074</td><td class="num">0.107</td><td class="num">0.166</td><td class="num">0.203</td></tr>
+<tr><td>Scale error, 20%</td><td class="num">0.174</td><td class="num">0.351</td><td class="num">0.976</td><td class="num pk">1.000</td></tr>
+<tr><td>5% contamination</td><td class="num">0.182</td><td class="num">0.428</td><td class="num">0.979</td><td class="num pk">1.000</td></tr>
+</table></div>
+
+<blockquote class="warn">Power and brittleness are literally the same number. k sets both
+the detection power and the misspecification exposure, so adding constraints to sharpen a
+certificate also makes it more fragile.</blockquote>
+
+<p>Dependence is the exception that confirms the diagnosis: it breaks both statistics,
+because it violates independence rather than a moment condition. The t-statistic holds at
+~0.048 under heavy tails at every sample size and fails at 0.151 under AR(1) &mdash; and
+does not improve with more data.</p>
+
+<h2>Four tests in four fields</h2>
+
+<div class="tw"><table>
+<tr><th>Domain</th><th>What was tested</th><th class="num">Result</th></tr>
+<tr><td>Layout</td><td>&chi;&sup2; certificate, Gaussian</td><td class="num ok">0.049</td></tr>
+<tr><td>Layout</td><td>&chi;&sup2; certificate, contaminated</td><td class="num pk">0.410</td></tr>
+<tr><td>Genomics</td><td>FDR control, four settings</td><td class="num ok">0.045&ndash;0.057</td></tr>
+<tr><td>Finance</td><td>t-statistic, heavy tails / GARCH</td><td class="num ok">0.048&ndash;0.052</td></tr>
+<tr><td>Finance</td><td>t-statistic, AR(1)</td><td class="num pk">0.151</td></tr>
+</table></div>
+
+<h2>The checklist</h2>
+<ol>
+<li>Sweep every arbitrary constant and report the range, not the best point.</li>
+<li>Ask which moment your statistic depends on &mdash; second is protected, fourth is not,
+and neither forgives dependence.</li>
+<li>Treat degrees of freedom as a risk budget, not a free lunch.</li>
+<li>Test the certificate on clean data it should pass and dirty data it should fail.</li>
+</ol>
+
+<div class="correction"><strong>Corrections.</strong> Version 1 of this note claimed derived
+yardsticks are robust &mdash; half true, and the easy half. Version 2 explained the damage
+by "amount of averaging" &mdash; wrong, as the k-sweep above shows. Both are recorded here
+rather than silently replaced.</div>
+
+<h2>Not new</h2>
+<p>Residual testing is the general linear hypothesis test. The reliability formula is
+Spearman&ndash;Brown (1910). Sensitivity to contamination and dependence is the founding
+observation of robust statistics. Autocorrelation inflating t-statistics on returns is
+standard econometrics. What is contributed is the derived-not-calibrated construction, three
+independent exact-calibration demonstrations, and the power-equals-brittleness identity as a
+design constraint.</p>
+
+<p><a class="pdf" href="papers/combined.pdf">Download the note (PDF, 7pp)</a></p>
+
+</main>
+<footer>
+<p>Suyash Mishra &middot; research notes &middot; December 2026<br>
+Built with Claude (Anthropic). Every number on this site came from code that ran;
+the two claims that turned out wrong are marked as corrections rather than quietly replaced.</p>
+<p><a href="index.html">Index</a> &middot; <a href="evidence.html">All the numbers</a></p>
+</footer>
+</div>
+</body>
+</html>

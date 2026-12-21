@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All the numbers</title>
+<meta name="description" content="Complete measured results: layout benchmarks, ablations, moment analysis, four edge-case domains, definitional sweeps, LPN and interpretability.">
+<meta property="og:title" content="All the numbers">
+<meta property="og:description" content="Complete measured results: layout benchmarks, ablations, moment analysis, four edge-case domains, definitional sweeps, LPN and interpretability.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap"><a href="index.html" class="home">Home</a><a href="essay.html">The essay</a><a href="note.html">The note</a><a href="layout.html">Layout</a><a href="crypto.html">Cryptography</a><a href="interpretability.html">Interpretability</a><a href="evidence.html" class="active">All the numbers</a></div></nav>
+<div class="wrap">
+<header class="page">
+<p class="kicker">Appendix</p>
+<h1>All the numbers</h1>
+<p class="deck">Every measurement from the four days, including the runs that failed and the results that contradicted what had been claimed.</p>
+<p class="byline">Suyash Mishra &middot; December 2026</p>
+</header>
+<main>
+
+<p>Everything measured across the four days, including the runs that failed and the numbers
+that contradicted what I had claimed. Code and raw outputs are in the release archive.</p>
+
+<h2>Layout &mdash; 10,370 held-out pages</h2>
+<div class="tw"><table>
+<tr><th>Metric</th><th class="num">Perturbed</th><th class="num">Repaired</th></tr>
+<tr><td>IoU</td><td class="num">0.662</td><td class="num ok">0.701</td></tr>
+<tr><td>L1</td><td class="num">0.959</td><td class="num ok">0.690</td></tr>
+<tr><td>Alignment</td><td class="num">0.283</td><td class="num ok">0.064</td></tr>
+<tr><td>Overlap (GT 0.37)</td><td class="num">9.95</td><td class="num ok">0.02</td></tr>
+<tr><td>Relation F1</td><td class="num">0.219</td><td class="num ok">0.876</td></tr>
+</table></div>
+<p>+0.040 IoU, 95% CI [+0.039, +0.040], 84% of pages improve, 17.4 ms/page. Snap and
+mean-width baselines: no gain.</p>
+
+<h2>Ablations (&Delta; IoU)</h2>
+<div class="tw"><table>
+<tr><th>Component</th><th class="num">&Delta;</th></tr>
+<tr><td>Selection rule</td><td class="num">&minus;0.0141</td></tr>
+<tr><td>Fermionic barrier</td><td class="num">&minus;0.0120</td></tr>
+<tr><td>Rhythm</td><td class="num">&minus;0.0103</td></tr>
+<tr><td>Bose &rarr; Gaussian</td><td class="num">&minus;0.0049 (&minus;0.370 F1)</td></tr>
+<tr><td>Width jet</td><td class="num">&minus;0.0004</td></tr>
+<tr><td>Log-circle folding</td><td class="num">0.0000</td></tr>
+</table></div>
+
+<h2>&chi;&sup2; certificate exactness</h2>
+<p>Mean 22.13 vs 22 &middot; variance 43.41 vs 44 &middot; KS p = 0.08 &middot;
+FAR 0.049 &middot; power within 0.006 of prediction.</p>
+
+<h2>Edge case A &mdash; &chi;&sup2; under misspecification</h2>
+<div class="tw"><table>
+<tr><th>Noise</th><th class="num">False-alarm rate</th></tr>
+<tr><td>Gaussian (correct)</td><td class="num ok">0.049</td></tr>
+<tr><td>Heavy tails (t&#8323;)</td><td class="num">0.104</td></tr>
+<tr><td>Correlated</td><td class="num">0.080</td></tr>
+<tr><td>Scale off by 20%</td><td class="num pk">0.303</td></tr>
+<tr><td>5% contamination</td><td class="num pk">0.410</td></tr>
+</table></div>
+
+<h2>Moment analysis &mdash; &chi;&sup2; false alarms by rank k</h2>
+<div class="tw"><table>
+<tr><th>Misspecification</th><th class="num">5</th><th class="num">10</th><th class="num">20</th><th class="num">50</th><th class="num">200</th><th class="num">1000</th></tr>
+<tr><td>Heavy tails (t&#8323;)</td><td class="num">0.074</td><td class="num">0.090</td><td class="num">0.107</td><td class="num">0.133</td><td class="num">0.166</td><td class="num">0.203</td></tr>
+<tr><td>Scale &times;1.2</td><td class="num">0.174</td><td class="num">0.240</td><td class="num">0.351</td><td class="num">0.599</td><td class="num">0.976</td><td class="num pk">1.000</td></tr>
+<tr><td>5% contamination</td><td class="num">0.182</td><td class="num">0.280</td><td class="num">0.428</td><td class="num">0.682</td><td class="num">0.979</td><td class="num pk">1.000</td></tr>
+</table></div>
+<p>Fourth moments: Gaussian 3 &middot; t&#8323; infinite &middot; 5% contamination at
+5&times; = 96.6. At k &asymp; 20 the formulas predict 0.107 / 0.428 / 0.351 against the
+measured 0.104 / 0.410 / 0.303.</p>
+
+<h2>t-statistic by sample size (nominal 0.05)</h2>
+<div class="tw"><table>
+<tr><th>Noise</th><th class="num">T=30</th><th class="num">T=100</th><th class="num">T=500</th><th class="num">T=2000</th></tr>
+<tr><td>Heavy tails (t&#8323;)</td><td class="num ok">0.043</td><td class="num ok">0.048</td><td class="num ok">0.050</td><td class="num ok">0.049</td></tr>
+<tr><td>5% contamination</td><td class="num ok">0.038</td><td class="num ok">0.046</td><td class="num ok">0.050</td><td class="num ok">0.050</td></tr>
+<tr><td>AR(1) dependence</td><td class="num pk">0.145</td><td class="num pk">0.147</td><td class="num pk">0.153</td><td class="num pk">0.148</td></tr>
+</table></div>
+<p>More data does not fix dependence. That is the signature distinguishing a broken moment
+assumption from a broken independence assumption.</p>
+
+<h2>Edge case B &mdash; threshold-free layout comparison</h2>
+<p>IoU gain by page size: +0.0162 / +0.0309 / +0.0427 / +0.0499 &mdash; a 3&times; range.
+By &sigma;: +0.0225 / +0.0396 / +0.0352 &mdash; 1.8&times;. Compare relation-F1, which swings
+<strong>40&times;</strong> across its tolerance sweep. Threshold-free metrics are the stable
+ones.</p>
+
+<h2>Edge case C &mdash; genomics (FDR control)</h2>
+<p>FDR 0.057 / 0.051 / 0.049 / 0.045 across four settings; t-versus-Wilcoxon efficiency
+1.10 / 1.09 / 1.11 / 1.05&times;.</p>
+<div class="correction"><strong>First attempt was broken.</strong> The initial simulation
+produced only 5 discoveries, making its FDR = 0.000 meaningless. Rebuilt at NS=20,
+NTRUE=300. The broken version is recorded rather than dropped.</div>
+
+<h2>Edge case D &mdash; finance</h2>
+<div class="tw"><table>
+<tr><th>Process</th><th class="num">t-statistic FAR</th></tr>
+<tr><td>i.i.d.</td><td class="num ok">0.054</td></tr>
+<tr><td>Heavy tails (t&#8323;)</td><td class="num ok">0.048</td></tr>
+<tr><td>GARCH</td><td class="num ok">0.052</td></tr>
+<tr><td>AR(1)</td><td class="num pk">0.151</td></tr>
+</table></div>
+
+<h2>Definitional sweeps</h2>
+<p><strong>Layout relation-F1 margin</strong> across tolerance 0.0005&rarr;0.05:
++0.224 / +0.413 / <span class="pk">+0.550</span> / +0.537 / +0.308 / +0.109 / +0.014.
+The headline figure was the peak.</p>
+<p><strong>Layout certificate FAR</strong> across the same sweep:
+0.045 / 0.057 / 0.057 / 0.047. Stable.</p>
+<p><strong>LPN game savings</strong> across cost weight w = 0.25 / 0.5 / 1.0 / 2.0:
+1.707 / 0.582 / 0.371 / 0.331 bits.</p>
+
+<h2>LPN</h2>
+<p>Secrets k &le; 56 recovered in 0.7&ndash;7.1 s. Certificate: z &lt; 2.5 correct versus
+1,390&ndash;4,132 for one bit wrong. Hybrid solver: 12,000 samples versus 400,000
+(33&times;).</p>
+<p>Bias cascade, disjoint pairing &mdash; predicted 0.5625 / 0.3164 / 0.1001 / 0.0100,
+measured 0.5628 / 0.3170 / 0.1011 / 0.0089. Under LF1 the same prediction failed (0.609 vs
+0.5625) because of representative reuse.</p>
+<div class="correction"><strong>The negative result.</strong> The general per-step optimiser
+matched the two-parameter "equilibrium" nearly everywhere and beat it by 0.4 bits at k=100,
+&tau;=0.125. The ~1 bit saving was measured against uniform blocking, which is a strawman.</div>
+
+<h2>Interpretability</h2>
+<p>Inter-protocol reliability &rho; = 0.553. Spearman&ndash;Brown predicts 0.741 / 0.984;
+actual 0.608 / 0.806.</p>
+<div class="tw"><table>
+<tr><th>Ground truth</th><th class="num">Mean</th><th class="num">Best fixed</th><th class="num">Consensus</th></tr>
+<tr><td>Over-inclusive (6)</td><td class="num">0.717</td><td class="num">0.936</td><td class="num">0.867</td></tr>
+<tr><td>Critical pair (2)</td><td class="num">0.903</td><td class="num">0.999</td><td class="num">0.999</td></tr>
+<tr><td>Counterfactual (2.58)</td><td class="num">0.848</td><td class="num">0.930</td><td class="num ok">0.957</td></tr>
+</table></div>
+
+<h2>Bugs found and fixed during the work</h2>
+<ul>
+<li>Peel-and-recurse recovered wrong secrets (11, 9, 13 bits off) &mdash; parity was computed
+but never applied to labels, and solved columns were never cleared.</li>
+<li>Indexing errors in the game solver produced a nonsensical "+741 bits" saving before
+being fixed.</li>
+<li>The interpretability model initially failed to learn (19.6% against 16.7% chance) &mdash;
+a single CLS token attempting two-step retrieval. Fixed with factored embeddings.</li>
+<li>The k=1000 &chi;&sup2; simulation was killed for memory and had to be chunked.</li>
+</ul>
+
+</main>
+<footer>
+<p>Suyash Mishra &middot; research notes &middot; December 2026<br>
+Built with Claude (Anthropic). Every number on this site came from code that ran;
+the two claims that turned out wrong are marked as corrections rather than quietly replaced.</p>
+<p><a href="index.html">Index</a> &middot; <a href="evidence.html">All the numbers</a></p>
+</footer>
+</div>
+</body>
+</html>

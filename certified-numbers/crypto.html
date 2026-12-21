@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LPN and the honest negative result</title>
+<meta name="description" content="A spectral-sheaf attack on Learning Parity with Noise: a certificate that works, a bias cascade that corrected the theory, and a speedup that did not survive a fair baseline.">
+<meta property="og:title" content="LPN and the honest negative">
+<meta property="og:description" content="A spectral-sheaf attack on Learning Parity with Noise: a certificate that works, a bias cascade that corrected the theory, and a speedup that did not survive a fair baseline.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap"><a href="index.html" class="home">Home</a><a href="essay.html">The essay</a><a href="note.html">The note</a><a href="layout.html">Layout</a><a href="crypto.html" class="active">Cryptography</a><a href="interpretability.html">Interpretability</a><a href="evidence.html">All the numbers</a></div></nav>
+<div class="wrap">
+<header class="page">
+<p class="kicker">Testbed two</p>
+<h1>LPN and the honest negative</h1>
+<p class="deck">A working BKW-family attack with a correctness certificate &mdash; and the test that showed the new optimisation was not new.</p>
+<p class="byline">Suyash Mishra &middot; December 2026</p>
+</header>
+<main>
+
+<p>The target: Learning Parity with Noise, the hardness assumption under a family of
+lightweight cryptographic schemes. The question: does the same spectral-plus-sheaf
+construction transfer, and if it produces a speedup, is the speedup real?</p>
+
+<p>The answer to the second question is <strong>no</strong>, and establishing that cleanly
+was the most useful work in this part of the project.</p>
+
+<h2>What was built</h2>
+
+<p>A BKW-family attack with bit-packed LF1 reduction, a fast Walsh&ndash;Hadamard transform
+for block solving, and peel-and-recurse recovery. It works: secrets of up to k = 56 bits
+recovered in 0.7 to 7.1 seconds.</p>
+
+<p>The spectral connection is exact rather than analogical. Matsui's piling-up lemma is the
+convolution theorem on F&#8322;<sup>n</sup>; the bias &epsilon; is the order-1 Fourier
+coefficient; and one reduction step squares it, &epsilon;_(t+1) = &epsilon;_t&sup2;.</p>
+
+<h2>The certificate</h2>
+
+<p>A consistency z-score separates correct recoveries from near-misses with no overlap
+whatsoever:</p>
+
+<div class="tw"><table>
+<tr><th>Outcome</th><th class="num">z-score</th></tr>
+<tr><td>Correct recovery</td><td class="num ok">&lt; 2.5</td></tr>
+<tr><td>One bit wrong</td><td class="num pk">1,390 &ndash; 4,132</td></tr>
+</table></div>
+
+<p>Three orders of magnitude of separation. This is the part that worked, and it is the same
+idea as the layout certificate: a derived reference distribution, not a calibrated
+threshold.</p>
+
+<h2>A prediction that failed, and what it revealed</h2>
+
+<p>The theory says bias should square each round. Under the standard LF1 reduction it did
+not &mdash; measured 0.609 against a predicted 0.5625 at t=1. The diagnosis was that LF1
+reuses a representative sample, correlating the outputs.</p>
+
+<p>Implementing a disjoint-pairing reduction instead matched the theory almost exactly:</p>
+
+<div class="tw"><table>
+<tr><th>Round</th><th class="num">Predicted</th><th class="num">Measured</th></tr>
+<tr><td>t = 1</td><td class="num">0.5625</td><td class="num ok">0.5628</td></tr>
+<tr><td>t = 2</td><td class="num">0.3164</td><td class="num ok">0.3170</td></tr>
+<tr><td>t = 3</td><td class="num">0.1001</td><td class="num ok">0.1011</td></tr>
+<tr><td>t = 4</td><td class="num">0.0100</td><td class="num ok">0.0089</td></tr>
+</table></div>
+
+<p>Note the direction of the finding: LF1's <em>slower</em> bias decay is an advantage to
+the attacker, not a bug. It is reported that way.</p>
+
+<h2>The negative result</h2>
+
+<p>A game-theoretic blocking schedule &mdash; treating the choice of block sizes as a
+potential game whose global minimiser is a pure Nash equilibrium &mdash; appeared to save
+about 1 bit of work over uniform blocking.</p>
+
+<p>The decisive test was to compare it not against uniform blocking but against a
+<strong>general per-step optimiser</strong> with no two-parameter restriction. Result: the
+general optimiser matched the "equilibrium" in nearly every configuration, and in one
+(k=100, &tau;=0.125) <strong>beat it by 0.4 bits</strong>.</p>
+
+<blockquote class="warn">The gain was measured against a strawman. Uniform blocking is not
+what a competent attacker does, so beating it is not evidence of anything.</blockquote>
+
+<p>And the apparent saving is itself threshold-dependent, running
+1.707 / 0.582 / 0.371 / 0.331 bits as the cost weight w moves across 0.25 / 0.5 / 1.0 / 2.0
+&mdash; a fivefold range driven entirely by a parameter choice.</p>
+
+<h2>Prior art the result collides with</h2>
+<ul>
+<li><strong>Matsui (1993)</strong> &mdash; the piling-up lemma, i.e. the spectral core.</li>
+<li><strong>Bogos&ndash;Vaudenay (2016)</strong> &mdash; optimisation of BKW reduction chains
+as a graph-path problem, which subsumes the blocking schedule.</li>
+<li><strong>Guo&ndash;Johansson&ndash;L&ouml;ndahl (2014)</strong> &mdash; covering codes,
+which is the hybrid solver.</li>
+</ul>
+
+<p>What survives: the certificate is genuinely useful and, as far as I can tell, not standard
+in this literature. The hybrid solver needed 12,000 samples against 400,000 &mdash; a 33&times;
+reduction &mdash; which is a real engineering result. The <em>algorithmic</em> novelty claim
+does not survive, and should not.</p>
+
+<p><a class="pdf" href="papers/spectral_sheaf_lpn.pdf">Full paper (PDF, 7pp)</a></p>
+
+</main>
+<footer>
+<p>Suyash Mishra &middot; research notes &middot; December 2026<br>
+Built with Claude (Anthropic). Every number on this site came from code that ran;
+the two claims that turned out wrong are marked as corrections rather than quietly replaced.</p>
+<p><a href="index.html">Index</a> &middot; <a href="evidence.html">All the numbers</a></p>
+</footer>
+</div>
+</body>
+</html>
