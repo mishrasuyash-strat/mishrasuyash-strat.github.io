@@ -1,0 +1,1396 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  10.5pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{lineno}
+\linenumbers
+\renewcommand{\linenumberfont}{\normalfont\tiny\color{gray}}
+\usepackage{booktabs}
+\renewcommand{\arraystretch}{1.25}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Six tests of the randomness frame: constructs, plans and first results},
+  pdfauthor={Suyash Mishra},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Six tests of the randomness frame: constructs, plans
+and first results}
+\author{Suyash Mishra}
+\date{20 December 2026. Draft for comments, prepared with
+Claude.}
+
+\begin{document}
+\maketitle
+
+\hypertarget{where-the-six-tests-landed}{%
+\section{Where the six tests
+landed}\label{where-the-six-tests-landed}}
+
+The essay ended with six hypotheses. This document takes
+each one in turn: the mathematics it needs, a test on data
+that anyone can obtain, and a verdict. Two of the six
+survive in a sharper form, two need a revision that the data
+forced, and two cannot be decided yet. One of them, the
+first, was wrong as I originally wrote it, and the
+correction turned out to be the most useful result here.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0714}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2143}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3214}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hypothesis, as it now stands
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Open data used
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What came out
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verdict
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & How conjunctive a disease is on the risk scale is set by
+how rare and how familial it is & Family recurrence risks
+from Sweden, Taiwan and the Nordic twin registries & The
+``each risk factor adds'' law is rejected for schizophrenia
+and bipolar disorder (3 of 5 comparisons more than 2
+standard errors off); a multiplicative law fits 6 of 7
+registry comparisons & \textbf{Go}, in the revised form \\
+2 & Genetic support helps more when the direction of effect
+is coherent & 13,030 target--indication pairs joined to
+2,125 genes with labelled drug direction & Published work
+reports 3.8-fold for two-directional evidence against
+2.1-fold for one-directional. My gene-level proxy shows no
+difference: ratio 0.95 (0.70 to 1.27) & \textbf{Revise}:
+test at the level of the pair, not the gene \\
+3 & Flexible models gain only where there is weight above
+order 2 & Benchmark of 7 perturbation models; 10 complete
+protein landscapes; a 6,216-pair fitness map & All 7 models
+are worse than the additive baseline at the median. On
+proteins, the learner's gain tracks the measured weight
+above order 2 (rank correlation 0.68, p = 0.03) &
+\textbf{Go}, with a new quantity: the data horizon \\
+4 & A two-hit mechanism shows up as a single-variant signal
+in a founder population & 20 recessive associations from
+FinnGen & My simple law predicts that an additive scan
+misses 19 of 20. The paper reports 13. The law is right for
+small effects and wrong for highly penetrant ones &
+\textbf{Revise}: corrected criterion given, one table away
+from a clean test \\
+5 & The gap between family and variant heritability grows
+with the disease's order & 6 diseases with both estimates &
+Rank correlation 0.81, p = 0.05, on six points &
+\textbf{Wait}: suggestive, needs about 29 diseases \\
+6 & A self-improving model's gains transfer to biology in
+proportion to the low-order share of the task & No
+longitudinal data exists & Measured instead how much data
+free-form learning needs: nothing is learned below 5\%
+coverage of pair space; a three-parameter structural rule
+reaches correlation 0.46 at 1\% & \textbf{Wait}: measurement
+defined, first curve drawn \\
+\end{longtable}
+
+Everything below was computed in this session from public
+repositories and published tables. Nothing has been reviewed
+by a geneticist, a statistician or a drug developer, and the
+last two sections say what each of them should look at
+first.
+
+\hypertarget{the-foundation-and-the-mathematics-added-for-these-tests}{%
+\section{The foundation, and the mathematics added for these
+tests}\label{the-foundation-and-the-mathematics-added-for-these-tests}}
+
+The note this builds on makes one move. Any outcome that
+depends on many factors can be split into parts by how many
+factors act together: order 1 is what each factor does
+alone, order 2 is what pairs do beyond that, and so on. The
+share of the outcome's variation at each order is its
+\emph{order spectrum}, and the average order, weighted by
+those shares, is its \emph{mean order}. An observer who can
+only see up to order \(k\) finds everything above \(k\)
+indistinguishable from chance. The note also proved that the
+spectrum depends on the population it is measured in, and
+gave certificates (Theorems A to F) for when higher orders
+can be ruled out.
+
+The six hypotheses needed that machinery in forms the note
+did not have. Five pieces were added.
+
+\textbf{Relatives measure the spectrum.} Take two relatives
+who share a fraction \(\rho\) of their inherited factors: 1
+for identical twins, 1/2 for siblings or parent and child,
+1/4 for half-siblings or grandparents. If \(K\) is the
+disease's frequency and \(\lambda_\rho\) is how many times
+more often the relative of a patient is affected, then
+\[K^2(\lambda_\rho-1)=W_1\rho+W_2\rho^2+W_3\rho^3+\dots\]
+where \(W_j\) is the weight of the risk at order \(j\). Each
+step away in the family tree halves the first-order part,
+quarters the second-order part, and cuts order \(j\) by
+\(2^j\). So a set of recurrence risks across kinds of
+relatives is a direct reading of the order spectrum of
+inherited risk. The formula is the classical covariance
+between relatives from quantitative genetics, and Risch used
+its consequence for recurrence risks in 1990. What is added
+here is the reading: \(\rho\) plays exactly the role of the
+noise parameter in the note's order field.
+
+\textbf{Three laws to tell apart.} If risk is purely
+first-order, the excess risk \(\lambda-1\) halves with each
+step. If risk is a product of many small factors, the note's
+product law (Proposition 9) gives, in the limit of many
+factors, weights that follow a Poisson distribution with one
+parameter \(\Theta\), and then
+\(\lambda_\rho=e^{\Theta\rho}\): the \emph{logarithm} of the
+recurrence risk halves, which is a much faster fall.
+Epidemiologists know this as the log-normal relative-risk
+model; \(\Theta\) is the variance of log risk. If disease is
+a threshold \(t\) on a bell-shaped liability with
+heritability \(h^2\), the weights are
+\[W_j=\frac{h^{2j}\,\varphi(t)^2\,\mathrm{He}_{j-1}(t)^2}{j!},\]
+and the mean order has a simple closed form:
+\[M=\frac{h^2\,\varphi_2(t,t;h^2)}{\Pr(\text{both identical twins affected})-K^2}.\]
+
+\textbf{A burden law for continuous scores.} Theorem A said
+that for an all-or-nothing mechanism the mean order equals
+the difference in the number of risk factors carried by
+cases and by controls. For a risk \(r(z)\) that varies
+smoothly with a bell-shaped score \(z\), the corresponding
+statement is
+\[M=\frac{\mathbb{E}\,[r'(z)^2]}{\mathrm{Var}\,[r(z)]}\ \ge 1 ,\]
+with equality only when risk is a straight line in the
+score. For the multiplicative law it becomes
+\(M=\Theta/(1-e^{-\Theta})\), where \(\Theta\) is the square
+of the distance, in standard deviations, by which cases sit
+above the population.
+
+\textbf{An order budget and a bound that needs no model.}
+Under the multiplicative law \(\Theta\) simply adds across
+independent parts of risk, so the part captured by today's
+measured variants and the part still unmeasured can be
+compared in the same unit. And for any risk function at all,
+\[M\ \ge\ \log_2\frac{\lambda_{\text{identical twin}}-1}{\lambda_{\text{first degree}}-1}.\]
+
+\textbf{A two-hit share.} For a mechanism that needs both
+copies of a gene hit, at allele frequency \(p\), a standard
+one-variant-at-a-time scan captures the share \(2p/(1+p)\)
+of the signal. This is Proposition 9 with two factors.
+
+Each piece was checked numerically before use.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5652}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.4348}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Check
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Result
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Threshold weights sum to the twin covariance (12
+combinations of \(K\) and \(h^2\)) & ratio 1.000000 in all
+12 \\
+Closed-form mean order against the slope formula & 1.37235
+vs 1.37235; 2.86063 vs 2.86063; 3.25501 vs 3.25501 \\
+Multiplicative risk over 60 simulated genes: recurrence for
+twins, parent--child, siblings, half-siblings & simulated
+2.952, 1.712, 1.722, 1.314; law 2.949, 1.717, 1.719,
+1.311 \\
+Model-free bound against exact mean order (4 cases) & bound
+1.26, 2.26, 2.33, 2.97; exact 1.37, 2.86, 2.76, 3.54 \\
+Two-hit share, simulation against \(2p/(1+p)\), small
+effects & at \(p\) = 0.05, 0.2, 0.5, 0.8: 0.088 vs 0.095;
+0.323 vs 0.333; 0.663 vs 0.667; 0.885 vs 0.889 \\
+My recomputation of liability heritability for 17 diseases
+against a published table & agrees to two decimals for all
+17 \\
+\end{longtable}
+
+Two further ideas, a coherence index for drug targets and a
+data horizon for learners, are introduced where they are
+used, under hypotheses 2 and 3.
+
+\hypertarget{hypothesis-1-how-conjunctive-is-a-disease}{%
+\section{Hypothesis 1: how conjunctive is a
+disease?}\label{hypothesis-1-how-conjunctive-is-a-disease}}
+
+\textbf{What I claimed, and why it was wrong.} The essay
+said that for most common diseases, cases carry at most one
+more rare risk variant in a pathway than controls do, and
+that a gap above two would mark a multi-hit disease. Working
+through the mathematics showed two faults. When rare
+variants are so sparse that most people carry none, the gap
+cannot exceed one whatever the mechanism, so the test cannot
+fail. And Theorem F says a gap in counts certifies the
+\emph{highest} order present, not the average. The
+hypothesis as written is withdrawn.
+
+\textbf{The question underneath it.} What I wanted to know
+is whether a disease is closer to ``each risk factor adds a
+little'' or to ``many things must go wrong together''. On
+the scale of risk itself, that is the mean order \(M\) of
+inherited risk, and the mathematics above says how to read
+it from families.
+
+\textbf{Objective.} Decide, from published recurrence risks,
+which law inherited risk follows: first-order (excess risk
+halves per step of relatedness), multiplicative (log risk
+halves), or threshold.
+
+\textbf{Plan.} Take the recurrence risk in the closer class
+of relatives, predict the more distant class under each law,
+and compare with what was observed, counting the uncertainty
+of both. A z-score beyond about 2 means the law misses.
+
+\textbf{What the data say.} National registers give the
+cleanest comparison, from relatedness 1/2 to 1/4.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1364}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1364}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1364}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Predicting the distant class from the close one
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Observed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+First-order
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Multiplicative
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Threshold
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Schizophrenia, Sweden: full siblings 9.0 \(\to\) paternal
+half-siblings & 2.7 & 5.0 (z +3.4) & 3.0 (+0.6) & 3.4
+(+1.3) \\
+Schizophrenia, Sweden: full siblings \(\to\) maternal
+half-siblings & 3.6 & 5.0 (+1.4) & 3.0 (\(-0.8\)) & 3.4
+(\(-0.3\)) \\
+Bipolar disorder, Sweden: full siblings 7.9 \(\to\) paternal
+half-siblings & 2.4 & 4.5 (+2.2) & 2.8 (+0.6) & 3.1
+(+1.0) \\
+Bipolar disorder, Sweden: full siblings \(\to\) maternal
+half-siblings & 4.5 & 4.5 (0.0) & 2.8 (\(-1.8\)) & 3.1
+(\(-1.4\)) \\
+Schizophrenia, Taiwan: first-degree 6.3 \(\to\)
+second-degree & 2.4 & 3.7 (+3.2) & 2.5 (+0.2) & 2.7
+(+0.9) \\
+Gout, Taiwan, women: first-degree 1.97 \(\to\) second-degree
+& 1.40 & 1.48 (+2.9) & 1.40 (+0.1) & 1.43 (+0.9) \\
+Gout, Taiwan, men: first-degree 1.91 \(\to\) second-degree &
+1.27 & 1.46 (+8.3) & 1.38 (+5.2) & 1.41 (+6.5) \\
+\end{longtable}
+
+The first-order law is within two standard errors in 2 of 7
+comparisons, the multiplicative law in 6 of 7, the threshold
+law in 6 of 7. Paternal half-siblings are the sharpest test
+because they rarely share a household: for both psychiatric
+disorders the first-order law overshoots by a factor near
+two and the multiplicative law lands inside the interval.
+Gout in men defeats all three laws. There a spouse's risk
+ratio is 1.66, so much of what first-degree relatives share
+is the household, and family data cannot be read as
+inherited order at all. That case is the control: it shows
+what the method looks like when its assumption fails.
+
+Taiwan's twins point the same way. In all five diseases with
+data the twin risk ratio exceeds the ceiling that a
+first-order law allows (twice the sibling ratio minus one),
+whatever the mix of identical and fraternal pairs:
+schizophrenia 38 against a ceiling of 16, lupus 316 against
+46, type 1 diabetes 554 against 82, Sjögren's syndrome 662
+against 37, gout 8.0 against 4.2. Zygosity is unknown in
+that register and twins share more environment than
+siblings, so I treat this as supporting evidence only.
+
+For thirteen cancers in Nordic twins, where zygosity is
+known, the picture reverses: the first-order law is within
+two standard errors for all 13, the threshold law for 12,
+the multiplicative law for 11. That is what the theory
+expects. These cancers are common and weakly familial, their
+order parameter is small, and at small \(\Theta\) the three
+laws nearly coincide. Lung cancer is the one clear miss for
+the multiplicative law (identical-twin ratio 5.5 observed,
+17.5 predicted), and it is the cancer where shared exposure
+is best documented.
+
+\textbf{The order map.} Applying the threshold law to a
+published table of 17 diseases gives each a place.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2903}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1290}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1290}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1613}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1613}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1290}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Disease
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Frequency
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sibling risk ratio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+First-order share of inherited risk
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Share above order 2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mean order
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Unipolar depression & 10\% & 1.7 & 0.74 & 0.02 & 1.3 \\
+Breast cancer & 3.6\% & 2.5 & 0.53 & 0.10 & 1.6 \\
+Coronary artery disease & 5.6\% & 3.2 & 0.45 & 0.14 & 1.9 \\
+Type 2 diabetes & 3\% & 3.5 & 0.40 & 0.18 & 1.9 \\
+Schizophrenia & 0.85\% & 8.6 & 0.15 & 0.51 & 2.8 \\
+Type 1 diabetes & 0.54\% & 13.7 & 0.09 & 0.66 & 3.5 \\
+Crohn's disease & 0.1\% & 26 & 0.04 & 0.82 & 3.8 \\
+Systemic lupus & 0.03\% & 30 & 0.03 & 0.86 & 3.9 \\
+\end{longtable}
+
+The multiplicative law gives higher values for the rare
+diseases (4.4 for schizophrenia against 2.8 here); the truth
+lies between, and the two should be quoted as a range.
+
+\textbf{What it means.} A rare, strongly familial disease is
+conjunctive on the scale of risk: half or more of its
+inherited variation sits above order 2. Yet the same disease
+is close to additive on the logarithmic scale. Order is a
+property of the pair of mechanism and observer, and the
+choice of scale is the observer's most powerful move. The
+order budget makes this practical. With the variants known
+in 2014, the measured part of schizophrenia risk had
+\(\Theta\) = 0.12 of a total 4.35, a mean order of 1.06:
+almost perfectly first-order. The whole inherited risk has a
+mean order between 2.8 and 4.4. What is measured today looks
+additive because so little of it is measured.
+
+\textbf{Verdict: go, in the revised form.} The first-order
+law is rejected where the theory says it should be and
+survives where the theory says the data cannot tell. None of
+this is new biology: Risch reached the same conclusion for
+schizophrenia in 1990 with older data. What is new is the
+unit, a mean order per disease, and the budget.
+
+\textbf{What an expert should check.} Whether a register
+with known zygosity, half-siblings and cousins together
+gives the same shape; how much of the sibling excess over
+parents and children (ratios of 1.3 to 2.5 in six of seven
+datasets) is two-hit inheritance and how much is shared
+childhood; and whether adjusting for age at onset moves the
+ratios.
+
+\hypertarget{hypothesis-2-does-a-coherent-direction-of-effect-predict-clinical-success}{%
+\section{Hypothesis 2: does a coherent direction of effect
+predict clinical
+success?}\label{hypothesis-2-does-a-coherent-direction-of-effect-predict-clinical-success}}
+
+\textbf{The claim.} Among drug targets that human genetics
+supports, those where every line of evidence pushes the
+disease the same way should succeed more often than those
+where the evidence is mixed.
+
+\textbf{The mathematics.} A drug moves one factor, the
+target's activity, in one direction. Proposition 8 of the
+note says the average effect of doing so across a population
+is exactly the first-order coefficient of that factor.
+Theorem C adds that the weight hidden above first order is
+bounded by the \emph{opposing mass}: the share of people, or
+of biological contexts, in whom moving the target the same
+way pushes risk the other way. Put together, they give a
+simple quantity. Let \(b^+\) be the share of contexts in
+which raising the target raises risk and \(b^-\) the share
+in which it lowers risk. The \textbf{coherence index} is
+\[c=\frac{|b^+-b^-|}{b^++b^-},\] and the effect a trial sees
+is \(c\) times the effect in the favourable contexts. At
+\(c=1\) every patient moves the same way and the trial
+measures the full effect. At \(c=0.5\) a quarter of the
+affected contexts move the wrong way, the average effect is
+halved, and a trial needs four times the patients for the
+same power. Genetics can estimate \(c\) before any drug
+exists: it is the sign agreement, across the gene's
+variants, between what each variant does to the gene and
+what it does to the disease. A gene whose loss-of-function
+variants protect and whose gain-of-function variants harm
+has \(c\) near 1 by construction.
+
+\textbf{Objective.} Find out whether targets with a coherent
+direction gain more from genetic support than targets
+without one.
+
+\textbf{Plan.} First read what has been published. Then run
+the best test the open data allow: join the clinical
+outcomes of target--indication pairs (Minikel and
+colleagues, 2024) to labelled drug mechanisms (Chen and
+colleagues, 2025), class each gene by whether its drugs only
+inhibit, only activate, or do both, and compare how much
+genetic support raises the chance of approval in each class.
+
+\textbf{What is already known.} Estrada and colleagues
+(2021) studied 98 genes in which gain- and loss-of-function
+mutations have opposite effects on a trait. Drugs against
+those genes were 3.8 times more likely to be approved,
+against 2.1 times for genes with one-directional Mendelian
+evidence and 1.1 times for genome-wide association support
+in their data. That is the hypothesis in its strongest form,
+already observed: evidence that pins the direction from both
+sides nearly doubles the advantage of evidence from one
+side. Chen and colleagues showed that the direction a drug
+should take can be predicted from genetics at the level of
+the gene (area under the curve 0.85) but only weakly at the
+level of gene and disease (0.59), and that 404 of 2,553
+drugged genes, 15.8\%, have both activating and inhibiting
+drugs.
+
+\textbf{What my test found.} My simplified rebuild of the
+Minikel analysis gives a relative success of 2.15 (1.87 to
+2.48) for genetically supported pairs, against the paper's
+2.6, so the levels below should be read against each other
+and not against the paper.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3030}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1212}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1212}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2424}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2121}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Target class
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pairs in the clinic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+With genetic support
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Chance of approval from phase I, supported / unsupported
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Relative success
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Drugs act in one direction only & 6,788 & 321 & 0.41 / 0.21
+& 1.93 (1.51 to 2.41) \\
+Drugs act in both directions & 4,687 & 251 & 0.56 / 0.27 &
+2.03 (1.68 to 2.47) \\
+Ratio, one direction against both & & & & 0.95 (0.70 to
+1.27) \\
+\end{longtable}
+
+There is no difference. Restricting the labels to drugs that
+reached the clinic gives 1.01 (0.76 to 1.38). Support from
+both Mendelian and common-variant evidence (51 pairs) does
+no better than Mendelian evidence alone: 3.3 against 3.3.
+
+\textbf{Why the null is not a refutation.} The class is a
+property of the gene, and coherence is a property of the
+gene in a disease. A receptor with agonists for one
+condition and antagonists for another is coherent within
+each. Targets drugged in both directions are also the most
+thoroughly drugged families in pharmacology, and their
+baseline success is higher (0.27 against 0.21), which works
+against the hypothesis for reasons unrelated to it. The
+proxy is too blunt; the published two-directional result is
+the better evidence.
+
+\textbf{Verdict: revise.} State the hypothesis at the level
+of the pair and test it with \(c\) estimated per gene and
+disease. The open data make this feasible: there are 668
+supported pairs in the clinic, and if concordant direction
+multiplied the chance of approval by 1.3, a study that could
+label direction for each would detect it with 80 to 90\%
+power on a simple calculation that ignores clustering by
+gene.
+
+\textbf{What an expert should check.} Whether direction can
+be labelled for a few hundred supported pairs from allelic
+series; whether the 3.8-fold figure survives outside targets
+with an approved biomarker, a limit its authors state; and
+whether my rebuilt success ratio falls short of the
+published one because of my filters or for a reason that
+matters.
+
+\hypertarget{hypothesis-3-where-do-flexible-models-beat-simple-ones}{%
+\section{Hypothesis 3: where do flexible models beat simple
+ones?}\label{hypothesis-3-where-do-flexible-models-beat-simple-ones}}
+
+\textbf{The claim.} A deep model of perturbations can beat
+an additive baseline only where the data carry weight above
+order 2 once the measurement scale is corrected, and its
+advantage is limited by that weight.
+
+\textbf{The mathematics.} Two quantities decide the matter.
+The first is the spectrum itself: a model cannot gain more
+than the weight the baseline leaves on the table. The second
+is new here. A learner that assumes nothing about structure
+can estimate an order-\(j\) interaction only from examples
+of that combination, and with \(k\) factors there are
+\(\binom{k}{j}\) combinations. Call the share of them that
+were actually measured the \emph{coverage} at order \(j\).
+The \textbf{data horizon} is the coverage below which a
+free-form learner's predictions for unmeasured combinations
+are no better than assuming no interaction. Below the
+horizon, only structure can help: a scale correction, or a
+heredity rule of the kind in Theorem D, under which
+interactions concentrate among factors with strong single
+effects.
+
+\textbf{Objective.} Test the claim three ways: on a
+published benchmark where models lose, on complete
+landscapes where a flexible learner can win, and on a dense
+interaction map where the horizon can be measured directly.
+
+\textbf{Plan and results.}
+
+\emph{A published benchmark.} Ahlmann-Eltze, Huber and
+Anders (2025) released the per-perturbation errors behind
+their comparison of deep models on double gene
+perturbations. I took the 155 test cases (97 distinct gene
+pairs) and compared each model's error with the additive
+baseline, whose own error is, by construction, the size of
+the interaction.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3214}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2143}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2143}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Median error relative to additive
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Share of cases better than additive
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Same, in the quarter of cases with the largest interactions
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Geneformer (repurposed) & 1.25 & 26\% & 46\% \\
+GEARS & 1.52 & 12\% & 38\% \\
+scBERT, UCE (repurposed) & 1.68 & 13\% & 31\% \\
+scGPT & 1.78 & 10\% & 28\% \\
+scFoundation & 1.83 & 4\% & 15\% \\
+CPA & 4.75 & 0\% & 0\% \\
+``No change'' control & 2.29 & 5\% & 13\% \\
+\end{longtable}
+
+Every model is worse than the additive baseline at the
+median. The wins that do occur sit where the hypothesis says
+they should, among the large interactions, for five of the
+seven models at two to three and a half times the rate of
+the do-nothing control. But no model wins even half of those
+cases. Only 122 gene pairs appear in the benchmark file. The
+68 genes in them could form 2,278 pairs, so coverage is
+5.4\%.
+
+\emph{A measured horizon.} The fitness map from Norman and
+colleagues, whose perturbation data the benchmark uses,
+covers all 6,216 pairs of 112 genes in two replicates. I hid
+most pairs, trained on the rest, and scored predictions of
+the interaction term for hidden pairs against the second
+replicate, whose agreement with the first (0.875) is the
+ceiling used here: the score a repeat of the experiment
+achieves. A noise-free model could reach 0.935; the essay's
+mathematics for the third test gives the conversion to
+variance.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Share of pairs measured
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Free-form low-rank model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Three-parameter rule from single-gene effects
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1\% & \(-0.01\) & 0.46 \\
+2.4\% & \(-0.01\) & 0.53 \\
+5\% & 0.05 & 0.50 \\
+10\% & 0.26 & 0.52 \\
+20\% & 0.50 & 0.53 \\
+40\% & 0.69 & 0.54 \\
+80\% & 0.76 & 0.54 \\
+\end{longtable}
+
+At 5\% coverage, about that of the expression benchmark, a
+free-form learner predicts almost nothing about unseen
+pairs. A rule with three numbers, the product and the sum of
+the two genes' own effects, reaches 0.46 from 62 measured
+pairs and 0.53, which is 61\% of the ceiling, from 149.
+Below 5\% coverage each single-gene effect was taken from
+the whole map, as it would come from single-gene
+experiments. The free-form model overtakes the rule only
+when a fifth to two fifths of all pairs have been measured.
+The product of single effects is exactly the interaction a
+curved measurement scale creates, so this rule \emph{is} the
+scale correction in the hypothesis. On this map the horizon
+for anything beyond it lies near 20\% coverage.
+
+\emph{Complete landscapes.} On ten protein landscapes where
+all or most combinations of up to 16 mutations were
+measured, coverage is not the limit. I trained boosted trees
+and a neural network on the same 80\% split used for the
+note's ladder and compared held-out error with the pairwise
+model.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Result across the ten landscapes
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Flexible learner better than the pairwise model & 10 of 10,
+by 0.34 to 1.19 bits \\
+Flexible learner better than the third-order model & 9 of
+10, by 0.05 to 0.76 bits; level in the tenth \\
+Variance the learner adds beyond pairwise & 0.9\% to 2.7\%,
+and 7.1\% in one landscape \\
+Rank correlation, measured weight above order 2 against the
+learner's gain & 0.68 (p = 0.03); 0.73 without the landscape
+whose fit failed earlier \\
+\end{longtable}
+
+Where the data are complete, flexible models do win, and
+they win in proportion to the weight above order 2. The win
+is small because 95 to 98\% of the variation is already
+captured at order 2 with a scale correction (91\% in the
+landscape whose fit failed).
+
+\textbf{Two cautions.} The correlation on ten landscapes
+shares a baseline between its two sides, so part of it is
+built in. And interaction size measured on fitness did not
+predict interaction size measured on gene expression for the
+same pairs (rank correlation \(-0.09\), n = 149): order
+measured through one readout does not transfer to another,
+which is the observer-dependence the note is about, seen in
+data.
+
+\textbf{Verdict: go, in a sharper form.} A model's gain over
+a low-order baseline is bounded by the weight above that
+order \emph{and} by coverage. Below the data horizon,
+structure is worth more than capacity: three parameters beat
+a free-form model until a fifth of pair space is measured.
+
+\textbf{What an expert should check.} Whether the horizon
+near 20\% holds on a second dense map; whether the product
+rule's 0.53 survives when single-gene effects are themselves
+estimated from few pairs; and whether newer models, released
+after the benchmark, change the first table.
+
+\hypertarget{hypothesis-4-do-two-hit-mechanisms-surface-in-founder-populations}{%
+\section{Hypothesis 4: do two-hit mechanisms surface in
+founder
+populations?}\label{hypothesis-4-do-two-hit-mechanisms-surface-in-founder-populations}}
+
+\textbf{The claim.} A mechanism that needs two hits in the
+same gene is nearly invisible to a standard
+one-variant-at-a-time scan in an outbred population, and
+becomes a plain single-variant signal in a population that
+passed through a bottleneck.
+
+\textbf{The mathematics.} A two-hit mechanism at one gene is
+the simplest order-2 function there is: the product of two
+allele indicators. At allele frequency \(p\) its first-order
+share is \(2p/(1+p)\), so an additive scan captures 1\% of
+the signal at \(p\) = 0.005 and two thirds at \(p\) = 0.5.
+This is the note's statement that order depends on the
+population, in its smallest example. A bottleneck that
+raises \(p\) by a factor \(E\) multiplies the number of
+two-hit carriers by \(E^2\), which multiplies the recessive
+test statistic by about \(E^2\) and the additive one by
+about \(E^3\).
+
+\textbf{Objective.} Check whether the share law predicts
+which recessive associations an additive scan misses.
+
+\textbf{Plan.} Heyne and colleagues (2023) tested 44,370
+coding variants in 176,899 Finns with both an additive and a
+recessive model and list 20 validated recessive associations
+with the number of homozygotes for each. From the homozygote
+count I computed \(p\), the share, and the additive P value
+the share law implies, and counted how many fall short of
+the genome-wide threshold. The paper reports that 13 of the
+20 were missed by the additive model.
+
+\textbf{What came out.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3824}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0882}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1765}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1765}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1765}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Group of loci
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Loci
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Homozygotes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Share an additive scan captures
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Share law says
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Rare founder variants (CLRN1, NPHS1, GJB2, SERPINA1 and 11
+others) & 15 & 5 to 339 & 1\% to 8\% & all 15 missed \\
+Common variants (TMEM214, FUT2, IGHG3, UGT1A6) & 4 & 14,561
+to 37,679 & 45\% to 63\% & all 4 missed, one by a hair \\
+INS, type 1 diabetes & 1 & 115,123 & 89\% & found \\
+\textbf{Total predicted missed} & & & & \textbf{19 of 20} \\
+\textbf{Reported missed} & & & & \textbf{13 of 20} \\
+\end{longtable}
+
+The law gets the direction right and the count wrong. Six
+more loci reached significance in the additive scan than a
+pure two-hit mechanism allows.
+
+\textbf{Why.} I traced the miss to the law's hidden
+assumption, small effects. Its simulation check passes there
+(0.323 against 0.333 at \(p\) = 0.2). But most of these
+variants are highly penetrant causes of rare diseases, and
+in that regime the tests count events instead of comparing
+means. A handful of homozygous patients each contribute two
+copies of the variant to the cases, and if the disease is
+rare enough the additive scan sees that excess against a
+background of very few carrier cases. In an exact
+calculation with six homozygotes, all affected, the additive
+P value is \(2.5\times10^{-5}\) when the disease affects
+0.3\% of people and \(8.7\times10^{-11}\) when it affects
+0.05\%. The share law, which predicts 0.3 to 0.4 in both
+cases, cannot see the difference. Four of the twenty loci
+also show heterozygote effects of their own (CERKL, NPHS1,
+CASP7, SERPINA1), which the paper itself stresses: many of
+these variants are not purely recessive.
+
+\textbf{The corrected criterion.} With \(H\) homozygotes of
+whom a fraction \(\pi\) are affected, and a disease of
+frequency \(K\) in a sample of \(N\) people, the additive
+scan sees the two-hit signal roughly when
+\(N p^3\pi^2 > 15K\), and should be computed exactly when
+counts are small. For each rare locus I list in the results
+file the disease frequency \(K^*\) below which an additive
+scan would find it with no heterozygote effect at all; the
+values run from 0.01\% to 0.6\%.
+
+\textbf{Verdict: revise.} The two-hit share law holds for
+small effects and for quantitative traits. For penetrant
+variants in rare diseases it must be replaced by the
+count-based criterion. The scaling with founder enrichment
+is the same in both regimes; what changes is the level,
+since for penetrant variants in rare diseases an additive
+scan is far more sensitive than the share law says.
+
+\textbf{What an expert should check.} The paper's second
+supplementary table has what I could not reach: the additive
+P value and the case count for each locus. With it, the
+corrected criterion can be tested locus by locus in an hour.
+The table I used was read from the open-access copy by an
+automated reader and should be checked against the original.
+
+\hypertarget{hypothesis-5-does-missing-heritability-grow-with-order}{%
+\section{Hypothesis 5: does missing heritability grow with
+order?}\label{hypothesis-5-does-missing-heritability-grow-with-order}}
+
+\textbf{The claim.} The gap between heritability estimated
+from families and heritability explained by measured
+variants should be larger for diseases whose inherited risk
+sits at higher order.
+
+\textbf{The mathematics.} Family heritability is computed by
+assuming a threshold on an additive liability and reading
+the heritability off the recurrence risk. If the real
+mechanism has interactions that no change of scale removes,
+relatives resemble each other more than additive liability
+allows at close range and less at long range, and the family
+estimate is inflated. Zuk and colleagues called the
+inflation phantom heritability. In the language used here,
+the threshold model fixes a particular order spectrum; a
+disease whose true spectrum is heavier at high order than
+that will show a gap. The construct therefore separates two
+things the original wording ran together. One is order that
+a change of scale absorbs, measured by \(\Theta\) and large
+for any rare familial disease. The other is order that
+survives every change of scale, which shows up only as a
+\emph{misfit of shape}: the implied correlation between
+relatives failing to halve with each step of relatedness.
+
+\textbf{Objective.} Look for either signal in published
+numbers.
+
+\textbf{Plan.} For the shape, reuse the family comparisons
+from hypothesis 1 and read the threshold column: if
+relatives two steps apart are less alike than the threshold
+law predicts from relatives one step apart, there is order
+beyond the scale. For the gap, take a single paper that
+estimated the heritability due to common variants for
+several diseases by one method (Golan, Lander and Rosset,
+2014), and rank the unexplained share against \(\Theta\).
+
+\textbf{What came out.}
+
+\emph{Shape.} In the registry comparisons the threshold
+law's z-scores for the psychiatric disorders run from
+\(-1.4\) to \(+1.3\). The distant relatives are, if
+anything, slightly less alike than predicted for paternal
+half-siblings (+1.3 and +1.0) and more alike for maternal
+ones, which share a household. Nothing here is significant.
+In the Nordic twins the threshold law predicts \emph{more}
+identical-twin concordance than observed for the common
+cancers, the opposite of what phantom heritability would
+give. On these data there is no evidence of order beyond
+what the scale explains.
+
+\emph{Gap.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.3226}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1290}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1613}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0968}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0968}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1935}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Disease
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Frequency
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Family heritability used
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\Theta\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mean order
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Heritability not explained by common variants
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Early-onset heart attack & 1\% & 0.56 & 2.8 & 2.2 & 32\% \\
+Schizophrenia & 1\% & 0.64 & 3.1 & 2.4 & 34\% \\
+Bipolar disorder & 0.5\% & 0.71 & 3.9 & 2.9 & 34\% \\
+Type 1 diabetes & 0.5\% & 0.88 & 4.5 & 3.8 & 42\% \\
+Crohn's disease & 0.1\% & 0.60 & 4.6 & 3.3 & 59\% \\
+Multiple sclerosis & 0.1\% & 0.75 & 5.3 & 3.8 & 40\% \\
+\end{longtable}
+
+The rank correlation between \(\Theta\) and the unexplained
+share is 0.81 (p = 0.05). Six points cannot carry a
+conclusion, and there are ordinary explanations: rarer
+diseases have smaller studies and more of their risk in rare
+variants that the method does not capture.
+
+\textbf{Verdict: wait.} The gap points the way the
+hypothesis says, on six diseases. The shape test, which is
+the cleaner of the two, finds nothing. To detect a rank
+correlation of 0.5 with 80\% power takes about 29 diseases
+measured by one method; a correlation of 0.7 takes 14.
+
+\textbf{What an expert should check.} Whether a current,
+uniform set of common-variant heritabilities for thirty or
+more diseases exists (biobank-scale studies should now
+provide it); whether the correlation survives adjusting for
+study size; and whether whole-genome sequence heritability,
+which includes rare variants, closes the gap evenly or
+closes it less for high-\(\Theta\) diseases. The last is the
+decisive version: if rare variants close the gap everywhere,
+hypothesis 5 is false.
+
+\hypertarget{hypothesis-6-how-much-of-a-self-improving-models-progress-reaches-biology}{%
+\section{Hypothesis 6: how much of a self-improving model's
+progress reaches
+biology?}\label{hypothesis-6-how-much-of-a-self-improving-models-progress-reaches-biology}}
+
+\textbf{The claim.} When a reasoning model improves itself,
+its gains on sealed biological prediction should lag its
+gains on formal benchmarks, in proportion to how much of the
+biological task lies above order 1.
+
+\textbf{The mathematics.} The asymmetry is about where
+examples come from. In mathematics and code a model can
+write its own problems and check its own answers, so the
+supply of verified examples at any depth is unlimited. In
+biology every example of a \(k\)-way combination is an
+experiment someone ran. The data horizon from hypothesis 3
+turns this into a prediction. Write the variation in a
+biological outcome as \(W_1+W_2+\dots\) after scale
+correction, and let \(c_j\) be the coverage of \(j\)-way
+combinations in the data. Then the share of the outcome a
+model can predict for unseen cases is, to a first
+approximation, \[W_1+g(c_2)\,W_2+g(c_3)\,W_3+\dots+S ,\]
+where \(g\) is the learning curve (zero below the horizon,
+rising to one at full coverage) and \(S\) is what structural
+rules such as heredity recover without coverage.
+Self-improvement can raise \(S\), by finding better rules,
+and can push a model toward this limit. It cannot raise the
+\(c_j\), which only experiments do. The \textbf{transfer
+ratio} of a model generation is its gain on a sealed
+biological task divided by its gain on a matched formal
+task, and the hypothesis predicts it is highest where
+\(W_1+S\) dominates and near zero where the weight sits
+beyond the horizon.
+
+\textbf{Objective.} Establish whether this can be tested
+now, and measure whatever part can be.
+
+\textbf{Plan.} Look for the same sealed biological task
+scored across successive model generations beside formal
+benchmarks. Failing that, measure \(g\) and \(S\) on real
+data so the prediction is numerical when such scores appear.
+
+\textbf{What came out.} I found no public record of one
+sealed biological task scored across generations of a
+self-improving system, and the studies of recursive
+self-improvement reviewed in the essay do not report one.
+The hypothesis cannot be tested today.
+
+Three of its ingredients can be measured, and were, under
+hypothesis 3. The learning curve \(g\) on a dense
+interaction map is flat near zero up to 5\% coverage and
+reaches 0.57 of the ceiling at 20\% and 0.87 at 80\%. The
+structural term \(S\), from one three-parameter rule, is
+worth 0.5 to 0.6 of the ceiling at every coverage tried. And
+the one cross-section available, seven published models on
+one sealed task at 5.4\% coverage, shows every one of them
+behind the additive baseline at the median. That is what
+this accounting predicts for a task past the horizon: more
+capacity, and by extension more self-improvement of the same
+kind, buys nothing until either coverage or structure
+changes.
+
+\textbf{What this implies for a self-improving system.} The
+accounting says where a loop should spend effort. Improving
+its own search and training raises performance on
+self-verifiable tasks without limit, and on sealed biology
+only up to \(W_1+S\). The two moves that raise the ceiling
+are finding better structural rules, which is a
+theory-building task the loop can attempt and a sealed
+replicate can score, and choosing which experiments would
+raise coverage most, which is an experiment-design task with
+a measurable payoff. The order spectrum of a task, measured
+once, tells the loop which of the two matters.
+
+\textbf{Verdict: wait.} The measurement is defined and two
+of its three parts have a first curve. The test needs a
+sealed task re-scored at each model generation.
+
+\textbf{What an expert should check.} Whether any laboratory
+running self-improvement experiments can add one sealed
+biological task to its evaluation set, held out from all
+training, with coverage and the order spectrum reported
+beside the score. That single addition would make this
+hypothesis testable within a few model generations.
+
+\hypertarget{is-the-frame-worth-extending-and-how}{%
+\section{Is the frame worth extending, and
+how}\label{is-the-frame-worth-extending-and-how}}
+
+Six tests, each small, agree on one thing: the frame makes
+predictions that can fail, and two of them did. Hypothesis 1
+was wrong as written and hypothesis 4's law mispredicted a
+published count. In both cases the failure pointed at a
+specific assumption, the repair was a sharper statement, and
+the repaired statement fits the data. A frame that can be
+corrected by data in an afternoon is a reasonable one to
+keep working with. It is not yet a validated one.
+
+Three lessons carry across all six.
+
+\textbf{Fix the scale before counting order.} Schizophrenia
+has a mean order between 2.8 and 4.4 on the scale of risk
+and close to 1 on the scale of log risk. On the fitness
+interaction map, a three-parameter rule equivalent to a
+curved readout reaches 61\% of the attainable correlation.
+Protein landscapes are 95 to 98\% pairwise once a link is
+fitted. In every dataset here, most apparent high-order
+structure was the observer's scale. What remains after the
+best monotone scale is the order that matters, and it is
+consistently small, though not zero.
+
+\textbf{Coverage decides what capacity can do.} A learner
+cannot recover interactions it has seen almost no examples
+of. Below about a fifth of pair space, three parameters of
+structure beat a free-form model. This is the practical
+content of the essay's claim that self-improvement ``mostly
+improves on known things'': it improves what is inside the
+horizon.
+
+\textbf{Direction is a separate axis from order.} A target
+can be first-order and still fail if its effect has opposite
+signs in different contexts. The coherence index measures
+that and genetics can estimate it in advance.
+
+These suggest a short profile to compute for any problem
+before deciding how to attack it.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3214}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3214}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3571}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Computed from
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What it decides
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Order parameter \(\Theta\) and mean order \(M\) of a disease
+& Frequency and recurrence risk in two or more kinds of
+relatives & Whether risk is spread thin (population
+measures, additive scores) or concentrated in few people
+(case finding, combinations) \\
+Order budget: measured \(\Theta\) against total & Variance
+of log risk explained by known variants & How much of the
+concentration today's scores can actually reach \\
+Shape misfit & Recurrence in three or more kinds of
+relatives & Whether there is interaction no change of scale
+removes \\
+Two-hit share \(2p/(1+p)\), or the count criterion & Allele
+frequency, disease frequency, penetrance & Whether a founder
+population or a recessive scan is needed \\
+Coherence index \(c\) & Sign agreement across a gene's
+variants for one disease & How much of a target's effect a
+trial will see \\
+Spectrum after scale correction, and coverage & A held-out
+replicate and a count of measured combinations & Whether to
+buy model capacity, experiments, or theory \\
+\end{longtable}
+
+\textbf{Order of work, by cost.} The cheapest decisive step
+is hypothesis 4: one supplementary table. Next is hypothesis
+2 at the level of pairs, which needs direction labels for a
+few hundred supported target--indication pairs and is well
+powered. Then hypothesis 1 on a register with known zygosity
+and half-siblings, which turns the order map from a
+calculation into a measurement. Hypothesis 5 needs a uniform
+table of about thirty diseases. Hypothesis 6 needs one
+laboratory to add one sealed task to its evaluations.
+
+\textbf{Where this helps people choose problems.} The
+profile sorts problems into three kinds. Where order is low
+after the right scale and coverage is adequate, current
+models already help and the work is engineering. Where
+weight sits beyond the horizon, the valuable contribution is
+an experiment that raises coverage or a rule that makes
+coverage unnecessary, and more model capacity is wasted.
+Where direction is incoherent, the target is the wrong place
+to intervene however well it is understood. The benchmark
+above suggests that a good deal of current effort goes into
+capacity for the second kind. The frame's main practical
+claim is that the second kind needs a different investment,
+and it says which.
+
+\hypertarget{what-an-expert-should-look-at-first}{%
+\section{What an expert should look at
+first}\label{what-an-expert-should-look-at-first}}
+
+The work was done in one session by one author with no
+independent review. These are the places where I would
+expect a specialist to find the most, in the order I would
+ask.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2143}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3929}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3929}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Who
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What to check
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Why it matters
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Statistical geneticist & The reading of recurrence risks as
+an order spectrum, and the model-free bound on mean order.
+Both assume no shared environment and no dominance. & If
+shared environment explains the fast fall of risk with
+distance, the rejection of the first-order law weakens. Gout
+in men shows how badly the reading fails when that
+assumption does. \\
+Statistical geneticist & Whether the order map adds anything
+beyond the liability-threshold model it is computed from. &
+The map is a change of units, not new data. Its value
+depends on whether mean order on the risk scale is a
+quantity people can use. \\
+Genetic epidemiologist & The twin comparisons. Taiwan's
+twins have unknown zygosity; the Nordic risks are cumulative
+to age 100; relative risks and risk ratios are mixed. &
+These are the weakest numbers in hypothesis 1. \\
+Human geneticist with FinnGen access & The count criterion
+for recessive loci, against the additive P values and case
+counts in the paper's supplement. & It decides hypothesis 4
+in an hour. \\
+Drug-discovery geneticist & Whether direction of effect can
+be labelled per target and indication, and whether the
+coherence index is estimable from allelic series in
+practice. & It decides whether hypothesis 2 can be tested at
+the level that matters. \\
+Machine-learning researcher & The data-horizon curve: one
+map, one low-rank method, ten random splits. & A stronger
+free-form learner might move the horizon. The claim is about
+coverage, and should hold for any learner that assumes no
+structure, but that is an assertion until tried. \\
+Mathematician & The closed form for mean order under the
+threshold model, the model-free bound, and the claim that
+the multiplicative law is the many-factor limit of
+Proposition 9. & Each was checked numerically, none was
+proved with care. \\
+\end{longtable}
+
+\textbf{Known weaknesses, stated plainly.}
+
+\begin{itemize}
+\tightlist
+\item
+  Numbers from published tables were read by an automated
+  reader from open-access copies and not checked by hand
+  against the originals. Two source documents disagree with
+  themselves (the lupus paper swaps parent and offspring
+  risks between text and table; one abstract gives full
+  siblings a confidence interval that its table assigns to
+  parents and offspring); I used the tables.
+\item
+  My rebuild of the genetic-support analysis gives a
+  relative success of 2.15 where the paper reports 2.6. I
+  did not find the cause.
+\item
+  Three results rest on very few units: six diseases, ten
+  landscapes, one interaction map.
+\item
+  The z-scores treat the published confidence intervals as
+  independent and log-normal.
+\item
+  The multiplicative and threshold laws give different mean
+  orders for the same disease (4.4 and 2.8 for
+  schizophrenia). I have not resolved which is closer; twins
+  with known zygosity would.
+\item
+  I did not search systematically for prior work on each
+  construct. The reading of family data as an order spectrum
+  is so close to classical results that it has very likely
+  been stated before in other words.
+\end{itemize}
+
+\hypertarget{data-sources-and-code}{%
+\section{Data, sources and
+code}\label{data-sources-and-code}}
+
+\textbf{Data computed on directly (public repositories,
+cloned and read in this session).}
+
+\begin{itemize}
+\tightlist
+\item
+  Minikel and colleagues, 2024, \emph{Refining the impact of
+  genetic evidence on clinical success}: target--indication
+  outcomes and genetic associations.
+  \url{https://github.com/ericminikel/genetic_support}
+\item
+  Chen and colleagues, 2025, \emph{Genetic evidence informs
+  the direction of therapeutic modulation in drug
+  development}: drug mechanisms for 2,553 genes.
+  \url{https://github.com/robchiral/DOE-prediction}; paper
+  at
+  \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC12488494/}
+\item
+  Ahlmann-Eltze, Huber and Anders, 2025, \emph{Deep
+  learning-based predictions of gene perturbation effects do
+  not yet outperform simple linear baselines}: source data
+  of the main figure.
+  \url{https://github.com/const-ae/linear_perturbation_prediction-Paper}
+\item
+  Norman and colleagues, 2019: fitness interaction map in
+  two replicates.
+  \url{https://github.com/thomasmaxwellnorman/perturbseq_gi}
+\item
+  Ten protein landscapes: the same files as in the note.
+\end{itemize}
+
+\textbf{Published tables, read from the open-access page by
+an automated reader.}
+
+\begin{itemize}
+\tightlist
+\item
+  Lichtenstein and colleagues, 2009, schizophrenia and
+  bipolar disorder in Swedish families.
+  \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC3879718}
+\item
+  Chou and colleagues, 2017, schizophrenia in Taiwan.
+  \url{https://pubmed.ncbi.nlm.nih.gov/27872260/}
+\item
+  Kuo and colleagues, 2015, gout, lupus and Sjögren's
+  syndrome in Taiwan.
+  \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC4316854},
+  \url{https://jamanetwork.com/journals/jamainternalmedicine/article-abstract/2397732},
+  \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC5034806}
+\item
+  Type 1 diabetes family study in Taiwan.
+  \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC6186906}
+\item
+  Mucci and colleagues, 2016, cancer in Nordic twins.
+  \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC5498110}
+\item
+  Wray and colleagues, 2010, frequency, sibling risk and
+  heritability for 17 diseases.
+  \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC2829056}
+\item
+  Witte, Visscher and Wray, 2014, \emph{The contribution of
+  genetic variants to disease depends on the ruler}.
+  \url{https://www.nature.com/articles/nrg3786}
+\item
+  Golan, Lander and Rosset, 2014, heritability due to common
+  variants in six diseases.
+  \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC4267399}
+\item
+  Heyne and colleagues, 2023, recessive associations in
+  FinnGen.
+  \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC9849130}
+\item
+  Estrada and colleagues, 2021, bidirectional effect genes
+  and approval.
+  \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC8044152/}
+\end{itemize}
+
+\textbf{Read as abstract only.} Risch, 1990, \emph{Linkage
+strategies for genetically complex traits. I. Multilocus
+models}.
+\url{https://pmc.ncbi.nlm.nih.gov/articles/PMC1684987}. The
+full text is a scan; the schizophrenia figures in it were
+not used.
+
+\textbf{From memory, not re-checked here.} The classical
+covariance between relatives (Kempthorne; Cockerham); the
+tetrachoric series (Pearson); the log-normal relative-risk
+model, which the Witte paper attributes to Pharoah and
+colleagues, 2002; Zuk and colleagues, 2012, on phantom
+heritability, which the essay cites from the source.
+
+\textbf{Could not be reached.} The supplementary tables of
+Heyne and colleagues; the publisher's page did not load.
+
+\textbf{Code.} Seven scripts reproduce every number above
+from the repositories and the typed-in tables:
+\texttt{lt.py} (threshold spectrum and recurrence laws),
+\texttt{constructs.py} (checks of the mathematics),
+\texttt{family.py} (hypotheses 1 and 5, order map),
+\texttt{h2.py}, \texttt{h3.py}, \texttt{h4.py},
+\texttt{h5.py}.
+
+\end{document}

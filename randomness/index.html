@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · The randomness frame</title>
+<meta name="description" content="Randomness as the structure an observer cannot yet see: a frame for where AI compounds, where it stalls, and which experiments in biology are worth paying for.">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+function fitMath(){document.querySelectorAll('span.math.inline').forEach(function(el){el.classList.remove('wide');var box=el.closest('p,li,td,th,dd,figcaption,blockquote,div');if(box&&el.getBoundingClientRect().width>box.clientWidth-2){el.classList.add('wide');}});}
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},startup:{ready:function(){MathJax.startup.defaultReady();MathJax.startup.promise.then(fitMath);}}};
+window.addEventListener('resize',function(){clearTimeout(window.fmTimer);window.fmTimer=setTimeout(fitMath,150);});
+</script>
+<script defer src="assets/mathjax/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><div class="in">
+<a class="brand" href="index.html">The randomness frame</a>
+<nav><a href="story.html">Story</a><a href="essay.html">Essay</a><a href="six-tests.html">Six tests</a><a href="note.html">Formal note</a><a href="downloads.html">Downloads</a></nav>
+</div></header>
+<main>
+<article>
+<p class="kicker">The randomness frame</p>
+<h1>Randomness is what you cannot see yet</h1>
+
+
+<p class="lead">
+Randomness is not a property of the world. It is the part of the world’s structure that a particular observer cannot see yet. These pages follow that idea from a first question about prime numbers and self-improving AI, through definitions, theorems and a graveyard of dead conjectures, to six tests on public data from genetics, drug development and cell biology.
+</p>
+<div class="status">
+<p>
+<strong>Where it stands.</strong> Six tests have had a first run: two hold up in a sharper form, two were revised because the data contradicted them, and two cannot be decided yet. Nothing here has been peer reviewed. Each page says what a specialist should check first.
+</p>
+</div>
+<h2 id="read-in-this-order">Read in this order</h2>
+<div class="cards">
+<a class="card" href="story.html"><span class="n">1 · The story · 12 minutes</span>
+<h3>
+Randomness is what you cannot see yet
+</h3>
+<p>
+How the idea changed over two days of argument with an AI, wrong turns included. Start here.
+</p>
+</a> <a class="card" href="essay.html"><span class="n">2 · The essay</span>
+<h3>
+Randomness as a map
+</h3>
+<p>
+The published evidence, what it implies for self-improving models and for choosing disease targets, and the design and full mathematics of each of the six tests.
+</p>
+</a> <a class="card" href="six-tests.html"><span class="n">3 · The results</span>
+<h3>
+Six tests of the randomness frame
+</h3>
+<p>
+The tables behind every number, a verdict for each hypothesis, and a checklist of what an expert should look at first.
+</p>
+</a> <a class="card" href="note.html"><span class="n">4 · The formal note</span>
+<h3>
+Observer-relative randomness
+</h3>
+<p>
+Definitions, propositions and theorems, the measured order spectra, the conjectures that were tested and killed, and the open problems.
+</p>
+</a> <a class="card" href="downloads.html"><span class="n">5 · Downloads</span>
+<h3>
+PDFs, LaTeX and code
+</h3>
+<p>
+Line-numbered PDFs for comments, their LaTeX sources, and the scripts that reproduce the numbers.
+</p>
+<p></a></p>
+</div>
+<h2 id="the-idea-in-five-lines">The idea in five lines</h2>
+<ol type="1">
+<li>An observer is defined by the order of interaction it can represent, the computation it can spend and the samples it has. Everything above its order looks like noise to it.</li>
+<li>Much apparent high-order structure is the measuring scale. Fix the scale before counting order.</li>
+<li>A learner cannot predict combinations it has seen almost no examples of. Below that data horizon, a small amount of structure beats any amount of capacity.</li>
+<li>Direction is a separate axis from order: a target can be first-order and still fail if its effect changes sign between contexts.</li>
+<li>Self-improvement compounds wherever the world lets a system check its own work, and waits wherever the world has to be measured.</li>
+</ol>
+</article>
+<nav class="pager">
+<span></span>
+<span><a href="story.html">Start with the story →</a></span>
+</nav>
+</main>
+<footer>Working papers by Suyash Mishra, prepared with Claude in December 2026. Not peer reviewed: see the limits stated on each page.</footer>
+</body>
+</html>

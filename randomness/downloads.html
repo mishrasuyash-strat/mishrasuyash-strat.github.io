@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads · The randomness frame</title>
+
+<link rel="stylesheet" href="assets/style.css">
+<script>
+function fitMath(){document.querySelectorAll('span.math.inline').forEach(function(el){el.classList.remove('wide');var box=el.closest('p,li,td,th,dd,figcaption,blockquote,div');if(box&&el.getBoundingClientRect().width>box.clientWidth-2){el.classList.add('wide');}});}
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},startup:{ready:function(){MathJax.startup.defaultReady();MathJax.startup.promise.then(fitMath);}}};
+window.addEventListener('resize',function(){clearTimeout(window.fmTimer);window.fmTimer=setTimeout(fitMath,150);});
+</script>
+<script defer src="assets/mathjax/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><div class="in">
+<a class="brand" href="index.html">The randomness frame</a>
+<nav><a href="story.html">Story</a><a href="essay.html">Essay</a><a href="six-tests.html">Six tests</a><a href="note.html">Formal note</a><a href="downloads.html">Downloads</a></nav>
+</div></header>
+<main>
+<article>
+<p class="kicker">5 · Downloads</p>
+<h1>Downloads</h1>
+<p class="meta">Suyash Mishra · 21 December 2026</p>
+
+<p>Everything on this site can be taken away and checked. The PDFs carry line numbers so that comments can point at a line. The scripts need only Python with numpy, scipy, pandas, openpyxl and scikit-learn, and the public repositories named in their README.</p>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 52%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>What it is</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="files/randomness-as-a-map-essay.pdf">randomness-as-a-map-essay.pdf</a></td>
+<td>The essay, PDF with line numbers for comments</td>
+<td>174 KB</td>
+</tr>
+<tr class="even">
+<td><a href="files/randomness-as-a-map-essay.tex">randomness-as-a-map-essay.tex</a></td>
+<td>The essay, LaTeX source</td>
+<td>98 KB</td>
+</tr>
+<tr class="odd">
+<td><a href="files/six-tests-of-the-randomness-frame.pdf">six-tests-of-the-randomness-frame.pdf</a></td>
+<td>Six tests, PDF with line numbers</td>
+<td>113 KB</td>
+</tr>
+<tr class="even">
+<td><a href="files/six-tests-of-the-randomness-frame.tex">six-tests-of-the-randomness-frame.tex</a></td>
+<td>Six tests, LaTeX source</td>
+<td>60 KB</td>
+</tr>
+<tr class="odd">
+<td><a href="files/observer-relative-randomness.pdf">observer-relative-randomness.pdf</a></td>
+<td>The formal note, PDF (reference version, with figures)</td>
+<td>539 KB</td>
+</tr>
+<tr class="even">
+<td><a href="files/observer-relative-randomness.tex">observer-relative-randomness.tex</a></td>
+<td>The formal note, LaTeX source</td>
+<td>108 KB</td>
+</tr>
+<tr class="odd">
+<td><a href="files/six-tests-code.zip">six-tests-code.zip</a></td>
+<td>Scripts and result files for the six tests and the mathematical checks</td>
+<td>38 KB</td>
+</tr>
+</tbody>
+</table>
+<p>The formal note was written in LaTeX. Its web page on this site is an automatic conversion, so where the two differ, the PDF is the reference.</p>
+</article>
+<nav class="pager">
+<span><a href="note.html">← The formal note</a></span>
+<span></span>
+</nav>
+</main>
+<footer>Working papers by Suyash Mishra, prepared with Claude in December 2026. Not peer reviewed: see the limits stated on each page.</footer>
+</body>
+</html>

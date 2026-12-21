@@ -1,0 +1,17 @@
+The randomness frame - static site for GitHub Pages
+
+Every link is relative, the maths renderer is bundled, and nothing needs building.
+
+Option A - its own repository
+  1. Create a public repository, for example "randomness".
+  2. Upload everything inside this folder to the repository root (index.html must sit at the top).
+  3. In the repository settings open Pages, choose "Deploy from a branch", branch "main", folder "/ (root)".
+  4. The site appears at https://<your-username>.github.io/randomness/
+
+Option B - inside an existing GitHub Pages site (including a Jekyll one)
+  1. Copy this whole folder, named "randomness", into the site's repository and commit.
+  2. The site appears at https://<your-site>/randomness/
+  No file or folder here starts with an underscore, so Jekyll copies everything as it is.
+  Do not add a .nojekyll file to an existing Jekyll site.
+
+Pages: index.html (home), story.html, essay.html, six-tests.html, note.html, downloads.html

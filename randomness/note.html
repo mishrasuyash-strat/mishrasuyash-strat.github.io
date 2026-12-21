@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The formal note · The randomness frame</title>
+
+<link rel="stylesheet" href="assets/style.css">
+<script>
+function fitMath(){document.querySelectorAll('span.math.inline').forEach(function(el){el.classList.remove('wide');var box=el.closest('p,li,td,th,dd,figcaption,blockquote,div');if(box&&el.getBoundingClientRect().width>box.clientWidth-2){el.classList.add('wide');}});}
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'ams'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},startup:{ready:function(){MathJax.startup.defaultReady();MathJax.startup.promise.then(fitMath);}}};
+window.addEventListener('resize',function(){clearTimeout(window.fmTimer);window.fmTimer=setTimeout(fitMath,150);});
+</script>
+<script defer src="assets/mathjax/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><div class="in">
+<a class="brand" href="index.html">The randomness frame</a>
+<nav><a href="story.html">Story</a><a href="essay.html">Essay</a><a href="six-tests.html">Six tests</a><a href="note.html">Formal note</a><a href="downloads.html">Downloads</a></nav>
+</div></header>
+<main>
+<article>
+<p class="kicker">4 · The formal note</p>
+<h1>Observer-relative randomness:<br />
+an order spectrum for hidden structure</h1>
+<p class="meta">Suyash Mishra<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> · 19 December 2026</p>
+<details class="toc"><summary>Contents</summary>
+<ul>
+<li><a href="#summary-of-results" id="toc-summary-of-results">Summary of results</a></li>
+<li><a href="#setting-and-notation" id="toc-setting-and-notation">Setting and notation</a></li>
+<li><a href="#the-observer" id="toc-the-observer">The observer</a></li>
+<li><a href="#sec:spectrum" id="toc-sec:spectrum">Order-bounded entropy and the order spectrum</a></li>
+<li><a href="#hidden-structure" id="toc-hidden-structure">Hidden structure</a></li>
+<li><a href="#randomness-certificates-are-observer-relative" id="toc-randomness-certificates-are-observer-relative">Randomness certificates are observer-relative</a></li>
+<li><a href="#sec:narrow" id="toc-sec:narrow">Conditioning and marginalising change interaction order</a></li>
+<li><a href="#sec:visible" id="toc-sec:visible">When high-order structure becomes visible</a></li>
+<li><a href="#sec:evidence" id="toc-sec:evidence">What the biology evidence says</a></li>
+<li><a href="#sec:protocol" id="toc-sec:protocol">Estimating the order spectrum</a></li>
+<li><a href="#sec:measured" id="toc-sec:measured">A measured spectrum: CRISPRa double perturbations in K562</a></li>
+<li><a href="#sec:protein" id="toc-sec:protein">A second check: ten protein landscapes</a></li>
+<li><a href="#sec:field" id="toc-sec:field">Order depends on the population: the order field</a></li>
+<li><a href="#sec:laws" id="toc-sec:laws">Laws for monotone mechanisms</a></li>
+<li><a href="#sec:killed" id="toc-sec:killed">Conjectures tested and killed</a></li>
+<li><a href="#sec:gapdegree" id="toc-sec:gapdegree">The gap–degree bound</a></li>
+<li><a href="#sec:realms" id="toc-sec:realms">Three realms of randomness</a></li>
+<li><a href="#sec:protocols" id="toc-sec:protocols">Protocols for AI evaluation and safety</a></li>
+<li><a href="#implications-for-ai-progress-and-ai-evaluation" id="toc-implications-for-ai-progress-and-ai-evaluation">Implications for AI progress and AI evaluation</a></li>
+<li><a href="#sec:critique" id="toc-sec:critique">Critique: what a referee would say</a></li>
+<li><a href="#sec:open" id="toc-sec:open">Open problems</a></li>
+<li><a href="#sec:plan" id="toc-sec:plan">Research plan for the open problems</a></li>
+<li><a href="#how-the-references-were-checked" id="toc-how-the-references-were-checked">How the references were checked</a></li>
+</ul>
+</details>
+<h2 id="summary-of-results">Summary of results</h2>
+<p>A domain’s “degree of randomness” is <span class="math inline">\(H(O)\)</span>, the bits per observation that observer <span class="math inline">\(O\)</span> leaves unexplained. Progress is a larger observer. Opportunity is a large gap <span class="math inline">\(G\)</span> between today’s observer and the next one.</p>
+<div id="tab:status">
+<table>
+<caption>Results and their status.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;">#</th>
+<th style="text-align: left;">Result</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Order-bounded entropy <span class="math inline">\(H_k\)</span> is the best code length an order-<span class="math inline">\(k\)</span> observer can reach, and it falls monotonically to the true entropy</td>
+<td style="text-align: left;">Established (maximum-entropy duality)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">The steps <span class="math inline">\(\Delta_k = H_{k-1}-H_k\)</span> form an order spectrum that sums to total correlation</td>
+<td style="text-align: left;">Established (connected information)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">The gap between two order-bounded observers is a sum of spectrum terms and a KL divergence</td>
+<td style="text-align: left;">Derived here, short proof</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">A certificate of randomness never transfers to a stronger observer, yet it is real knowledge about every weaker one</td>
+<td style="text-align: left;">Derived here from cited results</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Relative to the joint model, conditioning lowers interaction order by one per variable and marginalising can raise it to the maximum; conditioning on a collider is the exception</td>
+<td style="text-align: left;">Derived here, elementary</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">For a code that names subsets uniformly, a sparse order-<span class="math inline">\(k\)</span> term pays once <span class="math inline">\(n\delta\)</span> exceeds about <span class="math inline">\(\log_2\binom{p}{k}\)</span> bits; finding it costs about <span class="math inline">\(p^k\)</span> steps unless lower-order terms point to it</td>
+<td style="text-align: left;">MDL bookkeeping plus cited learning theory</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: left;">The <span class="math inline">\((k,t,n)\)</span> observer as one object, and its use for reading AI progress and AI evaluation</td>
+<td style="text-align: left;">Proposed, needs proof work</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: left;">On a real double-perturbation screen, order 1 carries 89% of explainable variance and pairwise terms add 4.7%; the pairwise gain grows from 0.05 to 0.29 bits as the data doubles three times</td>
+<td style="text-align: left;">Measured here on one dataset, with jackknife errors</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: left;">On ten protein landscapes, one sigmoid scale plus pairwise terms explain a median 96.5% of held-out variance, and 0.4% of detectable third-order terms lack a pairwise parent</td>
+<td style="text-align: left;">Measured here; reproduces a published result with independent code</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: left;">Order depends on the population: a <span class="math inline">\(k\)</span>-way conjunction has mean order <span class="math inline">\(k(1-q)/(1-q^k)\)</span>, and for a deterministic monotone mechanism mean order equals the case–control gap in feature count</td>
+<td style="text-align: left;">Proved here; checked on all 7.8 million monotone functions of six features</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td style="text-align: left;">When effects keep one sign across contexts, first-order measurements bound all higher-order variance; the slack is the sign-change mass</td>
+<td style="text-align: left;">Proved here, short</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td style="text-align: left;">Gap–degree bound: a soft monotone mechanism with no interaction above order <span class="math inline">\(d\)</span> has a case–control gap of at most <span class="math inline">\(\tfrac54\lfloor(d+1)^2/4\rfloor\)</span>; the bound <span class="math inline">\(d\)</span> holds for <span class="math inline">\(d\le2\)</span> and for deterministic mechanisms, and fails from <span class="math inline">\(d=3\)</span></td>
+<td style="text-align: left;">Proved here; whether the factor <span class="math inline">\(\tfrac54\)</span> can be removed is open</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td style="text-align: left;">With a flexible link in place of the sigmoid, pairwise terms reach a median 97.1% on the protein landscapes, and the third-order gain mostly disappears in two of ten datasets</td>
+<td style="text-align: left;">Measured here; one failed fit</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="setting-and-notation">Setting and notation</h2>
+<p>Every statement is about a vector of <span class="math inline">\(p\)</span> discrete variables and the family of models that use interactions among at most <span class="math inline">\(k\)</span> of them.</p>
+<p>Let <span class="math inline">\(X=(X_1,\dots,X_p)\)</span> have joint distribution <span class="math inline">\(P\)</span> on a finite product alphabet. Entropies are in bits. For a set <span class="math inline">\(A\subseteq\{1,\dots,p\}\)</span>, <span class="math inline">\(x_A\)</span> is the sub-vector indexed by <span class="math inline">\(A\)</span> and <span class="math inline">\(P_A\)</span> its marginal law.</p>
+<p>The order-<span class="math inline">\(k\)</span> log-linear family <span class="math inline">\(\mathcal{E}_{k}\)</span> is the set of positive distributions whose log-density is a sum of functions of at most <span class="math inline">\(k\)</span> coordinates each, <span class="math display">\begin{equation}Q(x)=\exp\Big(\sum_{A:\,|A|\le k}\varphi_A(x_A)-\log Z\Big),
+\label{eq:loglinear}\end{equation}</span> and <span class="math inline">\(\overline{\mathcal{E}_{k}}\)</span> is its closure, which also contains limits with zeros. <span class="math inline">\(\mathcal{E}_{1}\)</span> is the set of product distributions and <span class="math inline">\(\mathcal{E}_{p}\)</span> contains every positive distribution.</p>
+<p>The family <span class="math inline">\(\mathcal{E}_{k}\)</span> does not depend on how each variable is coded. The order-bounded quantities below are therefore free of any reference state. The split of one effect into “main” and “interaction” terms is not, which matters for the protein evidence in Section <a href="#sec:evidence" data-reference-type="ref" data-reference="sec:evidence">9</a>.</p>
+<p>The predictive case, a target <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span>, replaces each entropy by a conditional entropy and counts the order of the <span class="math inline">\(X\)</span>-interactions in the predictor.</p>
+<h5 id="two-order-conventions.">Two order conventions.</h5>
+<p>The spectrum of Sections <a href="#sec:spectrum" data-reference-type="ref" data-reference="sec:spectrum">4</a> to <a href="#sec:narrow" data-reference-type="ref" data-reference="sec:narrow">7</a> counts order in the joint distribution of all variables. A predictive model counts the order of its inputs only. Predicting one variable from main effects of the others is predictive order 1 and joint order 2; a pairwise interaction between inputs is predictive order 2 and joint order 3. Figure <a href="#fig:toy" data-reference-type="ref" data-reference="fig:toy">1</a> uses the joint convention. The measured ladders of Sections <a href="#sec:measured" data-reference-type="ref" data-reference="sec:measured">11</a> and <a href="#sec:protein" data-reference-type="ref" data-reference="sec:protein">12</a> use the predictive one.</p>
+<h5 id="order-1-is-structure-too.">Order 1 is structure too.</h5>
+<p>With <span class="math inline">\(H_0\)</span> the log of the alphabet size, <span class="math inline">\(\Delta_1=H_0-H_1\)</span> measures how far the single-variable marginals are from uniform. The spectrum of Definition <a href="#def:spectrum" data-reference-type="ref" data-reference="def:spectrum">4</a> starts at order 2 because it describes dependence only.</p>
+<h2 id="the-observer">The observer</h2>
+<p>An observer is a model class with a budget, and randomness is defined relative to it.</p>
+<div id="def:observer" class="definition">
+<p><strong>Definition 1</strong> (Observer). An observer is a triple <span class="math inline">\(O=(k,t,n)\)</span>: <span class="math inline">\(k\)</span> is the largest interaction order its models may use, <span class="math inline">\(t\)</span> is the time allowed to the program that computes its model, and <span class="math inline">\(n\)</span> is the number of observations it sees. Its model class <span class="math inline">\(\mathcal{M}(k,t)\)</span> is the set of programs that run within <span class="math inline">\(t\)</span> steps and compute a distribution in <span class="math inline">\(\overline{\mathcal{E}_{k}}\)</span>. Observers are partially ordered: <span class="math inline">\(O\le O&#39;\)</span> when <span class="math inline">\(k\le k&#39;\)</span>, <span class="math inline">\(t\le t&#39;\)</span> and <span class="math inline">\(n\le n&#39;\)</span>.</p>
+</div>
+<div id="def:twopart" class="definition">
+<p><strong>Definition 2</strong> (Two-part code). On a sample <span class="math inline">\(x^{1},\dots,x^{n}\)</span> the observer chooses the program that minimises model length plus data length, <span class="math display">\begin{equation}M^{*}=\arg\min_{M\in\mathcal{M}(k,t)}\Big[\,|M|+\sum_{i=1}^{n}-\log_2 M(x^{i})\Big],
+\label{eq:twopart}\end{equation}</span> where <span class="math inline">\(|M|\)</span> is the program length in bits. The observer’s <em>structure</em> is <span class="math inline">\(S(O)=|M^{*}|\)</span>. Its <em>apparent randomness</em> is <span class="math inline">\(H(O)=\mathbb{E}_P[-\log_2 M^{*}(X)]\)</span>, the expected bits on a fresh observation.</p>
+</div>
+<div class="defprime">
+<p><strong>Definition 2<span class="math inline">\(&#39;\)</span> 1</strong> (Sample-free version). Definition <a href="#def:twopart" data-reference-type="ref" data-reference="def:twopart">2</a> makes <span class="math inline">\(H(O)\)</span> depend on the sample that happened to be drawn. A deterministic alternative uses the index of resolvability of Barron and Cover <span class="citation" data-cites="barron1991"></span>: <span class="math display">\begin{equation}R(O)=\min_{M\in\mathcal{M}(k,t)}\Big[\frac{|M|}{n}+D\big(P\,\big\|\,M\big)\Big],\qquad H(O)=H(X)+R(O).
+\label{eq:resolv}\end{equation}</span></p>
+</div>
+<p>This version is non-increasing in each of <span class="math inline">\(k\)</span>, <span class="math inline">\(t\)</span> and <span class="math inline">\(n\)</span> by construction: a larger class can only lower the minimum, and a larger <span class="math inline">\(n\)</span> only shrinks the first term. Barron and Cover prove that the index bounds the convergence rate of the two-part estimator and the redundancy of its code. The distance in which their bound holds was not checked here, so the link from <span class="math inline">\(R(O)\)</span> to held-out log-loss is still to be verified.</p>
+<p>Each budget, taken alone, recovers a known theory (Table <a href="#tab:special" data-reference-type="ref" data-reference="tab:special">2</a>). The sample budget <span class="math inline">\(n\)</span> enters through the trade-off inside \(\eqref{eq:twopart}\): a model term is worth its bits only if it saves more than it costs over <span class="math inline">\(n\)</span> observations. Section <a href="#sec:visible" data-reference-type="ref" data-reference="sec:visible">8</a> makes this quantitative.</p>
+<div id="tab:special">
+<table>
+<caption>Special cases of the observer.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Budget that binds</th>
+<th style="text-align: left;">What <span class="math inline">\(H(O)\)</span> and <span class="math inline">\(S(O)\)</span> become</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Order <span class="math inline">\(k\)</span> only</td>
+<td style="text-align: left;"><span class="math inline">\(H(O)\)</span> tends to <span class="math inline">\(H_k\)</span>, the order-bounded entropy of Section <a href="#sec:spectrum" data-reference-type="ref" data-reference="sec:spectrum">4</a></td>
+<td style="text-align: left;">Maximum-entropy duality</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Compute <span class="math inline">\(t\)</span> only</td>
+<td style="text-align: left;">Time-bounded entropy and epiplexity: the information in the model that minimises description length under a compute limit</td>
+<td style="text-align: left;"><span class="citation" data-cites="finzi2026"></span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Neither, on one finite string</td>
+<td style="text-align: left;">The model-plus-noise split of algorithmic statistics, where <span class="math inline">\(S\)</span> is a sophistication-type quantity</td>
+<td style="text-align: left;"><span class="citation" data-cites="vv2004 vitanyi2006"></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="sec:spectrum">Order-bounded entropy and the order spectrum</h2>
+<p>An order-<span class="math inline">\(k\)</span> observer with unlimited data and compute still pays <span class="math inline">\(H_k\)</span> bits per observation, and <span class="math inline">\(H_k\)</span> depends on <span class="math inline">\(P\)</span> only through its marginals of size <span class="math inline">\(k\)</span>.</p>
+<div id="def:hk" class="definition">
+<p><strong>Definition 3</strong> (Order-bounded entropy). <span class="math inline">\(H_k(X)\)</span> is the largest entropy among distributions that agree with <span class="math inline">\(P\)</span> on every marginal of size at most <span class="math inline">\(k\)</span>. The maximiser is written <span class="math inline">\(P^{(k)}\)</span>.</p>
+</div>
+<div id="prop:reach" class="proposition">
+<p><strong>Proposition 1</strong> (What an order-<span class="math inline">\(k\)</span> observer can reach). <em><span class="math display">\begin{equation}H_k(X)=H\big(P^{(k)}\big)=\min_{Q\in\overline{\mathcal{E}_{k}}}\mathbb{E}_P\big[-\log_2 Q(X)\big],
+\qquad
+D\big(P\,\big\|\,P^{(k)}\big)=H_k(X)-H(X).
+\label{eq:reach}\end{equation}</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof sketch.</em> For <span class="math inline">\(Q\in\mathcal{E}_{k}\)</span>, <span class="math inline">\(\log Q\)</span> is a sum of functions of at most <span class="math inline">\(k\)</span> coordinates. Its expectation therefore depends on <span class="math inline">\(P\)</span> only through marginals of size at most <span class="math inline">\(k\)</span>, which <span class="math inline">\(P\)</span> and <span class="math inline">\(P^{(k)}\)</span> share. Hence <span class="math display">\[\mathbb{E}_P[-\log_2 Q]=\mathbb{E}_{P^{(k)}}[-\log_2 Q]\;\ge\;H\big(P^{(k)}\big),\]</span> with equality at <span class="math inline">\(Q=P^{(k)}\)</span>, which lies in <span class="math inline">\(\overline{\mathcal{E}_{k}}\)</span> by the maximum-entropy theorem <span class="citation" data-cites="csiszar1975 amari2001"></span>. Setting <span class="math inline">\(Q=P^{(k)}\)</span> in the left-hand side and subtracting <span class="math inline">\(H(X)\)</span> gives the divergence identity. ◻</p>
+</div>
+<div id="def:spectrum" class="definition">
+<p><strong>Definition 4</strong> (Order spectrum). <span class="math inline">\(\Delta_k=H_{k-1}-H_k\)</span> for <span class="math inline">\(k=2,\dots,p\)</span>. This is the connected information of order <span class="math inline">\(k\)</span> of Schneidman, Still, Berry and Bialek <span class="citation" data-cites="schneidman2003"></span>: the entropy decrease relative to the maximum entropy allowed by all marginals one order lower.</p>
+</div>
+<div id="prop:chain" class="proposition">
+<p><strong>Proposition 2</strong> (Monotone chain). <em><span class="math inline">\(H_1\ge H_2\ge\dots\ge H_p=H(X)\)</span>, every <span class="math inline">\(\Delta_k\ge 0\)</span>, and <span class="math display">\begin{equation}\sum_{k=2}^{p}\Delta_k=\sum_{i=1}^{p}H(X_i)-H(X).
+\label{eq:tc}\end{equation}</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof sketch.</em> The constraint sets are nested, so the maxima decrease. <span class="math inline">\(H_1\)</span> is the entropy of the product of the single-variable marginals. At <span class="math inline">\(k=p\)</span> the constraint is <span class="math inline">\(P\)</span> itself. The sum telescopes. ◻</p>
+</div>
+<p>The right-hand side of \(\eqref{eq:tc}\) is the total correlation. The spectrum says at which order each bit of dependence sits.</p>
+<div id="ex:parity" class="example">
+<p><strong>Example 1</strong> (Parity). Take <span class="math inline">\(k-1\)</span> fair bits and let the <span class="math inline">\(k\)</span>-th be their XOR. Every marginal on fewer than <span class="math inline">\(k\)</span> variables is uniform, so the order-bounded entropy stays at <span class="math inline">\(k\)</span> bits for every order below <span class="math inline">\(k\)</span> and drops to <span class="math inline">\(k-1\)</span> at order <span class="math inline">\(k\)</span>. The whole bit of structure sits at the top: <span class="math inline">\(\Delta_k=1\)</span> and every lower term is <span class="math inline">\(0\)</span>.</p>
+</div>
+<p>Figure <a href="#fig:toy" data-reference-type="ref" data-reference="fig:toy">1</a> shows the spectrum of four systems of five binary variables, computed by iterative proportional fitting over the 32 states. The systems are defined in Table <a href="#tab:toy" data-reference-type="ref" data-reference="tab:toy">3</a>. The hidden-cause row anticipates Proposition <a href="#prop:marg" data-reference-type="ref" data-reference="prop:marg">6</a>: a purely pairwise mechanism leaves about 8% of its dependence above order 2 once <span class="math inline">\(H\)</span> goes unobserved.</p>
+<figure id="fig:toy">
+<img src="assets/note-fig-1.svg" />
+<figcaption>Where the structure of four five-variable systems sits. Each bar is one system’s total correlation, split by the order at which it becomes visible. A pairwise observer sees 85–100% of the structure in three systems and none of it in parity.</figcaption>
+</figure>
+<div id="tab:toy">
+<table>
+<caption>The four systems of Figure <a href="#fig:toy" data-reference-type="ref" data-reference="fig:toy">1</a> and their spectra in bits.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">System</th>
+<th style="text-align: left;">Definition</th>
+<th style="text-align: right;"><span class="math inline">\(\Delta_2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\Delta_3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\Delta_4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\Delta_5\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Markov chain</td>
+<td style="text-align: left;"><span class="math inline">\(X_1\)</span> fair; each next bit copies the previous one and flips with probability <span class="math inline">\(0.1\)</span></td>
+<td style="text-align: right;">2.124</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hidden common cause</td>
+<td style="text-align: left;">Hidden bit <span class="math inline">\(H\)</span> is 1 with probability <span class="math inline">\(0.3\)</span>; each <span class="math inline">\(X_i\)</span> is 1 with probability <span class="math inline">\(0.9\)</span> if <span class="math inline">\(H=1\)</span> and <span class="math inline">\(0.2\)</span> if <span class="math inline">\(H=0\)</span>; <span class="math inline">\(H\)</span> is not observed</td>
+<td style="text-align: right;">0.802</td>
+<td style="text-align: right;">0.061</td>
+<td style="text-align: right;">0.006</td>
+<td style="text-align: right;">0.005</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Four-way conjunction</td>
+<td style="text-align: left;"><span class="math inline">\(X_1,\dots,X_4\)</span> fair and independent; <span class="math inline">\(X_5=1\)</span> only when all four are 1</td>
+<td style="text-align: right;">0.285</td>
+<td style="text-align: right;">0.028</td>
+<td style="text-align: right;">0.024</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Five-bit parity</td>
+<td style="text-align: left;"><span class="math inline">\(X_1,\dots,X_4\)</span> fair and independent; <span class="math inline">\(X_5\)</span> is their XOR</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="hidden-structure">Hidden structure</h2>
+<p>What one observer books as noise and a stronger one books as structure is a measurable quantity, in bits per observation.</p>
+<div id="def:gap" class="definition">
+<p><strong>Definition 5</strong> (Hidden-structure gap). For observers <span class="math inline">\(O\le O&#39;\)</span>, <span class="math inline">\(G(O\to O&#39;)=H(O)-H(O&#39;)\)</span>.</p>
+</div>
+<div id="prop:gap" class="proposition">
+<p><strong>Proposition 3</strong> (The gap along the order axis). <em>With unlimited data and compute, and <span class="math inline">\(k&lt;k&#39;\)</span>, <span class="math display">\begin{equation}G(k\to k&#39;)=H_k-H_{k&#39;}=\sum_{j=k+1}^{k&#39;}\Delta_j=D\big(P^{(k&#39;)}\,\big\|\,P^{(k)}\big).
+\label{eq:gap}\end{equation}</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof sketch.</em> The first two equalities are definitions. <span class="math inline">\(P^{(k&#39;)}\)</span> and <span class="math inline">\(P\)</span> share all marginals of size at most <span class="math inline">\(k\)</span>, so the order-<span class="math inline">\(k\)</span> maximiser of <span class="math inline">\(P^{(k&#39;)}\)</span> is <span class="math inline">\(P^{(k)}\)</span>. Proposition <a href="#prop:reach" data-reference-type="ref" data-reference="prop:reach">1</a>, applied to <span class="math inline">\(P^{(k&#39;)}\)</span> in place of <span class="math inline">\(P\)</span>, gives the divergence. ◻</p>
+</div>
+<p>Three properties matter in use.</p>
+<ul>
+<li><p><span class="math inline">\(G\)</span> is a compression rate, so it is also the expected log-loss gain of the stronger model per prediction.</p></li>
+<li><p><span class="math inline">\(G\)</span> cannot be computed from below. It is bounded from below by exhibiting a better model. It is bounded from above only by <span class="math inline">\(H(O)\)</span> minus the true entropy, which is unknown.</p></li>
+<li><p><span class="math inline">\(G\)</span> is additive along the order axis. Whether it splits cleanly across order, compute and samples together is open (Section <a href="#sec:open" data-reference-type="ref" data-reference="sec:open">21</a>).</p></li>
+</ul>
+<h2 id="randomness-certificates-are-observer-relative">Randomness certificates are observer-relative</h2>
+<p>“This is noise” is a statement about an observer class: it never extends upward, and it is still knowledge.</p>
+<div id="def:orandom" class="definition">
+<p><strong>Definition 6</strong> (<span class="math inline">\(O\)</span>-random). <span class="math inline">\(X\)</span> is <span class="math inline">\(O\)</span>-random when the best model available to <span class="math inline">\(O\)</span> is the trivial one. On the order axis this means <span class="math inline">\(H_k=H_1\)</span>. A <em>randomness certificate</em> at level <span class="math inline">\(O\)</span> is the statement that <span class="math inline">\(X\)</span> is <span class="math inline">\(O\)</span>-random.</p>
+</div>
+<p>The trivial model here is independence, not uniformity. A set of independent biased coins counts as <span class="math inline">\(O\)</span>-random although it has first-order structure <span class="math inline">\(\Delta_1\)</span>, so <em>dependence-free at level <span class="math inline">\(O\)</span></em> is the more exact name.</p>
+<div id="prop:cert" class="proposition">
+<p><strong>Proposition 4</strong> (Certificates do not transfer upward). <em></em></p>
+<ol>
+<li><p><em><em>Order.</em> For every <span class="math inline">\(k\)</span> there is a distribution on <span class="math inline">\(k+1\)</span> binary variables that is random at order <span class="math inline">\(k\)</span>, with <span class="math inline">\(H_k=H_1=k+1\)</span> bits, and has true entropy <span class="math inline">\(k\)</span> bits.</em></p></li>
+<li><p><em><em>Compute.</em> If one-way functions exist, there are distributions on long strings that no polynomial-time observer can tell from uniform, although their entropy is far below their length <span class="citation" data-cites="hill1999"></span>.</em></p></li>
+<li><p><em><em>Proof.</em> A consistent formal theory <span class="math inline">\(F\)</span> proves “the shortest description of <span class="math inline">\(x\)</span> is longer than <span class="math inline">\(c\)</span>” for no string <span class="math inline">\(x\)</span> once <span class="math inline">\(c\)</span> passes a constant that depends on <span class="math inline">\(F\)</span>, although almost all strings satisfy it <span class="citation" data-cites="chaitin1974"></span>.</em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof sketch.</em> Part (a) is Example <a href="#ex:parity" data-reference-type="ref" data-reference="ex:parity">1</a> with <span class="math inline">\(k+1\)</span> variables. Parts (b) and (c) are the cited theorems. ◻</p>
+</div>
+<div class="remark">
+<p><em>Remark 1</em> (A certificate is still knowledge). A certificate at level <span class="math inline">\(O\)</span> carries two learned facts. The first is a model: “<span class="math inline">\(p\)</span> fair coins” takes a few bits to state, and it is the best description available. In algorithmic statistics a random object has maximal total complexity and almost no structure <span class="citation" data-cites="vitanyi2006 vs2016"></span>. The second is a bound: <span class="math inline">\(G(O&#39;&#39;\to O)=0\)</span> for every weaker observer <span class="math inline">\(O&#39;&#39;\le O\)</span>, so no effort below <span class="math inline">\(O\)</span> can pay. What a certificate cannot carry is any statement about observers above <span class="math inline">\(O\)</span>. A noise floor is therefore a dated claim: it holds until a stronger observer is tried.</p>
+</div>
+<h2 id="sec:narrow">Conditioning and marginalising change interaction order</h2>
+<p>Stratifying on a variable removes one order from every interaction that variable takes part in. Leaving a variable unmeasured can do the opposite. Neither statement is a general law of simplification, as the remark on colliders below shows.</p>
+<div id="prop:cond" class="proposition">
+<p><strong>Proposition 5</strong> (Conditioning lowers order). <em>Let <span class="math inline">\(P\in\mathcal{E}_{k}\)</span> with potentials <span class="math inline">\(\varphi_A\)</span>. Fix a set <span class="math inline">\(C\)</span> of coordinates at values <span class="math inline">\(c\)</span>. The conditional law of the remaining variables is log-linear with potentials <span class="math display">\[\psi_B(x_B)=\sum_{A:\;A\setminus C=B}\varphi_A\big(x_B,\,c_{A\cap C}\big),\]</span> so a term on <span class="math inline">\(A\)</span> drops from order <span class="math inline">\(|A|\)</span> to order <span class="math inline">\(|A|-|A\cap C|\)</span>, and no term rises.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof sketch.</em> Substitute <span class="math inline">\(x_C=c\)</span> in \(\eqref{eq:loglinear}\) and group the terms by <span class="math inline">\(B=A\setminus C\)</span>. The normaliser depends only on <span class="math inline">\(c\)</span>. ◻</p>
+</div>
+<p>The same substitution applies to a regression function written as a sum of terms on subsets.</p>
+<div id="cor:narrow" class="corollary">
+<p><strong>Corollary 1</strong> (Narrowing trades population for order). <em>Conditioning on <span class="math inline">\(m\)</span> of the variables in an order-<span class="math inline">\(k\)</span> interaction leaves an interaction of order <span class="math inline">\(k-m\)</span> inside the stratum. With <span class="math inline">\(m=k-1\)</span> it is a main effect. The stratum holds a fraction <span class="math inline">\(\pi\)</span> of the population, so the usable sample is <span class="math inline">\(n\pi\)</span>: <span class="math inline">\(\pi=2^{-m}\)</span> for <span class="math inline">\(m\)</span> balanced binary conditions, and <span class="math inline">\(\pi=q^{m}\)</span> for <span class="math inline">\(m\)</span> features of prevalence <span class="math inline">\(q\)</span>.</em></p>
+</div>
+<p>Synthetic lethality is the order-2 case: simultaneous mutation of two genes is lethal while each mutation alone is not, and the pair is used to stratify patients <span class="citation" data-cites="shieh2022"></span>. Selecting patients whose tumour has lost the first gene turns inhibition of the second into a main effect in that stratum.</p>
+<div id="prop:marg" class="proposition">
+<p><strong>Proposition 6</strong> (Marginalising can raise order to the maximum). <em>There are pairwise distributions on <span class="math inline">\((X_1,\dots,X_p,H)\)</span> whose marginal on <span class="math inline">\(X\)</span> has non-zero log-linear interactions at every order from 2 to <span class="math inline">\(p\)</span>, and <span class="math inline">\(\Delta_p&gt;0\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof sketch.</em> Let <span class="math inline">\(H\)</span> be a hidden binary variable and let the <span class="math inline">\(X_i\)</span> be binary and independent given <span class="math inline">\(H\)</span>. Each <span class="math inline">\(X_i\)</span> interacts only with <span class="math inline">\(H\)</span>, so the joint law is pairwise. Summing over <span class="math inline">\(H\)</span> gives <span class="math display">\[\log P(x)=\sum_i a_i x_i+\log\!\Big(1+\exp\big(b+\textstyle\sum_i w_i x_i\big)\Big)+\mathrm{const}.\]</span> The interaction among any <span class="math inline">\(m\)</span> of the variables is an <span class="math inline">\(m\)</span>-th mixed finite difference of <span class="math inline">\(u\mapsto\log(1+e^{u})\)</span>. That function is analytic and not a polynomial, so for generic parameters the differences are non-zero at every order. A non-zero top-order term puts <span class="math inline">\(P\)</span> outside <span class="math inline">\(\mathcal{E}_{p-1}\)</span>, hence <span class="math inline">\(\Delta_p&gt;0\)</span>. Symmetric parameter choices can cancel individual orders. ◻</p>
+</div>
+<div class="remark">
+<p><em>Remark 2</em> (Colliders). Proposition <a href="#prop:cond" data-reference-type="ref" data-reference="prop:cond">5</a> compares the stratum with the joint model that already contains the conditioned variable. An analyst usually compares it with the model that ignores that variable. Against that baseline, conditioning on a common effect of two independent causes creates an interaction between them, which is Berkson’s bias, and marginalising over it removes one. Selecting patients on an outcome-like variable, such as responders or hospitalised cases, can therefore manufacture interactions. Narrowing is safe on causes and baseline features, not on consequences.</p>
+</div>
+<p>Apparent high order therefore has three distinct sources, with three different remedies (Table <a href="#tab:sources" data-reference-type="ref" data-reference="tab:sources">4</a>). The third row follows from the same finite-difference argument applied to <span class="math inline">\(y=g(\text{additive score})\)</span>. The second has an independent proof for Gaussian systems: pairwise interactions can produce synergy-dominated statistics with no high-order mechanism at all <span class="citation" data-cites="caprioglio2026"></span>.</p>
+<div id="tab:sources">
+<table>
+<caption>Three sources of apparent high order.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Mechanism</th>
+<th style="text-align: left;">How it shows</th>
+<th style="text-align: left;">Remedy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Real conjunction</td>
+<td style="text-align: left;">Several factors must be present together</td>
+<td style="text-align: left;">Persists when covariates are added; collapses inside the right stratum</td>
+<td style="text-align: left;">Condition on the partners, or climb through lower-order footprints</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unmeasured variable</td>
+<td style="text-align: left;">A hidden factor couples many measured ones (Proposition <a href="#prop:marg" data-reference-type="ref" data-reference="prop:marg">6</a>)</td>
+<td style="text-align: left;">Order falls once the factor is measured and conditioned on</td>
+<td style="text-align: left;">Measure it: a new assay or modality</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Measurement scale</td>
+<td style="text-align: left;">An additive trait read through a nonlinear scale</td>
+<td style="text-align: left;">One monotone transform of the outcome removes most interaction terms</td>
+<td style="text-align: left;">Fit the scale before fitting interactions</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="sec:visible">When high-order structure becomes visible</h2>
+<p>A sparse high-order term is cheap in samples and expensive in search; a dense one is expensive in both. Whether lower-order terms point to it decides which regime applies.</p>
+<div id="prop:visible" class="proposition">
+<p><strong>Proposition 7</strong> (Visibility threshold). <em>Take an observer whose code names a <span class="math inline">\(k\)</span>-subset with <span class="math inline">\(\log_2\binom{p}{k}\)</span> bits and then states its parameters. Suppose a term on a subset <span class="math inline">\(A\)</span> lowers the expected code length by <span class="math inline">\(\delta\)</span> bits per observation. The term shortens that observer’s two-part code exactly when <span class="math display">\begin{equation}n\,\delta&gt;\log_2\binom{p}{k}+c_{\mathrm{par}},
+\label{eq:visible}\end{equation}</span> where <span class="math inline">\(c_{\mathrm{par}}\)</span> is the bits needed to state its parameters, about <span class="math inline">\(\tfrac12\log_2 n\)</span> each.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof sketch.</em> Naming one of the <span class="math inline">\(\binom{p}{k}\)</span> subsets under a uniform prior costs <span class="math inline">\(\log_2\binom{p}{k}\)</span> bits, and the parameters cost <span class="math inline">\(c_{\mathrm{par}}\)</span>. The term pays for itself only when the saving over <span class="math inline">\(n\)</span> observations exceeds that cost. ◻</p>
+</div>
+<p>This is bookkeeping for one code, not a detection theorem, and <span class="math inline">\(\delta\)</span> is not known in advance. Under Definition <a href="#def:twopart" data-reference-type="ref" data-reference="def:twopart">2</a> a structured subset can have a shorter name than <span class="math inline">\(\log_2\binom{p}{k}\)</span> bits, so the inequality is sufficient for visibility and not necessary. A prior that favours plausible subsets, such as members of one pathway, replaces <span class="math inline">\(\log_2\binom{p}{k}\)</span> by the negative log of the prior mass on <span class="math inline">\(A\)</span>. Prior knowledge is worth exactly the bits it removes from this threshold. Table <a href="#tab:threshold" data-reference-type="ref" data-reference="tab:threshold">5</a> gives numbers for <span class="math inline">\(p=20{,}000\)</span> genes. The threshold barely moves with <span class="math inline">\(k\)</span>. Four other things decide the real cost.</p>
+<div id="tab:threshold">
+<table>
+<caption>Visibility threshold for <span class="math inline">\(p=20{,}000\)</span> and one parameter per term.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Order <span class="math inline">\(k\)</span></th>
+<th style="text-align: right;">Subsets <span class="math inline">\(\binom{p}{k}\)</span></th>
+<th style="text-align: right;">Bits to name one</th>
+<th style="text-align: right;">Smallest visible <span class="math inline">\(\delta\)</span> at <span class="math inline">\(n=10{,}000\)</span> (bits per observation)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><span class="math inline">\(2.0\times10^{8}\)</span></td>
+<td style="text-align: right;">27.6</td>
+<td style="text-align: right;">0.0034</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><span class="math inline">\(1.3\times10^{12}\)</span></td>
+<td style="text-align: right;">40.3</td>
+<td style="text-align: right;">0.0047</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><span class="math inline">\(6.7\times10^{15}\)</span></td>
+<td style="text-align: right;">52.6</td>
+<td style="text-align: right;">0.0059</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h5 id="rarity.">Rarity.</h5>
+<p>If the term lives where <span class="math inline">\(k\)</span> binary features of prevalence <span class="math inline">\(q\)</span> co-occur, only a fraction <span class="math inline">\(q^{k}\)</span> of observations carry it. With <span class="math inline">\(q=0.1\)</span> and <span class="math inline">\(k=3\)</span> that is 100 of 100<span>,</span>000 observations; with <span class="math inline">\(q=0.05\)</span> it is about 13. For rare features the sample budget binds first.</p>
+<h5 id="density.">Density.</h5>
+<p>A generic order-<span class="math inline">\(k\)</span> function has one coefficient per subset: <span class="math inline">\(1.3\times10^{12}\)</span> at order 3 on binary data. No sample pays for that. Only compressible high-order structure is learnable: sparse, low-rank, or generated by a short rule.</p>
+<h5 id="search.">Search.</h5>
+<p>Even one sparse term must be found. For a <span class="math inline">\(k\)</span>-sparse parity among <span class="math inline">\(p\)</span> bits, about <span class="math inline">\(k\log_2 p\)</span> samples suffice in principle, yet statistical-query algorithms need on the order of <span class="math inline">\(p^{k}\)</span> queries <span class="citation" data-cites="barak2022"></span>.</p>
+<h5 id="stepping-stones.">Stepping stones.</h5>
+<p>The search collapses when lower-order terms point to higher-order ones. Abbe, Boix-Adserà and Misiakiewicz <span class="citation" data-cites="abbe2023"></span> define the <em>leap</em> of a function: order its terms so that each adds as few new coordinates as possible; the leap is the largest such addition. A lone <span class="math inline">\(k\)</span>-way monomial has leap <span class="math inline">\(k\)</span>. The staircase <span class="math inline">\(x_1+x_1x_2+x_1x_2x_3\)</span> has leap 1. They conjecture that SGD-trained networks learn a function of low-dimensional support in time set by its leap, not its degree, and prove a version for two-layer networks on Gaussian data. Leap-1 functions are the merged-staircase class of <span class="citation" data-cites="abbe2022"></span>.</p>
+<p>An observer’s effective order is therefore the leap it can make, not the degree it can represent (Table <a href="#tab:regimes" data-reference-type="ref" data-reference="tab:regimes">6</a>).</p>
+<div id="tab:regimes">
+<table>
+<caption>Three regimes of high-order structure.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Structure</th>
+<th style="text-align: left;">Samples</th>
+<th style="text-align: left;">Search</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Sparse with stepping stones (leap 1)</td>
+<td style="text-align: left;">About <span class="math inline">\(k\log_2 p/\delta\)</span></td>
+<td style="text-align: left;">About <span class="math inline">\(p\)</span> per step</td>
+<td style="text-align: left;">Marker, then stratum, then second marker</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sparse without stepping stones (leap <span class="math inline">\(k\)</span>)</td>
+<td style="text-align: left;">About <span class="math inline">\(k\log_2 p/\delta\)</span></td>
+<td style="text-align: left;">About <span class="math inline">\(p^{k}\)</span></td>
+<td style="text-align: left;">Parity; exact compensation between partners</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Dense at order <span class="math inline">\(k\)</span></td>
+<td style="text-align: left;">At least the number of coefficients, about <span class="math inline">\(p^{k}\)</span></td>
+<td style="text-align: left;">Not the binding cost</td>
+<td style="text-align: left;">Arbitrary lookup table</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h5 id="conjunctions-leak-downward-only-when-their-features-are-common.">Conjunctions leak downward only when their features are common.</h5>
+<p>Take an outcome that needs <span class="math inline">\(k\)</span> independent binary features, each of prevalence <span class="math inline">\(q\)</span>, all present. A single feature shifts the outcome by <span class="math inline">\(q^{k-1}\)</span> of the full effect, and the best additive model explains this share of the outcome variance: <span class="math display">\begin{equation}\frac{V_{\text{additive}}}{V_{\text{total}}}=\frac{k\,q^{k-1}(1-q)}{1-q^{k}}.
+\label{eq:conj}\end{equation}</span> The derivation is one line. The outcome <span class="math inline">\(Y=\prod_i X_i\)</span> has variance <span class="math inline">\(q^k(1-q^k)\)</span> and its regression coefficient on each <span class="math inline">\(X_i\)</span> is <span class="math inline">\(q^{k-1}\)</span>, so the additive part has variance <span class="math inline">\(k\,q^{2(k-1)}\,q(1-q)\)</span>.</p>
+<div id="tab:conj">
+<table>
+<caption>Share of a conjunction’s variance explained by the best additive model, from \(\eqref{eq:conj}\).</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Features needed, <span class="math inline">\(k\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(q=0.1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(q=0.5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(q=0.9\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">18%</td>
+<td style="text-align: right;">67%</td>
+<td style="text-align: right;">95%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3</td>
+<td style="text-align: right;">2.7%</td>
+<td style="text-align: right;">43%</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4</td>
+<td style="text-align: right;">0.4%</td>
+<td style="text-align: right;">27%</td>
+<td style="text-align: right;">85%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A conjunction of common features looks additive. A conjunction of rare features is almost invisible at order 1, and that is the case precision medicine cares about. Quantitative genetics has the general version: additive variance dominates at extreme allele frequencies in most models, with named exceptions <span class="citation" data-cites="hill2008"></span>.</p>
+<p>In bits the answer also depends on noise. The noise-free four-way conjunction of Figure <a href="#fig:toy" data-reference-type="ref" data-reference="fig:toy">1</a> keeps 85% of its dependence at joint order 2. With 5% outcome noise that falls to 52% at <span class="math inline">\(q=0.5\)</span> and to 1% at <span class="math inline">\(q=0.1\)</span>.</p>
+<p>Statistics has long used the leap-1 assumption under the names heredity and marginality: an interaction is admitted only if its parent terms are <span class="citation" data-cites="nelder1977 bien2013"></span>. Clinical narrowing is the same climb done by hand: find a marker with a main effect, stratify, then look for the next effect inside the stratum.</p>
+<h2 id="sec:evidence">What the biology evidence says</h2>
+<p>The evidence does not support “biology is high-order everywhere”. Where the spectrum has been measured carefully it sits at low order; real higher-order terms exist in gene networks; at the cell level almost no observer has yet shown a held-out gain beyond order 1 (Table <a href="#tab:evidence" data-reference-type="ref" data-reference="tab:evidence">8</a>).</p>
+<div id="tab:evidence">
+<table>
+<caption>Evidence on interaction order by biological scale.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Scale</th>
+<th style="text-align: left;">Finding</th>
+<th style="text-align: left;">Reading in this framework</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Protein sequence to function</td>
+<td style="text-align: left;">Across 20 combinatorial mutagenesis datasets, first-order effects, pairwise interactions and one sigmoid nonlinearity explain a median 96% of phenotypic variance, and over 92% in every dataset</td>
+<td style="text-align: left;">The spectrum sits at orders 1 and 2 once the measurement scale is fitted</td>
+<td style="text-align: left;"><span class="citation" data-cites="park2024"></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Retinal neurons</td>
+<td style="text-align: left;">Pairwise maximum-entropy models capture about 90% of the multi-information in groups of 10 cells</td>
+<td style="text-align: left;"><span class="math inline">\(\Delta_2\)</span> dominates</td>
+<td style="text-align: left;"><span class="citation" data-cites="schneidman2006"></span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Yeast gene networks</td>
+<td style="text-align: left;">About 200<span>,</span>000 triple mutants built; more than 30% of trigenic interactions were not anticipated from double mutants</td>
+<td style="text-align: left;">Real order-3 terms; for roughly a third, the pairwise data gave no warning</td>
+<td style="text-align: left;"><span class="citation" data-cites="rusk2018"></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Human cell lines, predicting perturbation response</td>
+<td style="text-align: left;">Five foundation models and two other deep models all had higher error than an additive baseline on double perturbations; none consistently beat a mean or linear model on unseen single perturbations</td>
+<td style="text-align: left;">No held-out gain beyond order 1 shown</td>
+<td style="text-align: left;"><span class="citation" data-cites="ahlmann2025"></span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Human cell lines, recovering causal networks</td>
+<td style="text-align: left;">Of four models tested, only STATE clearly exceeded a sparse linear baseline, at a causal <span class="math inline">\(F_1\)</span> of 0.462</td>
+<td style="text-align: left;">A first gap above the linear observer, still small</td>
+<td style="text-align: left;"><span class="citation" data-cites="alwani2026"></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The protein row is contested. Dupic, Phillips and Desai argue that higher-order terms, though small in variance, are widespread and significant; the original authors reply that this comes from bias in reference-based regression <span class="citation" data-cites="park2024response"></span>. The same paper names two reasons earlier studies saw pervasive high order: analysis relative to a single reference sequence, and unmodelled global nonlinearity. Both are sources in Table <a href="#tab:sources" data-reference-type="ref" data-reference="tab:sources">4</a>, and neither is a real conjunction.</p>
+<p>The toy systems are consistent with these numbers. A hidden common cause puts 92% of its total correlation at order 2 in Figure <a href="#fig:toy" data-reference-type="ref" data-reference="fig:toy">1</a>, close to the 90% measured in retina; other parameter choices give between 77% and nearly 100%.</p>
+<p>At the cell level the binding budget is unknown. Proposition <a href="#prop:visible" data-reference-type="ref" data-reference="prop:visible">7</a> says single sparse terms are affordable in samples, so the failure to beat additive baselines points to rarity, measurement noise or search cost. This is an inference, not a measured result.</p>
+<h5 id="a-spectrum-is-not-a-mechanism.">A spectrum is not a mechanism.</h5>
+<p>It is a property of the function and the population together. In quantitative genetics additive variance typically accounts for over half, and often close to 100%, of genetic variance even when gene action is interactive <span class="citation" data-cites="hill2008"></span>. Variance components should therefore not be used to infer genetic architecture <span class="citation" data-cites="huang2016"></span>. Low-order dominance in this note carries the same warning.</p>
+<h5 id="small-systems-do-not-extrapolate.">Small systems do not extrapolate.</h5>
+<p>The retina figure comes from groups of 10 cells. Pairwise results on small subsystems generally have no predictive power for large ones below a crossover size <span class="citation" data-cites="roudi2009"></span>.</p>
+<h2 id="sec:protocol">Estimating the order spectrum</h2>
+<p>The spectrum can be estimated on any dataset by scoring a ladder of nested models on sealed data, in bits.</p>
+<ol>
+<li><p><strong>Seal a held-out set before modelling.</strong> Nobody tunes on it.</p></li>
+<li><p><strong>Fit a ladder of nested models on the rest.</strong> Order 1, independent or additive. Order 1 plus one monotone transform of the outcome. Order 2. Order 3 restricted to subsets whose lower-order terms are non-zero, which is leap 1. An unrestricted model.</p></li>
+<li><p><strong>Score every rung on the sealed set in bits per observation</strong>, as negative log-likelihood in base 2. Differences between adjacent rungs estimate <span class="math inline">\(\Delta_k\)</span>. The difference between any rung and the unrestricted model is a lower bound on <span class="math inline">\(G\)</span>.</p></li>
+<li><p><strong>Repeat at <span class="math inline">\(n/4\)</span>, <span class="math inline">\(n/2\)</span> and <span class="math inline">\(n\)</span>.</strong> A rung whose score still improves with <span class="math inline">\(n\)</span> is sample-limited. A rung that stays flat has reached its floor.</p></li>
+<li><p><strong>Add one measured covariate or modality and refit the low rungs.</strong> A large drop at order 1 or 2 points to an unmeasured variable, not to a real conjunction.</p></li>
+<li><p><strong>Report the spectrum</strong>, not a single accuracy figure.</p></li>
+</ol>
+<p>Three limits apply. Held-out code length is an upper bound on <span class="math inline">\(H(O)\)</span>, so each rung is estimated from above and differences can err in either direction. Exact order-<span class="math inline">\(k\)</span> maximum-entropy fitting is intractable for large <span class="math inline">\(p\)</span>; pseudo-likelihood or neural estimators replace it, with unknown bias. A flat ladder does not certify noise (Proposition <a href="#prop:cert" data-reference-type="ref" data-reference="prop:cert">4</a>); it certifies that these observers found nothing.</p>
+<h2 id="sec:measured">A measured spectrum: CRISPRa double perturbations in K562</h2>
+<p>On a real double-perturbation screen, first-order terms account for 89% of the explainable variance and 1.31 of 2.00 bits. Pairwise interactions add 4.7% and 0.29 bits. A further 0.25 bits remain above the estimated noise floor.</p>
+<h3 id="data">Data</h3>
+<p>The growth-phenotype maps published with Norman et al. <span class="citation" data-cites="norman2019"></span>: 228 guides (112 genes, most with two guides, plus 15 negative controls), every guide pair in both orientations, <span class="math inline">\(228^2=51{,}984\)</span> measurements in each of two replicates. Write <span class="math inline">\(y^{(r)}_{ij}\)</span> for the phenotype of the pair with guide <span class="math inline">\(i\)</span> in the first position and guide <span class="math inline">\(j\)</span> in the second, in replicate <span class="math inline">\(r\)</span>, and <span class="math inline">\(g(i)\)</span> for the gene targeted by guide <span class="math inline">\(i\)</span>. The single-cell expression data of the same study sits on a host this analysis could not reach.</p>
+<h3 id="protocol-as-run">Protocol as run</h3>
+<p>Replicate 1 trains every rung. Replicate 2 is sealed: 20% of its entries calibrate one slope and one intercept per rung and pick the shrinkage weights of the pairwise rung, and the other 80% are scored. Scores cover the 44<span>,</span>954 ordered pairs of two different targeted genes (about 36<span>,</span>000 scored per split) and are means over 20 random calibration splits. Pairs of two guides for the same gene are left out of fitting. Standard errors come from a jackknife over the 112 genes.</p>
+<p>The rungs are <span class="math display">\begin{equation}\begin{aligned}
+\text{R0:}\quad &amp; \hat y_{ij}=\mu, \\
+\text{R1, gene level:}\quad &amp; \hat y_{ij}=\mu+\alpha_{g(i)}+\beta_{g(j)}, \\
+\text{R1, guide level:}\quad &amp; \hat y_{ij}=a_i+b_j, \\
+\text{R1g:}\quad &amp; \hat y_{ij}=\phi(a_i+b_j),\qquad \phi(s)=s+c_2s^2+c_3s^3, \label{eq:r1g}\\
+\text{R2, gene pair:}\quad &amp; \hat y_{ij}=\phi(a_i+b_j)+I_{g(i)g(j)}, \\
+\text{R2, shrunken:}\quad &amp; \hat y_{ij}=\phi(a_i+b_j)+\kappa\,I_{g(i)g(j)}+\lambda\big(J_{ij}-I_{g(i)g(j)}\big), \\
+\text{Memorised:}\quad &amp; \hat y_{ij}=y^{(1)}_{ij}.
+\end{aligned}\end{equation}</span> Here <span class="math inline">\(I\)</span> is the symmetric gene-pair mean of the residuals of \(\eqref{eq:r1g}\), <span class="math inline">\(J\)</span> is the symmetric guide-pair mean of the same residuals over the two orientations, and <span class="math inline">\(\kappa,\lambda\in[0,1]\)</span> are picked on the calibration entries (<span class="math inline">\(\kappa=0.8\)</span> and <span class="math inline">\(\lambda=0.4\)</span> at full size). The fitted transform has <span class="math inline">\(c_2=0.147\)</span> and <span class="math inline">\(c_3=-0.210\)</span>.</p>
+<p>The code is Gaussian. A rung with held-out mean squared error <span class="math inline">\(\mathrm{MSE}\)</span> costs <span class="math inline">\(\tfrac12\log_2(2\pi e\,\mathrm{MSE})\)</span> bits per measurement, so one rung beats another by <span class="math display">\[\Delta=\tfrac12\log_2\frac{\mathrm{MSE}_{\text{before}}}{\mathrm{MSE}_{\text{after}}}\quad\text{bits}.\]</span> The noise floor is estimated as half the error of the memorised rung, which is exact when both replicates carry equal independent noise after calibration. Explainable variance is the error of R0 minus the floor. An independent estimate from the two orientations of each guide pair inside the sealed replicate gives an upper bound of 0.00216 for the same quantity.</p>
+<h3 id="results">Results</h3>
+<div id="tab:ladder">
+<table>
+<caption>The ladder on the sealed replicate. MSE is the held-out mean squared error; variance share is the share of explainable variance added by the rung. Standard errors are from a jackknife over genes. Not reached by any rung: 0.247 bits, or 2.7% of explainable variance.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rung</th>
+<th style="text-align: right;">Params</th>
+<th style="text-align: right;">MSE</th>
+<th style="text-align: right;"><span class="math inline">\(R^2\)</span></th>
+<th style="text-align: right;">Bits above floor</th>
+<th style="text-align: right;">Step in bits (s.e.)</th>
+<th style="text-align: right;">Variance share</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">R0, constant</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.03412</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">2.003</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R1, additive by gene</td>
+<td style="text-align: right;">227</td>
+<td style="text-align: right;">0.00908</td>
+<td style="text-align: right;">0.734</td>
+<td style="text-align: right;">1.049</td>
+<td style="text-align: right;">0.955 (0.08)</td>
+<td style="text-align: right;">78.2%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R1, additive by guide</td>
+<td style="text-align: right;">456</td>
+<td style="text-align: right;">0.00558</td>
+<td style="text-align: right;">0.836</td>
+<td style="text-align: right;">0.697</td>
+<td style="text-align: right;">0.351 (0.06)</td>
+<td style="text-align: right;">10.9%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R1g, global cubic transform</td>
+<td style="text-align: right;">458</td>
+<td style="text-align: right;">0.00448</td>
+<td style="text-align: right;">0.869</td>
+<td style="text-align: right;">0.540</td>
+<td style="text-align: right;">0.158 (0.03)</td>
+<td style="text-align: right;">3.4%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R2, pairwise terms, shrunken</td>
+<td style="text-align: right;">26<span>,</span>566</td>
+<td style="text-align: right;">0.00299</td>
+<td style="text-align: right;">0.912</td>
+<td style="text-align: right;">0.247</td>
+<td style="text-align: right;">0.293 (0.03)</td>
+<td style="text-align: right;">4.7%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R2, gene pairs, no shrinkage</td>
+<td style="text-align: right;">6<span>,</span>786</td>
+<td style="text-align: right;">0.00335</td>
+<td style="text-align: right;">0.902</td>
+<td style="text-align: right;">0.330</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R2, guide pairs without pooling</td>
+<td style="text-align: right;">26<span>,</span>564</td>
+<td style="text-align: right;">0.00339</td>
+<td style="text-align: right;">0.901</td>
+<td style="text-align: right;">0.337</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Memorised training value</td>
+<td style="text-align: right;">51<span>,</span>984</td>
+<td style="text-align: right;">0.00424</td>
+<td style="text-align: right;">0.876</td>
+<td style="text-align: right;">0.500</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Estimated noise floor</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.00212</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure id="fig:ladder">
+<img src="assets/note-fig-2.svg" />
+<figcaption>What each rung still leaves unexplained on the sealed replicate. First-order terms remove 1.31 of 2.00 bits; pairwise terms remove 0.29. Bits weight the late steps more than variance does, because every halving of the residual costs the same half bit.</figcaption>
+</figure>
+<p>Five findings follow from Table <a href="#tab:ladder" data-reference-type="ref" data-reference="tab:ladder">9</a> and Figures <a href="#fig:ladder" data-reference-type="ref" data-reference="fig:ladder">2</a> and <a href="#fig:scaling" data-reference-type="ref" data-reference="fig:scaling">3</a>.</p>
+<ul>
+<li><p><strong>Low order dominates in this screen.</strong> Order 1 carries 89.2% of the explainable variance, and 92.6% with the global transform. Whatever the noise floor, the guide-level additive rung explains 83.6% of all held-out variance.</p></li>
+<li><p><strong>A measured covariate moved 0.35 bits out of apparent noise.</strong> Guide identity is step 5 of the protocol: what looked like scatter around gene-level effects was a first-order term.</p></li>
+<li><p><strong>The scale rung is cheap and large.</strong> One cubic transform shared by all pairs is worth 0.16 bits for 2 parameters. About 26<span>,</span>000 pairwise parameters are worth 0.29 bits.</p></li>
+<li><p><strong>Pooling by gene loses little.</strong> Gene-pair terms alone reach <span class="math inline">\(R^2=0.902\)</span> with 6<span>,</span>786 parameters; guide-pair detail adds 0.010. The memorised rung scores 0.25 bits worse than the shrunken one, which is replicate noise and not a finding about biology.</p></li>
+<li><p><strong>The pairwise gain is sample-limited; first-order terms are not.</strong> With shrinkage the pairwise rung beats the first-order rungs at every sample size, and its advantage grows from 0.05 to 0.10, 0.19 and 0.29 bits as the data doubles three times (Figure <a href="#fig:scaling" data-reference-type="ref" data-reference="fig:scaling">3</a>). It is still growing at full size, so more replicates would recover part of the 0.25 bits that remain. Without shrinkage the same terms make held-out prediction worse below a quarter of the data. That is an estimator failing, not structure being absent: Proposition <a href="#prop:visible" data-reference-type="ref" data-reference="prop:visible">7</a> describes when a term pays for an unregularised code, and shrinkage is how a real observer avoids paying before it does. The first-order rungs move by less than 0.04 bits across the whole range.</p></li>
+</ul>
+<figure id="fig:scaling">
+<img src="assets/note-fig-3.svg" />
+<figcaption>Sample scaling. Random subsets of replicate-1 entries train each rung; scores are means of 5 draws below full size. Lower is better. With shrinkage the pairwise rung is ahead at every size; without it, it falls behind below a quarter of the data (dashed, 0.636, 0.571, 0.444 and 0.329 bits). The first-order rungs sit at 0.575, 0.552, 0.543 and 0.538 bits.</figcaption>
+</figure>
+<h3 id="limits">Limits</h3>
+<ul>
+<li><p>The noise floor, a mean squared error of 0.00212, assumes equal noise in both replicates after calibration. The orientation-based upper bound of 0.00216 supports it.</p></li>
+<li><p>Pair data cannot show order 3. Anything above order 2 is invisible by design.</p></li>
+<li><p>The phenotype is growth, one number per perturbation. Expression phenotypes may behave differently.</p></li>
+<li><p>The genes were chosen for growth effects and every pair is measured equally often. Low-order dominance here says nothing about populations where the features are rare or co-occur rarely, which is where \(\eqref{eq:conj}\) predicts the opposite.</p></li>
+<li><p>For the same reason the screen cannot test for interactions without stepping stones: 106 of 112 genes have a detectable single effect, and only 15 of 6<span>,</span>216 gene pairs have no detectable parent.</p></li>
+<li><p>Entries share guides and are not independent. The jackknife errors are approximate. Swapping the two replicates gives steps of 0.961, 0.349, 0.148 and 0.291 bits, each within 0.01 of Table <a href="#tab:ladder" data-reference-type="ref" data-reference="tab:ladder">9</a>.</p></li>
+</ul>
+<h2 id="sec:protein">A second check: ten protein landscapes</h2>
+<p>On ten binary protein landscapes, one sigmoid scale plus pairwise terms explain a median 96.5% of held-out variance, rank-changing interaction is rare, and almost every detectable third-order term has detectable pairwise parents.</p>
+<h3 id="data-and-method">Data and method</h3>
+<p>The data are the ten two-state combinatorial datasets shipped with Park, Metzger and Thornton <span class="citation" data-cites="parkdata"></span>: 11 to 16 sites and 1<span>,</span>181 to 65<span>,</span>336 genotypes each, covering antibody binding, a fluorescent protein and a viral spike. A fifth of the genotypes is held out. With <span class="math inline">\(x\in\{-1,+1\}^L\)</span> the genotype in background-averaged coding, the rungs are <span class="math display">\[\begin{aligned}
+\text{additive:}\quad &amp; \hat y=\beta_0+\textstyle\sum_i\beta_i x_i, \\
+\text{with link, order } m:\quad &amp; \hat y=\ell+(u-\ell)\,\sigma\Big(\beta_0+\textstyle\sum_{|A|\le m}\beta_A\prod_{i\in A}x_i\Big),\qquad m=1,2,3,
+\end{aligned}\]</span> with <span class="math inline">\(\sigma\)</span> the logistic function and free bounds <span class="math inline">\(\ell,u\)</span>. This is an independent implementation, not the authors’ code. The additive-with-link rung needed many starting points; a single start failed completely on one dataset.</p>
+<h3 id="results-1">Results</h3>
+<div id="tab:protein">
+<table>
+<caption>Ten binary protein landscapes. Scale share is the share of all non-additive bits gained by the link alone. Sign changes are the share of testable mutation-effect pairs whose effect changes sign with the state of a second site, both effects exceeding three residual standard deviations.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;"></th>
+<th style="text-align: right;"></th>
+<th colspan="4" style="text-align: center;">Held-out <span class="math inline">\(R^2\)</span></th>
+<th style="text-align: right;">Scale share</th>
+<th style="text-align: right;">Sign</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span>4-7</span> Dataset</td>
+<td style="text-align: right;">Sites</td>
+<td style="text-align: right;">Genotypes</td>
+<td style="text-align: right;">additive</td>
+<td style="text-align: right;">+ link</td>
+<td style="text-align: right;">+ pairs</td>
+<td style="text-align: right;">+ triples</td>
+<td style="text-align: right;">of bits</td>
+<td style="text-align: right;">changes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CH65-G189E</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">63<span>,</span>756</td>
+<td style="text-align: right;">0.737</td>
+<td style="text-align: right;">0.821</td>
+<td style="text-align: right;">0.956</td>
+<td style="text-align: right;">0.972</td>
+<td style="text-align: right;">17%</td>
+<td style="text-align: right;">0.6%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CH65-MA90</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">61<span>,</span>411</td>
+<td style="text-align: right;">0.768</td>
+<td style="text-align: right;">0.794</td>
+<td style="text-align: right;">0.972</td>
+<td style="text-align: right;">0.985</td>
+<td style="text-align: right;">4%</td>
+<td style="text-align: right;">1.6%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CH65-SI06</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">63<span>,</span>842</td>
+<td style="text-align: right;">0.752</td>
+<td style="text-align: right;">0.875</td>
+<td style="text-align: right;">0.963</td>
+<td style="text-align: right;">0.977</td>
+<td style="text-align: right;">29%</td>
+<td style="text-align: right;">1.0%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CR6261-H1</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">1<span>,</span>613</td>
+<td style="text-align: right;">0.686</td>
+<td style="text-align: right;">0.913</td>
+<td style="text-align: right;">0.968</td>
+<td style="text-align: right;">0.985</td>
+<td style="text-align: right;">42%</td>
+<td style="text-align: right;">0.3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CR6261-H9</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">1<span>,</span>181</td>
+<td style="text-align: right;">0.856</td>
+<td style="text-align: right;">0.911</td>
+<td style="text-align: right;">0.963</td>
+<td style="text-align: right;">0.993</td>
+<td style="text-align: right;">16%</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CR9114-B</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">65<span>,</span>336</td>
+<td style="text-align: right;">0.011</td>
+<td style="text-align: right;">0.977</td>
+<td style="text-align: right;">0.976</td>
+<td style="text-align: right;">0.978</td>
+<td style="text-align: right;">97%</td>
+<td style="text-align: right;">2.5%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CR9114-H1</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">59<span>,</span>474</td>
+<td style="text-align: right;">0.607</td>
+<td style="text-align: right;">0.767</td>
+<td style="text-align: right;">0.955</td>
+<td style="text-align: right;">0.977</td>
+<td style="text-align: right;">18%</td>
+<td style="text-align: right;">0.8%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CR9114-H3</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">63<span>,</span>080</td>
+<td style="text-align: right;">0.270</td>
+<td style="text-align: right;">0.931</td>
+<td style="text-align: right;">0.976</td>
+<td style="text-align: right;">0.988</td>
+<td style="text-align: right;">58%</td>
+<td style="text-align: right;">2.6%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">avGFP</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">8<span>,</span>192</td>
+<td style="text-align: right;">0.111</td>
+<td style="text-align: right;">0.554</td>
+<td style="text-align: right;">0.948</td>
+<td style="text-align: right;">0.975</td>
+<td style="text-align: right;">19%</td>
+<td style="text-align: right;">4.6%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">spike</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">32<span>,</span>565</td>
+<td style="text-align: right;">0.869</td>
+<td style="text-align: right;">0.886</td>
+<td style="text-align: right;">0.968</td>
+<td style="text-align: right;">0.987</td>
+<td style="text-align: right;">6%</td>
+<td style="text-align: right;">0.8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Median</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.711</td>
+<td style="text-align: right;">0.881</td>
+<td style="text-align: right;">0.965</td>
+<td style="text-align: right;">0.982</td>
+<td style="text-align: right;">19%</td>
+<td style="text-align: right;">0.9%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The pairwise column reproduces the published figure of a median 96% and more than 92% in every dataset <span class="citation" data-cites="park2024"></span>.</p>
+<h5 id="coordinates-open-problem-4.">Coordinates (open problem 4).</h5>
+<p>The scale alone accounts for between 4% and 97% of the non-additive bits. CR9114-B is the extreme: an additive model explains 1% of the variance on the raw scale and 98% inside one sigmoid. What looks like pure high-order structure is a threshold on an additive score. Sign changes, the only interactions no monotone transform can remove, affect 0% to 4.6% of testable effect pairs. Scale is not the whole story, however. Inside the sigmoid, pairwise terms still add a median 0.90 bits and third-order terms 0.48 bits. In variance the third-order step is small, a median 1.7 points of <span class="math inline">\(R^2\)</span>.</p>
+<h5 id="stepping-stones-open-problem-3.">Stepping stones (open problem 3).</h5>
+<p>Each term is estimated twice, on two random halves of the genotypes, and called detectable when its mean exceeds three split-half standard errors. Of 1<span>,</span>143 detectable third-order terms, 5 have no detectable pairwise parent. That is 0.4%, against 14.5% of all triples. In the seven largest datasets, 57% to 96% of the reproducible third-order signal sits in triples whose three pairs are all detectable.</p>
+<h5 id="control-a-flexible-link.">Control: a flexible link.</h5>
+<p>Replacing the sigmoid with a free monotone link leaves the result standing in seven datasets and changes it in two (Table <a href="#tab:flex" data-reference-type="ref" data-reference="tab:flex">11</a>). The link is a sum of five sigmoids with non-negative weights, so it contains the single sigmoid. The median pairwise <span class="math inline">\(R^2\)</span> is 97.1% against 96.5%, and the median third-order gain is 0.40 bits against 0.48. In the two CR6261 datasets most of the apparent third-order structure was link misfit. In CR9114-B the flexible fit does worse on held-out data than the sigmoid it contains, so that row is a failed fit and not a finding. The parent pattern survives: 6 of 963 detectable third-order terms (0.6%) have no detectable pairwise parent, against 15.9% of all triples.</p>
+<div id="tab:flex">
+<table>
+<caption>Flexible-link control for Table <a href="#tab:protein" data-reference-type="ref" data-reference="tab:protein">10</a>. Script: <code>protein-flexible-link.py</code>.</caption>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Dataset</td>
+<td style="text-align: center;">Pairwise <span class="math inline">\(R^2\)</span></td>
+<td style="text-align: center;">Third-order gain (bits)</td>
+<td style="text-align: center;">Third-order terms</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">sigmoid <span class="math inline">\(\to\)</span> flexible</td>
+<td style="text-align: center;">sigmoid <span class="math inline">\(\to\)</span> flexible</td>
+<td style="text-align: center;">without a parent</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CH65-G189E</td>
+<td style="text-align: center;">0.956 <span class="math inline">\(\to\)</span> 0.970</td>
+<td style="text-align: center;">0.32 <span class="math inline">\(\to\)</span> 0.33</td>
+<td style="text-align: center;">0 of 147</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CH65-MA90</td>
+<td style="text-align: center;">0.972 <span class="math inline">\(\to\)</span> 0.973</td>
+<td style="text-align: center;">0.48 <span class="math inline">\(\to\)</span> 0.50</td>
+<td style="text-align: center;">0 of 165</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CH65-SI06</td>
+<td style="text-align: center;">0.963 <span class="math inline">\(\to\)</span> 0.971</td>
+<td style="text-align: center;">0.33 <span class="math inline">\(\to\)</span> 0.37</td>
+<td style="text-align: center;">0 of 127</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CR6261-H1</td>
+<td style="text-align: center;">0.968 <span class="math inline">\(\to\)</span> 0.979</td>
+<td style="text-align: center;">0.58 <span class="math inline">\(\to\)</span> 0.07</td>
+<td style="text-align: center;">0 of 20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CR6261-H9</td>
+<td style="text-align: center;">0.963 <span class="math inline">\(\to\)</span> 0.976</td>
+<td style="text-align: center;">1.22 <span class="math inline">\(\to\)</span> 0.34</td>
+<td style="text-align: center;">2 of 27</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CR9114-B</td>
+<td style="text-align: center;">0.976 <span class="math inline">\(\to\)</span> 0.912</td>
+<td style="text-align: center;">0.08 <span class="math inline">\(\to\)</span> 0.44</td>
+<td style="text-align: center;">0 of 80</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CR9114-H1</td>
+<td style="text-align: center;">0.955 <span class="math inline">\(\to\)</span> 0.958</td>
+<td style="text-align: center;">0.49 <span class="math inline">\(\to\)</span> 0.45</td>
+<td style="text-align: center;">2 of 95</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CR9114-H3</td>
+<td style="text-align: center;">0.976 <span class="math inline">\(\to\)</span> 0.976</td>
+<td style="text-align: center;">0.47 <span class="math inline">\(\to\)</span> 0.35</td>
+<td style="text-align: center;">2 of 122</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">avGFP</td>
+<td style="text-align: center;">0.948 <span class="math inline">\(\to\)</span> 0.954</td>
+<td style="text-align: center;">0.52 <span class="math inline">\(\to\)</span> 0.45</td>
+<td style="text-align: center;">0 of 35</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">spike</td>
+<td style="text-align: center;">0.968 <span class="math inline">\(\to\)</span> 0.972</td>
+<td style="text-align: center;">0.66 <span class="math inline">\(\to\)</span> 0.64</td>
+<td style="text-align: center;">0 of 145</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="limits-1">Limits</h3>
+<ul>
+<li><p>A sigmoid that fits the true scale badly leaves a residual that is a function of the additive score. That residual appears as interactions among the most important sites, which can fake both the third-order gain and the parent pattern. The flexible-link control above finds this in two of the ten datasets.</p></li>
+<li><p>The sites were chosen because they matter, and nearly all have detectable main effects.</p></li>
+<li><p>Each dataset has one held-out split and no error bars.</p></li>
+<li><p>Bits and variance rank the third-order step differently.</p></li>
+</ul>
+<h2 id="sec:field">Order depends on the population: the order field</h2>
+<p>Interaction order is a property of a mechanism and a population together. A five-way conjunction has mean order 4.5 when each feature is present in 10% of the population and 1.2 when each is present in 90%. This section makes the population an explicit argument. Sections <a href="#sec:field" data-reference-type="ref" data-reference="sec:field">13</a> to <a href="#sec:protocols" data-reference-type="ref" data-reference="sec:protocols">18</a> work in the predictive-order convention, with variance in place of entropy.</p>
+<h5 id="setting.">Setting.</h5>
+<p>Features <span class="math inline">\(x\in\{0,1\}^k\)</span> are independent with prevalences <span class="math inline">\(q=(q_1,\dots,q_k)\)</span>; call <span class="math inline">\(\mu_q\)</span> a <em>product population</em>. Write <span class="math inline">\(\sigma_i=\sqrt{q_i(1-q_i)}\)</span>, <span class="math inline">\(\phi_i(x)=(x_i-q_i)/\sigma_i\)</span> and <span class="math inline">\(\phi_T=\prod_{i\in T}\phi_i\)</span>. The <span class="math inline">\(\phi_T\)</span> are orthonormal under <span class="math inline">\(\mu_q\)</span>, and every <span class="math inline">\(f:\{0,1\}^k\to\mathbb{R}\)</span> is <span class="math inline">\(f=\sum_T \hat f_q(T)\,\phi_T\)</span>. The weight at order <span class="math inline">\(j\)</span> is <span class="math inline">\(W_j(q)=\sum_{|T|=j}\hat f_q(T)^2\)</span>, the variance is <span class="math inline">\(\mathrm{Var}_q(f)=\sum_{j\ge1}W_j\)</span>, and the <em>mean order</em> is <span class="math inline">\(M(q)=\sum_j jW_j/\sum_{j\ge 1}W_j\)</span>. Let <span class="math inline">\(D_if(x)=f(x^{i\to1})-f(x^{i\to0})\)</span> be the effect of switching feature <span class="math inline">\(i\)</span> on in context <span class="math inline">\(x\)</span>. Since <span class="math inline">\(\phi_i(1)-\phi_i(0)=1/\sigma_i\)</span>, <span class="math display">\begin{equation}\label{eq:influence}
+\sigma_i^2\,\mathbb{E}_q\big[(D_if)^2\big]=\sum_{T\ni i}\hat f_q(T)^2,\qquad\text{so}\qquad \sum_i\sigma_i^2\,\mathbb{E}_q\big[(D_if)^2\big]=\sum_j j\,W_j(q).\end{equation}</span></p>
+<div id="def:field" class="definition">
+<p><strong>Definition 7</strong> (Order field). The order field of <span class="math inline">\(f\)</span> is the map <span class="math inline">\(q\mapsto\big(W_1(q),\dots,W_k(q)\big)\)</span> on the cube <span class="math inline">\([0,1]^k\)</span> of product populations.</p>
+</div>
+<div id="prop:taylor" class="proposition">
+<p><strong>Proposition 8</strong> (Taylor identity). <em>Let <span class="math inline">\(F(q)=\mathbb{E}_q[f]\)</span> be the multilinear extension of <span class="math inline">\(f\)</span>. Then <span class="math display">\begin{equation}\label{eq:taylor}
+\hat f_q(T)=\Big(\prod_{i\in T}\sigma_i\Big)\,\partial_TF(q),\qquad W_j(q)=\sum_{|T|=j}\Big(\prod_{i\in T}q_i(1-q_i)\Big)\big(\partial_TF(q)\big)^2 .\end{equation}</span> In particular <span class="math inline">\(\mathrm{Cov}_q(x_i,f)=\sigma_i\hat f_q(\{i\})=\sigma_i^2\,\partial_iF(q)=\sigma_i^2\,\mathbb{E}_q[D_if]\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <span class="math inline">\(f\)</span> is a multilinear polynomial in <span class="math inline">\(x\)</span>, and <span class="math inline">\(F\)</span> is the same polynomial in <span class="math inline">\(q\)</span>. Substituting <span class="math inline">\(x_i=q_i+\sigma_i\phi_i\)</span> and expanding gives <span class="math inline">\(f=\sum_T\big(\prod_{i\in T}\sigma_i\big)\,\partial_TF(q)\,\phi_T\)</span>, because the coefficient of <span class="math inline">\(\prod_{i\in T}(x_i-q_i)\)</span> in the expansion of a multilinear polynomial about <span class="math inline">\(q\)</span> is its mixed partial derivative at <span class="math inline">\(q\)</span>. ◻</p>
+</div>
+<p>The spectrum at a population is the Taylor expansion of <span class="math inline">\(F\)</span> at that point. The first derivative <span class="math inline">\(\partial_iF(q)\)</span> is the average causal effect of switching feature <span class="math inline">\(i\)</span> on in that population, so first-order coefficients are interventional quantities. The Shapley value of feature <span class="math inline">\(i\)</span> is the integral of <span class="math inline">\(\partial_iF\)</span> along the diagonal <span class="citation" data-cites="owen1972"></span>.</p>
+<div id="prop:product" class="proposition">
+<p><strong>Proposition 9</strong> (Product law). <em>Let <span class="math inline">\(f(x)=\prod_{i=1}^k g(x_i)\)</span> with <span class="math inline">\(m=\mathbb{E}g\)</span>, <span class="math inline">\(v=\mathrm{Var}g\)</span> under a common prevalence <span class="math inline">\(q\)</span>, and <span class="math inline">\(\theta=v/(v+m^2)\)</span>. Then <span class="math display">\begin{equation}\label{eq:product}
+\frac{W_j}{\mathrm{Var}(f)}=\frac{\binom{k}{j}\theta^{\,j}(1-\theta)^{k-j}}{1-(1-\theta)^k},\qquad M(q)=\frac{k\theta}{1-(1-\theta)^k}.\end{equation}</span> For a conjunction <span class="math inline">\(\theta=1-q\)</span>, so <span class="math inline">\(M_{\mathrm{AND}_k}(q)=k(1-q)/(1-q^k)\)</span>. For parity <span class="math inline">\(\theta=4q(1-q)\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Each factor is <span class="math inline">\(g=m+\sqrt{v}\,\phi_i\)</span> up to sign, so <span class="math inline">\(\hat f_q(T)^2=v^{|T|}m^{2(k-|T|)}\)</span> and <span class="math inline">\(\mathrm{Var}(f)=(v+m^2)^k-m^{2k}\)</span>. For <span class="math inline">\(g(x)=x\)</span>, <span class="math inline">\(m=q\)</span> and <span class="math inline">\(v=q(1-q)\)</span>. For <span class="math inline">\(g(x)=1-2x\)</span>, <span class="math inline">\(m=1-2q\)</span>, <span class="math inline">\(v=4q(1-q)\)</span> and <span class="math inline">\(v+m^2=1\)</span>. ◻</p>
+</div>
+<p>The mean order of a conjunction is the expected number of its required features that are absent, given that at least one is. Equation \(\eqref{eq:conj}\) is the case <span class="math inline">\(j=1\)</span>. Table <a href="#tab:andorder" data-reference-type="ref" data-reference="tab:andorder">12</a> and Figure <a href="#fig:field" data-reference-type="ref" data-reference="fig:field">4</a> show how far order moves with prevalence.</p>
+<div id="tab:andorder">
+<table>
+<caption>Mean order and first-order share of variance of a <span class="math inline">\(k\)</span>-way conjunction, from \(\eqref{eq:product}\).</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Conjunction of <span class="math inline">\(k\)</span> features</th>
+<th style="text-align: center;">Prevalence 10%</th>
+<th style="text-align: center;">Prevalence 50%</th>
+<th style="text-align: center;">Prevalence 90%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(k=3\)</span></td>
+<td style="text-align: center;">2.70,%</td>
+<td style="text-align: center;">1.71,%</td>
+<td style="text-align: center;">1.11,%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(k=5\)</span></td>
+<td style="text-align: center;">4.50,%</td>
+<td style="text-align: center;">2.58,%</td>
+<td style="text-align: center;">1.22,%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(k=8\)</span></td>
+<td style="text-align: center;">7.20,%</td>
+<td style="text-align: center;">4.02,%</td>
+<td style="text-align: center;">1.40,%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure id="fig:field">
+<img src="assets/note-fig-4.svg" />
+<figcaption>Mean interaction order of four mechanisms on five features, as a function of the prevalence of each feature. The first three follow from Theorem <a href="#thm:burden" data-reference-type="ref" data-reference="thm:burden">1</a> and the last from Proposition <a href="#prop:product" data-reference-type="ref" data-reference="prop:product">9</a>. Parity reaches order 5 only at prevalence exactly <span class="math inline">\(\tfrac12\)</span>.</figcaption>
+</figure>
+<div id="cor:steer" class="corollary">
+<p><strong>Corollary 2</strong> (Three consequences). <em></em></p>
+<ol>
+<li><p><em><em>Necessity is first order, sufficiency is order <span class="math inline">\(k\)</span>.</em> As <span class="math inline">\(q\to1\)</span> a conjunction has mean order <span class="math inline">\(1\)</span>; as <span class="math inline">\(q\to0\)</span> it has mean order <span class="math inline">\(k\)</span>.</em></p></li>
+<li><p><em><em>The population is a design variable.</em> The first-order weight of a <span class="math inline">\(k\)</span>-way conjunction is <span class="math inline">\(kq^{2k-1}(1-q)\)</span>. It is largest at <span class="math inline">\(q=1-1/(2k)\)</span>, where it equals <span class="math inline">\(\tfrac12(1-\tfrac1{2k})^{2k-1}\to 1/(2e)\approx0.18\)</span>. The first-order weight of <span class="math inline">\(k\)</span>-bit parity is largest where <span class="math inline">\(4q(1-q)=1/k\)</span>, at <span class="math inline">\((1-1/k)^{k-1}\to1/e\)</span>.</em></p></li>
+<li><p><em><em>Narrowing buys low order and pays in generality.</em> If <span class="math inline">\(q_i(1-q_i)\le\varepsilon\)</span> for every <span class="math inline">\(i\)</span>, then <span class="math inline">\(W_j(q)\le\binom{k}{j}(4\varepsilon)^j\max|f|^2\)</span>.</em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof.</em> (i) and (ii) follow from \(\eqref{eq:product}\) by calculus. For (iii), <span class="math inline">\(|\partial_TF|\le\max_x|D_Tf(x)|\le 2^{|T|}\max|f|\)</span>, and \(\eqref{eq:taylor}\) gives the bound. ◻</p>
+</div>
+<p>Part (iii) is the formal version of narrowing an indication. A population concentrated near one reference state sees almost everything as additive, and it learns only about that state.</p>
+<h2 id="sec:laws">Laws for monotone mechanisms</h2>
+<p>For a deterministic mechanism in which each feature can only help, mean interaction order equals the difference in feature count between cases and controls. No interaction has to be measured to read it. A function is <em>monotone</em> if switching a feature on never lowers it, and <em>unate</em> if that holds after relabelling some features.</p>
+<div id="thm:burden" class="theorem">
+<p><strong>Theorem 1</strong> (Burden law). <em>Let <span class="math inline">\(f:\{0,1\}^k\to\{0,1\}\)</span> be monotone and non-constant. For every product population, <span class="math display">\begin{equation}\label{eq:burden}
+M(q)=\frac{\mathrm{Cov}_q(|x|,f)}{\mathrm{Var}_q(f)}=\mathbb{E}_q\big[\,|x|\;\big|\;f=1\big]-\mathbb{E}_q\big[\,|x|\;\big|\;f=0\big].\end{equation}</span> With a common prevalence <span class="math inline">\(q\)</span> and outcome rate <span class="math inline">\(\varphi(q)=\mathbb{E}_qf\)</span>, <span class="math inline">\(M(q)=\mathrm{d}\,\mathrm{logit}\,\varphi/\mathrm{d}\,\mathrm{logit}\,q\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For monotone Boolean <span class="math inline">\(f\)</span>, <span class="math inline">\(D_if\in\{0,1\}\)</span> and so <span class="math inline">\((D_if)^2=D_if\)</span>. By \(\eqref{eq:influence}\) and Proposition <a href="#prop:taylor" data-reference-type="ref" data-reference="prop:taylor">8</a>, <span class="math inline">\(\sum_jjW_j=\sum_i\sigma_i^2\mathbb{E}[D_if]=\sum_i\mathrm{Cov}(x_i,f)=\mathrm{Cov}(|x|,f)\)</span>. For a binary variable, <span class="math inline">\(\mathrm{Cov}(Z,f)=\mathrm{Var}(f)\,(\mathbb{E}[Z\mid f=1]-\mathbb{E}[Z\mid f=0])\)</span>. For the slope, <span class="math inline">\(\varphi&#39;(q)=\sum_i\partial_iF=\mathrm{Cov}(|x|,f)/(q(1-q))\)</span>. ◻</p>
+</div>
+<div class="remark">
+<p><em>Remark 3</em>. For a Boolean <span class="math inline">\(f\)</span> that is not monotone, <span class="math inline">\((D_if)^2=|D_if|\)</span> and <span class="math inline">\(\mathbb{E}|D_if|\ge|\mathbb{E}D_if|\)</span>, so <span class="math inline">\(M(q)\ge\sum_i|\mathrm{Cov}(x_i,f)|/\mathrm{Var}(f)\)</span>: the burden gap with each feature oriented by its marginal effect is a lower bound on mean order, with equality exactly for unate <span class="math inline">\(f\)</span>.</p>
+</div>
+<div id="thm:rarity" class="theorem">
+<p><strong>Theorem 2</strong> (Rarity forces order). <em>Let <span class="math inline">\(f:\{0,1\}^k\to\{0,1\}\)</span> be monotone and non-constant with exactly <span class="math inline">\(k\)</span> relevant features, under a common prevalence <span class="math inline">\(q\)</span>, with outcome rate <span class="math inline">\(\alpha=\mathbb{E}_qf\)</span>. Then <span class="math display">\begin{equation}\label{eq:rarity}
+M(q)\ge\frac{(1-q)\log_q\alpha}{1-\alpha},\qquad \frac{W_1}{\mathrm{Var}(f)}\ge\frac{1-q}{q}\cdot\frac{\alpha\,(\log_q\alpha)^2}{k\,(1-\alpha)}.\end{equation}</span> Both are equalities for the conjunction of the <span class="math inline">\(k\)</span> features. The same bounds hold with <span class="math inline">\((q,\alpha)\)</span> replaced by <span class="math inline">\((1-q,1-\alpha)\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let <span class="math inline">\(p_i=\mathbb{E}_q[D_if]\)</span> be the probability that feature <span class="math inline">\(i\)</span> is pivotal. The biased edge-isoperimetric inequality for monotone sets <span class="citation" data-cites="kahnkalai2006 ekl2019"></span> states <span class="math inline">\(q\sum_ip_i\ge\alpha\log_q\alpha\)</span>, with equality only for conjunctions. By the proof of Theorem <a href="#thm:burden" data-reference-type="ref" data-reference="thm:burden">1</a>, <span class="math inline">\(\sum_jjW_j=q(1-q)\sum_ip_i\ge(1-q)\,\alpha\log_q\alpha\)</span>; dividing by <span class="math inline">\(\alpha(1-\alpha)\)</span> gives the first bound. By Proposition <a href="#prop:taylor" data-reference-type="ref" data-reference="prop:taylor">8</a> and the Cauchy–Schwarz inequality, <span class="math inline">\(W_1=q(1-q)\sum_ip_i^2\ge q(1-q)(\sum_ip_i)^2/k\)</span>, which gives the second. The dual statement follows by applying both to <span class="math inline">\(x\mapsto1-f(1-x)\)</span>, which is monotone and has the same weights. ◻</p>
+</div>
+<p>A deterministic monotone outcome with frequency 1%, driven by features of prevalence 30%, has <span class="math inline">\(\log_q\alpha=3.82\)</span> and mean order at least <span class="math inline">\(2.70\)</span>. A conjunction is the lowest-order monotone mechanism of its rarity. The word deterministic matters: a soft, low-penetrance risk can be rare and nearly additive.</p>
+<div id="prop:extremes" class="proposition">
+<p><strong>Proposition 10</strong> (Extremes, checked to six features). <em>For every non-constant monotone <span class="math inline">\(f:\{0,1\}^k\to\{0,1\}\)</span> with <span class="math inline">\(k\le6\)</span>, and every prevalence on a grid of 19 values, <span class="math display">\[M(q)\le\max\Big\{\frac{k(1-q)}{1-q^k},\frac{kq}{1-(1-q)^k}\Big\},\qquad \frac{W_1}{\mathrm{Var}(f)}\ge\min\Big\{\frac{kq^{k-1}(1-q)}{1-q^k},\frac{k(1-q)^{k-1}q}{1-(1-q)^k}\Big\},\]</span> with equality at <span class="math inline">\(\mathrm{AND}_k\)</span> or <span class="math inline">\(\mathrm{OR}_k\)</span>. No proof for general <span class="math inline">\(k\)</span> is written. At a fixed outcome rate the left side is maximised by a threshold function, so the first claim reduces to a one-variable inequality for binomial tails.</em></p>
+</div>
+<div id="thm:closure" class="theorem">
+<p><strong>Theorem 3</strong> (Closure certificate). <em>Let <span class="math inline">\(r:\{0,1\}^k\to[0,1]\)</span> be any function on a product population. Let <span class="math inline">\(\beta_i=\mathbb{E}_q[D_ir]\)</span> and let the <em>opposing mass</em> be <span class="math inline">\(\nu_i=\min\{\mathbb{E}_q[(D_ir)^+],\mathbb{E}_q[(D_ir)^-]\}\)</span>. Then <span class="math display">\begin{equation}\label{eq:closure}
+W_{\ge2}:=\sum_{j\ge2}W_j\;\le\;\tfrac12\sum_iq_i(1-q_i)\Big(|\beta_i|\,(1-|\beta_i|)+2\nu_i\Big).\end{equation}</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Since <span class="math inline">\(|D_ir|\le1\)</span>, <span class="math inline">\((D_ir)^2\le|D_ir|\)</span>, and <span class="math inline">\(\mathbb{E}|D_ir|=|\beta_i|+2\nu_i\)</span>. By \(\eqref{eq:influence}\), <span class="math inline">\(\sum_jjW_j\le\sum_i\sigma_i^2(|\beta_i|+2\nu_i)\)</span>. Also <span class="math inline">\(\sum_jjW_j\ge W_1+2W_{\ge2}\)</span> and <span class="math inline">\(W_1=\sum_i\sigma_i^2\beta_i^2\)</span>. ◻</p>
+</div>
+<p>For a unate mechanism every <span class="math inline">\(\nu_i\)</span> is zero, so first-order measurements bound everything above them. This is a randomness certificate that transfers upward, the opposite of Proposition <a href="#prop:cert" data-reference-type="ref" data-reference="prop:cert">4</a>, and it holds under a stated promise. The only place structure can hide from it is <span class="math inline">\(\nu\)</span>: effects whose sign depends on context, which genetics calls sign epistasis.</p>
+<div id="cor:heredity1" class="corollary">
+<p><strong>Corollary 3</strong> (No structure without main effects). <em>If <span class="math inline">\(r\)</span> is unate and <span class="math inline">\(W_1=0\)</span>, then <span class="math inline">\(r\)</span> is constant. If <span class="math inline">\(f\)</span> is monotone Boolean, then <span class="math inline">\(\hat f_q(T)^2\le\sigma_i\,\hat f_q(\{i\})\)</span> for every <span class="math inline">\(T\)</span> and every <span class="math inline">\(i\in T\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The first claim is \(\eqref{eq:closure}\) with <span class="math inline">\(\beta=\nu=0\)</span>. For the second, <span class="math inline">\(\hat f_q(T)=\sigma_i\mathbb{E}[D_if\cdot\phi_{T\setminus i}]\)</span>, so by Cauchy–Schwarz <span class="math inline">\(\hat f_q(T)^2\le\sigma_i^2\mathbb{E}[(D_if)^2]=\sigma_i^2\mathbb{E}[D_if]=\sigma_i\hat f_q(\{i\})\)</span>. ◻</p>
+</div>
+<div id="prop:depth" class="proposition">
+<p><strong>Proposition 11</strong> (Hiding needs nested sign change). <em>Let a decision tree of depth at most <span class="math inline">\(d\)</span> query features, with leaves <span class="math inline">\(\ell\)</span> of probability <span class="math inline">\(\pi_\ell\)</span>, and let <span class="math inline">\(f_\ell\)</span> be <span class="math inline">\(f\)</span> restricted to leaf <span class="math inline">\(\ell\)</span>. Then <span class="math display">\[\sum_{j&gt;d+1}W_j(f)\;\le\;\sum_\ell\pi_\ell\,W_{\ge2}(f_\ell)\;\le\;\tfrac12\sum_\ell\pi_\ell\sum_i\sigma_i^2\Big(|\beta_i^\ell|(1-|\beta_i^\ell|)+2\nu_i^\ell\Big).\]</span> If every <span class="math inline">\(f_\ell\)</span> is unate and <span class="math inline">\(W_1(f)=\dots=W_{d+1}(f)=0\)</span>, then <span class="math inline">\(f\)</span> is constant. Hence a non-constant function with no weight at orders <span class="math inline">\(1\)</span> to <span class="math inline">\(j\)</span> cannot be made unate by fixing fewer than <span class="math inline">\(j\)</span> features. Parity on <span class="math inline">\(k\)</span> bits at prevalence <span class="math inline">\(\tfrac12\)</span> needs <span class="math inline">\(k-1\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let <span class="math inline">\(a_\ell\)</span> be the projection of <span class="math inline">\(f_\ell\)</span> onto order at most 1 in the features not queried on the path to <span class="math inline">\(\ell\)</span>, and <span class="math inline">\(g=\sum_\ell\mathbf{1}_\ell a_\ell\)</span>. Each <span class="math inline">\(\mathbf{1}_\ell\)</span> is a product of at most <span class="math inline">\(d\)</span> literals, so <span class="math inline">\(g\)</span> has order at most <span class="math inline">\(d+1\)</span> and <span class="math inline">\(\sum_{j&gt;d+1}W_j(f)\le\|f-g\|^2=\sum_\ell\pi_\ell W_{\ge2}(f_\ell)\)</span>; Theorem <a href="#thm:closure" data-reference-type="ref" data-reference="thm:closure">3</a> bounds each term. For the second claim, <span class="math inline">\(\beta_i^\ell\)</span> is an inner product of <span class="math inline">\(f\)</span> with <span class="math inline">\(\mathbf{1}_\ell(x_i-q_i)\)</span>, a mean-zero polynomial of order at most <span class="math inline">\(d+1\)</span>, so it vanishes. Each unate <span class="math inline">\(f_\ell\)</span> is then constant by Corollary <a href="#cor:heredity1" data-reference-type="ref" data-reference="cor:heredity1">3</a>, so <span class="math inline">\(f\)</span> has order at most <span class="math inline">\(d\)</span> and no weight there. ◻</p>
+</div>
+<p>In a signed computation graph, a feature whose paths to the output all carry the same sign is unate. The number of features with sign-inconsistent paths therefore bounds the depth in Proposition <a href="#prop:depth" data-reference-type="ref" data-reference="prop:depth">11</a>. Biochemical networks are reported to be close to sign-consistent <span class="citation" data-cites="sontag2007"></span>.</p>
+<div id="thm:heredity" class="theorem">
+<p><strong>Theorem 4</strong> (Smoothed heredity). <em>Draw the prevalences <span class="math inline">\(q_i\)</span> independently, with <span class="math inline">\(\tau_i^2=\mathrm{Var}(q_i)\)</span> and <span class="math inline">\(s_i=\mathbb{E}[q_i(1-q_i)]\)</span>. For every <span class="math inline">\(f:\{0,1\}^k\to\mathbb{R}\)</span> and all <span class="math inline">\(S\subset T\)</span>, <span class="math display">\begin{equation}\label{eq:heredity}
+\mathbb{E}_q\,\hat f_q(S)^2\;\ge\;\prod_{i\in T\setminus S}\frac{\tau_i^2}{s_i}\;\cdot\;\mathbb{E}_q\,\hat f_q(T)^2 .\end{equation}</span> For prevalences uniform on <span class="math inline">\([0,1]\)</span> the factor is <span class="math inline">\(\tfrac12\)</span> per removed feature. Parity attains equality whenever <span class="math inline">\(\mathbb{E}q_i=\tfrac12\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> A multilinear polynomial <span class="math inline">\(P(u_1,\dots,u_m)\)</span> with leading coefficient <span class="math inline">\(c\)</span> in independent variables satisfies <span class="math inline">\(\mathbb{E}P^2\ge c^2\prod_i\mathrm{Var}(u_i)\)</span>: expanding in the orthogonal monomials <span class="math inline">\(\prod_{i\in A}(u_i-\mathbb{E}u_i)\)</span> leaves the leading coefficient unchanged. Fix the prevalences outside <span class="math inline">\(T\)</span>. By Proposition <a href="#prop:taylor" data-reference-type="ref" data-reference="prop:taylor">8</a>, <span class="math inline">\(\partial_SF\)</span> does not depend on <span class="math inline">\(q_i\)</span> for <span class="math inline">\(i\in S\)</span> and is multilinear in <span class="math inline">\((q_i)_{i\in T\setminus S}\)</span> with leading coefficient <span class="math inline">\(\partial_TF\)</span>. Hence <span class="math inline">\(\mathbb{E}(\partial_SF)^2\ge\prod_{i\in T\setminus S}\tau_i^2\,\mathbb{E}(\partial_TF)^2\)</span>. Multiplying by <span class="math inline">\(\prod_{i\in S}s_i\)</span> and using \(\eqref{eq:taylor}\) gives \(\eqref{eq:heredity}\). ◻</p>
+</div>
+<p>An interaction without parents is a property of a special population and not of a mechanism. Under a randomised population every interaction has parents on average. Kalai, Samorodnitsky and Teng proved the phenomenon in probability <span class="citation" data-cites="kst2009"></span>: for a perturbation uniform on <span class="math inline">\([-c,c]^k\)</span>, the chance that some set of size at most <span class="math inline">\(d\)</span> has a coefficient at least <span class="math inline">\(\beta\)</span> while a subset has one at most <span class="math inline">\(\alpha\)</span> is at most <span class="math inline">\(\alpha^{1/2}\beta^{-5/2}(2/c)^{2d}\)</span>. Theorem <a href="#thm:heredity" data-reference-type="ref" data-reference="thm:heredity">4</a> is a second-moment form with the sharp constant.</p>
+<div id="thm:mixture" class="theorem">
+<p><strong>Theorem 5</strong> (Pairwise mixture). <em>Every monotone <span class="math inline">\(r:\{0,1\}^k\to[0,1]\)</span> with no interaction above order 2 is a probability mixture of deterministic monotone mechanisms of order at most 2: the constants <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, single features, two-way ANDs and two-way ORs.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Write <span class="math inline">\(r=a_0+\sum_ia_ix_i+\sum_{i&lt;j}a_{ij}x_ix_j\)</span> and let <span class="math inline">\(N_i=\{j:a_{ij}&lt;0\}\)</span>. Monotonicity at the point with <span class="math inline">\(x_j=1\)</span> exactly for <span class="math inline">\(j\in N_i\)</span> gives <span class="math inline">\(c_i:=a_i-\sum_{j\in N_i}|a_{ij}|\ge0\)</span>, and <span class="math inline">\(a_0=r(0)\ge0\)</span>. Since <span class="math inline">\(x_i\vee x_j=x_i+x_j-x_ix_j\)</span>, <span class="math display">\[r=a_0\cdot1+\sum_ic_i\,x_i+\sum_{a_{ij}&gt;0}a_{ij}\,(x_i\wedge x_j)+\sum_{a_{ij}&lt;0}|a_{ij}|\,(x_i\vee x_j),\]</span> and the weights sum to <span class="math inline">\(r(1,\dots,1)\le1\)</span>. The remaining weight goes to the constant <span class="math inline">\(0\)</span>. ◻</p>
+</div>
+<p>At order 2, apparent stochasticity is always explainable as ignorance about which deterministic mechanism is acting. At order 3 that fails. On four features the simplex method returns vertices of the polytope of monotone cubic functions that take the values <span class="math inline">\(0,\tfrac12,1\)</span>, for example <span class="math inline">\(r=x_4(x_1\vee x_2)+\tfrac12x_3\,(1-x_4(x_1+x_2)+x_1x_2)\)</span>, and a vertex is not a mixture of other members.</p>
+<div id="tab:checks">
+<table>
+<caption>Computer checks of the statements of this section. Scripts: <code>mono.c</code> and the three <code>order-field-tests</code> files.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Statement</th>
+<th style="text-align: left;">Cases checked</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Burden law \(\eqref{eq:burden}\)</td>
+<td style="text-align: left;">All 7<span>,</span>828<span>,</span>352 non-constant monotone functions of six features, at 19 prevalences each</td>
+<td style="text-align: left;">Largest error <span class="math inline">\(4\times10^{-16}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rarity floor on mean order \(\eqref{eq:rarity}\)</td>
+<td style="text-align: left;">Same</td>
+<td style="text-align: left;">Holds; equality only at conjunctions and disjunctions</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">First-order floor \(\eqref{eq:rarity}\)</td>
+<td style="text-align: left;">Same</td>
+<td style="text-align: left;">Holds</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Proposition <a href="#prop:extremes" data-reference-type="ref" data-reference="prop:extremes">10</a></td>
+<td style="text-align: left;">Same</td>
+<td style="text-align: left;">Holds</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Corollary <a href="#cor:heredity1" data-reference-type="ref" data-reference="cor:heredity1">3</a>, second claim</td>
+<td style="text-align: left;">Same</td>
+<td style="text-align: left;">Holds</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Smoothed heredity \(\eqref{eq:heredity}\)</td>
+<td style="text-align: left;">756 functions of three and four features, exact quadrature</td>
+<td style="text-align: left;">Smallest ratio to the bound <span class="math inline">\(1.0000\)</span>, at parity</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pairwise mixture</td>
+<td style="text-align: left;">4<span>,</span>100 random linear objectives over the order-2 polytopes, <span class="math inline">\(k=3\)</span> to <span class="math inline">\(6\)</span></td>
+<td style="text-align: left;">Only the <span class="math inline">\(2+k+k(k-1)\)</span> deterministic vertices appear</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="sec:killed">Conjectures tested and killed</h2>
+<p>Eight natural strengthenings were tested by computation or by hand. Six are false and two are true only up to order 2 (Table <a href="#tab:killed" data-reference-type="ref" data-reference="tab:killed">14</a>).</p>
+<div id="tab:killed">
+<table>
+<caption>Conjectures tested, and what became of them.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;">#</th>
+<th style="text-align: left;">Statement</th>
+<th style="text-align: left;">Verdict</th>
+<th style="text-align: left;">Counterexample or evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">For a monotone mechanism, one well-chosen product population makes every feature visible at first order with polynomial loss</td>
+<td style="text-align: left;">False</td>
+<td style="text-align: left;"><span class="math inline">\(f=(y\wedge\bigwedge_jx&#39;_j)\vee(z\wedge\bigwedge_jx&#39;&#39;_j)\vee\bigvee_j(x&#39;_j\wedge x&#39;&#39;_j)\)</span> with <span class="math inline">\(w\)</span> features per block. <span class="math inline">\(y\)</span> is pivotal only if <span class="math inline">\(x&#39;=1,x&#39;&#39;=0\)</span>, and <span class="math inline">\(z\)</span> only if <span class="math inline">\(x&#39;=0,x&#39;&#39;=1\)</span>, so the two pivotal probabilities multiply to at most <span class="math inline">\(16^{-w}\)</span>. For <span class="math inline">\(w=2\)</span> the best of 40<span>,</span>000 populations gives <span class="math inline">\(0.059\)</span> against the bound <span class="math inline">\(0.0625\)</span>. Two populations suffice</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Averaged over populations, the weight of a monotone mechanism falls with order</td>
+<td style="text-align: left;">False</td>
+<td style="text-align: left;">Majority of three: <span class="math inline">\(0.086\)</span>, <span class="math inline">\(0.014\)</span>, <span class="math inline">\(0.029\)</span> at orders 1, 2, 3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Averaged over populations, at least half the variance of a monotone mechanism is first order</td>
+<td style="text-align: left;">False</td>
+<td style="text-align: left;">A <span class="math inline">\(k\)</span>-way conjunction gives <span class="math inline">\((k+1)/(2k)\)</span>. An OR of three two-way ANDs gives <span class="math inline">\(0.42\)</span>, and an OR of 32 six-way ANDs gives <span class="math inline">\(0.065\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">A conjunction has the highest-order spectrum among monotone mechanisms of its rarity</td>
+<td style="text-align: left;">False</td>
+<td style="text-align: left;">At prevalence <span class="math inline">\(\tfrac12\)</span> a Hamming ball carries 6% to 13% more first-order weight than the conjunction of equal outcome rate, and has higher mean order by Theorem <a href="#thm:rarity" data-reference-type="ref" data-reference="thm:rarity">2</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Positive dependence between features lowers the non-additive share of a monotone mechanism</td>
+<td style="text-align: left;">False</td>
+<td style="text-align: left;">Two-way AND at prevalence 90%: the share rises from 5.3% to 12.8% when the features get covariance <span class="math inline">\(0.04\)</span>. At prevalence 10% it falls from 81.8% to 34.4%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">For a soft monotone mechanism, the burden gap is at most its mean order</td>
+<td style="text-align: left;">False</td>
+<td style="text-align: left;"><span class="math inline">\(r=\tfrac12(x_2+x_1\vee x_2)\)</span> at prevalences <span class="math inline">\(0.4\)</span> and <span class="math inline">\(0.9\)</span>: gap <span class="math inline">\(1.141\)</span>, mean order <span class="math inline">\(1.085\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: left;">Every soft monotone mechanism of order at most <span class="math inline">\(d\)</span> is a mixture of deterministic ones of order at most <span class="math inline">\(d\)</span></td>
+<td style="text-align: left;">True for <span class="math inline">\(d\le2\)</span>, false for <span class="math inline">\(d\ge3\)</span></td>
+<td style="text-align: left;">Theorem <a href="#thm:mixture" data-reference-type="ref" data-reference="thm:mixture">5</a>; the vertex displayed after it</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: left;">For a soft monotone mechanism of order at most <span class="math inline">\(d\)</span>, the case–control gap in feature count is at most <span class="math inline">\(d\)</span></td>
+<td style="text-align: left;">True for <span class="math inline">\(d\le2\)</span>, false for <span class="math inline">\(d\ge3\)</span></td>
+<td style="text-align: left;">Proposition <a href="#prop:gapfails" data-reference-type="ref" data-reference="prop:gapfails">13</a>: a cubic in the feature count has gap <span class="math inline">\(3.53\)</span> with 1<span>,</span>000 features at prevalence 10%. With up to 9 features nothing beats a three-way conjunction, which is why exact tests on small systems found no violation. Theorem <a href="#thm:gapdegree" data-reference-type="ref" data-reference="thm:gapdegree">6</a> gives the bound that does hold</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Item 1 separates two costs. Near a vertex <span class="math inline">\(v\)</span> at which feature <span class="math inline">\(i\)</span> is pivotal, the population with every prevalence within <span class="math inline">\(1/(2k)\)</span> of <span class="math inline">\(v\)</span> has <span class="math inline">\(|\partial_iF|\ge2(1-\tfrac1{2k})^{k-1}-1&gt;0.2\)</span>, so feature <span class="math inline">\(i\)</span> is first-order visible with squared coefficient of order <span class="math inline">\(1/k\)</span>. The cost that remains is the number of such reference states. Extending the counterexample to <span class="math inline">\(r\)</span> blocks, each with its own <span class="math inline">\(y_t\)</span>, no population serves two blocks, so at least <span class="math inline">\(r\approx k/\log k\)</span> populations are needed. Item 5 marks the main gap between these laws and real data: features are never independent, and dependence can move the non-additive share in either direction.</p>
+<h2 id="sec:gapdegree">The gap–degree bound</h2>
+<p>A soft monotone mechanism with no interaction above order <span class="math inline">\(d\)</span> has a case–control gap in feature count of at most <span class="math inline">\(\tfrac54\lfloor(d+1)^2/4\rfloor\)</span>. The natural guess, a gap of at most <span class="math inline">\(d\)</span>, holds for deterministic mechanisms and for <span class="math inline">\(d\le2\)</span>, and fails from <span class="math inline">\(d=3\)</span>.</p>
+<div id="lem:endpoint" class="lemma">
+<p><strong>Lemma 1</strong> (Endpoint inequality). <em>Let <span class="math inline">\(p\)</span> be a real polynomial of degree at most <span class="math inline">\(n\)</span> with <span class="math inline">\(p\ge0\)</span> on <span class="math inline">\([0,1]\)</span>. Then <span class="math inline">\(p(1)\le\lambda_n\int_0^1p\)</span>, where <span class="math inline">\(\lambda_{2m}=(m+1)^2\)</span> and <span class="math inline">\(\lambda_{2m+1}=(m+1)(m+2)\)</span>. In particular <span class="math inline">\(\lambda_{d-1}=\lfloor(d+1)^2/4\rfloor=:C_d\)</span>, which is <span class="math inline">\(1,2,4,6,9\)</span> for <span class="math inline">\(d=1,\dots,5\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> By the Lukács representation <span class="citation" data-cites="szego1939"></span>, <span class="math inline">\(p=A^2+t(1-t)B^2\)</span> if <span class="math inline">\(n=2m\)</span> and <span class="math inline">\(p=tA^2+(1-t)B^2\)</span> if <span class="math inline">\(n=2m+1\)</span>, with <span class="math inline">\(\deg A\le m\)</span>. In both cases <span class="math inline">\(p(1)=A(1)^2\)</span> and <span class="math inline">\(\int_0^1p\ge\int_0^1wA^2\)</span>, with <span class="math inline">\(w=1\)</span> or <span class="math inline">\(w=t\)</span>. The largest value of <span class="math inline">\(A(1)^2/\int wA^2\)</span> over polynomials of degree at most <span class="math inline">\(m\)</span> is the reproducing kernel <span class="math inline">\(\sum_{j\le m}\pi_j(1)^2\)</span> of the orthonormal polynomials <span class="math inline">\(\pi_j\)</span> for the weight <span class="math inline">\(w\)</span> on <span class="math inline">\([0,1]\)</span>. For <span class="math inline">\(w=1\)</span> these are shifted Legendre polynomials with <span class="math inline">\(\pi_j(1)^2=2j+1\)</span>, which sum to <span class="math inline">\((m+1)^2\)</span>. For <span class="math inline">\(w=t\)</span> they are Jacobi polynomials with <span class="math inline">\(\pi_j(1)^2=2(j+1)\)</span>, which sum to <span class="math inline">\((m+1)(m+2)\)</span>. ◻</p>
+</div>
+<p>The constants for <span class="math inline">\(n\le5\)</span> were recomputed from Gram matrices and, independently, by linear programming over polynomials constrained to be non-negative on a grid; both give <span class="math inline">\(1,2,4,6,9,12\)</span>.</p>
+<div id="thm:gapdegree" class="theorem">
+<p><strong>Theorem 6</strong> (Gap–degree bound). <em>Let <span class="math inline">\(r:\{0,1\}^k\to[0,1]\)</span> be monotone with no interaction above order <span class="math inline">\(d\)</span>, let the features be independent, and let <span class="math inline">\(Y\)</span> be <span class="math inline">\(1\)</span> with probability <span class="math inline">\(r(x)\)</span>, with outcome rate <span class="math inline">\(\varphi=F(q)\)</span>. Then <span class="math display">\begin{equation}\label{eq:gapdegree}
+\mathbb{E}\big[\,|x|\;\big|\;Y=1\big]-\mathbb{E}\big[\,|x|\;\big|\;Y=0\big]\;\le\;C_d\cdot\min\Big\{\frac1{\max(\varphi,1-\varphi)},\;\frac1{2\sqrt{\varphi(1-\varphi)}}\Big\}\;\le\;\tfrac54\,C_d .\end{equation}</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The left side is <span class="math inline">\(S/(\varphi(1-\varphi))\)</span> with <span class="math inline">\(S=\mathrm{Cov}(|x|,r)=\sum_iq_i(1-q_i)\,a_i\)</span> and <span class="math inline">\(a_i=\partial_iF(q)\ge0\)</span> (Proposition <a href="#prop:taylor" data-reference-type="ref" data-reference="prop:taylor">8</a> and monotonicity). Let <span class="math inline">\(g(t)=F(tq)\)</span> for <span class="math inline">\(t\in[0,1]\)</span>. It is a polynomial of degree at most <span class="math inline">\(d\)</span> with <span class="math inline">\(g&#39;(t)=\sum_iq_i\,\partial_iF(tq)\ge0\)</span> and <span class="math inline">\(g(0)=r(0)\ge0\)</span>. Lemma <a href="#lem:endpoint" data-reference-type="ref" data-reference="lem:endpoint">1</a> applied to <span class="math inline">\(g&#39;\)</span> gives <span class="math inline">\(\sum_iq_ia_i=g&#39;(1)\le C_d\,(g(1)-g(0))\le C_d\,\varphi\)</span>. Applying the same argument to <span class="math inline">\(t\mapsto1-F(1-t(1-q))\)</span> gives <span class="math inline">\(\sum_i(1-q_i)a_i\le C_d\,(1-\varphi)\)</span>. Since <span class="math inline">\(q_i(1-q_i)\le\min\{q_i,1-q_i\}\)</span>, <span class="math inline">\(S\le C_d\min\{\varphi,1-\varphi\}\)</span>. Since <span class="math inline">\(q_i(1-q_i)\le\tfrac12\sqrt{q_i}\sqrt{1-q_i}\)</span>, the Cauchy–Schwarz inequality gives <span class="math inline">\(S\le\tfrac12\big(\sum_iq_ia_i\big)^{1/2}\big(\sum_i(1-q_i)a_i\big)^{1/2}\le\tfrac12C_d\sqrt{\varphi(1-\varphi)}\)</span>. Dividing by <span class="math inline">\(\varphi(1-\varphi)\)</span> gives the two terms of the minimum, whose largest common value is <span class="math inline">\(\tfrac54\)</span>, at <span class="math inline">\(\varphi=\tfrac15\)</span> and <span class="math inline">\(\varphi=\tfrac45\)</span>. ◻</p>
+</div>
+<div id="prop:gapcases" class="proposition">
+<p><strong>Proposition 12</strong> (Where the linear bound holds). <em>The gap is at most <span class="math inline">\(d\)</span> (i) for <span class="math inline">\(d=1\)</span>; (ii) for every deterministic <span class="math inline">\(r\)</span>; (iii) for every mixture of deterministic monotone mechanisms of order at most <span class="math inline">\(d\)</span>; (iv) for <span class="math inline">\(d=2\)</span> and every <span class="math inline">\(k\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> (i) Let <span class="math inline">\(r=a+\sum_ib_ix_i\)</span> with <span class="math inline">\(a,b_i\ge0\)</span> and <span class="math inline">\(a+\sum_ib_i\le1\)</span>, and <span class="math inline">\(u=\sum_ib_iq_i\)</span>, so <span class="math inline">\(F=a+u\)</span> and <span class="math inline">\(S=u-\sum_ib_iq_i^2\)</span>. By Cauchy–Schwarz, <span class="math inline">\(\sum_ib_iq_i^2\ge u^2/\sum_ib_i\ge u^2/(1-a)\)</span>. Then <span class="math inline">\(F(1-F)-S\ge a(1-a)-2au+\tfrac{a}{1-a}u^2=\tfrac{a}{1-a}(1-a-u)^2\ge0\)</span>. (ii) By Theorem <a href="#thm:burden" data-reference-type="ref" data-reference="thm:burden">1</a> the gap is the mean order, which never exceeds the top order. (iii) <span class="math inline">\(S\)</span> is linear in <span class="math inline">\(r\)</span> and <span class="math inline">\(t\mapsto t(1-t)\)</span> is concave, so Jensen’s inequality carries (ii) to mixtures. (iv) Theorem <a href="#thm:mixture" data-reference-type="ref" data-reference="thm:mixture">5</a> and (iii). ◻</p>
+</div>
+<div id="prop:gapfails" class="proposition">
+<p><strong>Proposition 13</strong> (The linear bound fails from order 3). <em>Let <span class="math inline">\(r(x)=c\,\big[(|x|-a)^3+a^3\big]\)</span> with <span class="math inline">\(a=kq/3\)</span> and <span class="math inline">\(c=1/[(k-a)^3+a^3]\)</span>. It is monotone, takes values in <span class="math inline">\([0,1]\)</span> and has order 3. Its gap exceeds 3 for the parameters of Table <a href="#tab:cubic" data-reference-type="ref" data-reference="tab:cubic">15</a>, and tends to <span class="math inline">\(4(1-q)/(1-\varphi)\)</span> as <span class="math inline">\(k\to\infty\)</span> at fixed prevalence <span class="math inline">\(q\)</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof sketch.</em> <span class="math inline">\(r\)</span> is a non-decreasing cubic of <span class="math inline">\(|x|\)</span> that vanishes at <span class="math inline">\(0\)</span> and equals <span class="math inline">\(1\)</span> at <span class="math inline">\(k\)</span>, and a polynomial of degree 3 in <span class="math inline">\(|x|\)</span> is multilinear of order 3. The entries of Table <a href="#tab:cubic" data-reference-type="ref" data-reference="tab:cubic">15</a> are exact binomial sums. For the limit, <span class="math inline">\(|x|/k\)</span> concentrates at <span class="math inline">\(q\)</span>, so <span class="math inline">\(S\approx kq(1-q)P&#39;(kq)\)</span> and <span class="math inline">\(\varphi\approx P(kq)\)</span> for <span class="math inline">\(P(w)=c[(w-a)^3+a^3]\)</span>, and <span class="math inline">\(kq\,P&#39;(kq)/P(kq)=4\)</span> when <span class="math inline">\(a=kq/3\)</span>. This is the extremal polynomial of Lemma <a href="#lem:endpoint" data-reference-type="ref" data-reference="lem:endpoint">1</a> for <span class="math inline">\(n=2\)</span>. ◻</p>
+</div>
+<div id="tab:cubic">
+<table>
+<caption>The cubic mechanism of Proposition <a href="#prop:gapfails" data-reference-type="ref" data-reference="prop:gapfails">13</a>. A deterministic mechanism of order 3 cannot exceed 3.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Features <span class="math inline">\(k\)</span></th>
+<th style="text-align: right;">Prevalence <span class="math inline">\(q\)</span></th>
+<th style="text-align: right;">Outcome rate</th>
+<th style="text-align: right;">Case–control gap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;"><span class="math inline">\(4.7\times10^{-4}\)</span></td>
+<td style="text-align: right;">3.28</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1<span>,</span>000</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;"><span class="math inline">\(3.9\times10^{-4}\)</span></td>
+<td style="text-align: right;">3.53</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5<span>,</span>000</td>
+<td style="text-align: right;">2%</td>
+<td style="text-align: right;"><span class="math inline">\(2.9\times10^{-6}\)</span></td>
+<td style="text-align: right;">3.84</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20<span>,</span>000</td>
+<td style="text-align: right;">1%</td>
+<td style="text-align: right;"><span class="math inline">\(3.5\times10^{-7}\)</span></td>
+<td style="text-align: right;">3.92</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The gap approaches <span class="math inline">\(4=C_3\)</span>, so the constant in Theorem <a href="#thm:gapdegree" data-reference-type="ref" data-reference="thm:gapdegree">6</a> is the right one for rare outcomes. The effect needs many features. Among mechanisms that depend only on the feature count, the first cubic above 3 has 78 features. With up to 9 features, no mechanism of any shape beats a three-way conjunction, whose gap <span class="math inline">\(3(1-q)/(1-q^3)\)</span> stays below 3. That is why exact tests on small systems could not see the failure (Table <a href="#tab:gapchecks" data-reference-type="ref" data-reference="tab:gapchecks">16</a>).</p>
+<div id="tab:gapchecks">
+<table>
+<caption>Computer checks for this section. Scripts: the three <code>gap-degree-tests</code> files and <code>order-field-tests-2.py</code>.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\lambda_n\)</span> for <span class="math inline">\(n=0\)</span> to <span class="math inline">\(5\)</span>, by Gram matrices and by linear programming</td>
+<td style="text-align: left;"><span class="math inline">\(1,2,4,6,9,12\)</span>, equal to <span class="math inline">\(C_{n+1}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Largest rare-outcome gap of count-only mechanisms, <span class="math inline">\(d=3\)</span>, on a grid of 8 prevalences</td>
+<td style="text-align: left;">Below 3 up to 77 features, where a three-way conjunction is best; above 3 from 78 features; <span class="math inline">\(3.84\)</span> at 5<span>,</span>120</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Same, <span class="math inline">\(d=4\)</span> and <span class="math inline">\(d=5\)</span>, at 5<span>,</span>120 features</td>
+<td style="text-align: left;"><span class="math inline">\(5.67\)</span> and <span class="math inline">\(8.27\)</span>, against <span class="math inline">\(C_d=6\)</span> and <span class="math inline">\(9\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Same, <span class="math inline">\(d=2\)</span></td>
+<td style="text-align: left;">Never above 2 at any size, as Theorem <a href="#thm:mixture" data-reference-type="ref" data-reference="thm:mixture">5</a> requires</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">All monotone mechanisms of order 3 on 6 to 9 features, rare-outcome limit, prevalences <span class="math inline">\(0.05\%\)</span> to <span class="math inline">\(20\%\)</span></td>
+<td style="text-align: left;">Largest gap equals <span class="math inline">\(3(1-q)\)</span>, that of a three-way conjunction</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Earlier exact tests: 10<span>,</span>804 linear programs with <span class="math inline">\(k\le6\)</span>, <span class="math inline">\(d\le4\)</span>, outcome rates above <span class="math inline">\(10^{-4}\)</span></td>
+<td style="text-align: left;">No gap above <span class="math inline">\(d\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Outcome rates from 5% to 95%, <span class="math inline">\(d=3\)</span> and <span class="math inline">\(d=4\)</span>, count-only mechanisms on up to 1<span>,</span>000 features</td>
+<td style="text-align: left;">Largest gap <span class="math inline">\(2.1\)</span> and <span class="math inline">\(2.6\)</span>, far below the proved bound</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h5 id="what-the-bound-certifies.">What the bound certifies.</h5>
+<p>Softness can impersonate order: a soft cubic mechanism can show the burden gap of a four-way conjunction. A certificate from below survives with quadratic loss. For a rare outcome, a gap <span class="math inline">\(g\)</span> proves an interaction of order at least <span class="math inline">\(2\sqrt g-1\)</span> (Table <a href="#tab:gapcert" data-reference-type="ref" data-reference="tab:gapcert">17</a>). In dose–response terms, the log-odds of a rare outcome move at most <span class="math inline">\(C_d\)</span> times as fast as the log-odds of the features.</p>
+<div id="tab:gapcert">
+<table>
+<caption>Lowest interaction order consistent with an observed case–control gap, from Theorems <a href="#thm:burden" data-reference-type="ref" data-reference="thm:burden">1</a> and <a href="#thm:gapdegree" data-reference-type="ref" data-reference="thm:gapdegree">6</a>.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Gap observed for a rare outcome</th>
+<th style="text-align: center;">Lowest order, deterministic</th>
+<th style="text-align: center;">Lowest order, soft</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Above 1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Above 2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Above 3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Above 4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Above 6</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Above 9</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">6</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="conjecture">
+<p><strong>Conjecture (sharp gap–degree) 1</strong>. <em>The gap is at most <span class="math inline">\(C_d\)</span> at every outcome rate: <span class="math inline">\(\sum_iq_i(1-q_i)\,\partial_iF(q)\le C_d\,F(q)\,(1-F(q))\)</span>.</em></p>
+</div>
+<p>It is proved for <span class="math inline">\(d\le2\)</span> and in the limit of rare or near-universal outcomes. Theorem <a href="#thm:gapdegree" data-reference-type="ref" data-reference="thm:gapdegree">6</a> exceeds it by a factor of up to <span class="math inline">\(\tfrac54\)</span>. One monotone mechanism of order <span class="math inline">\(d\)</span> with a gap above <span class="math inline">\(C_d\)</span> would kill it. Because the difference of the two sides is convex in <span class="math inline">\(r\)</span>, it only has to hold at the vertices of the polytope of monotone functions into <span class="math inline">\([0,1]\)</span> of order at most <span class="math inline">\(d\)</span>.</p>
+<h5 id="why-it-matters-here.">Why it matters here.</h5>
+<p>Proposition <a href="#prop:cert" data-reference-type="ref" data-reference="prop:cert">4</a> says a bounded observer can never certify the absence of higher-order structure. Theorems <a href="#thm:closure" data-reference-type="ref" data-reference="thm:closure">3</a> and <a href="#thm:gapdegree" data-reference-type="ref" data-reference="thm:gapdegree">6</a> are the two directions that remain open to such an observer under a promise: an upper bound on what lies above, and a lower bound on how high the structure must reach.</p>
+<h2 id="sec:realms">Three realms of randomness</h2>
+<p>What a bounded observer can certify depends on one property of the source: how deeply the sign of an effect depends on context (Table <a href="#tab:realms" data-reference-type="ref" data-reference="tab:realms">18</a>).</p>
+<div id="tab:realms">
+<table>
+<caption>Three realms, by the depth of sign dependence.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Realm</th>
+<th style="text-align: left;">Defining property</th>
+<th style="text-align: left;">What an order-bounded observer can certify</th>
+<th style="text-align: left;">Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Coherent</td>
+<td style="text-align: left;">Every effect has one sign in every context; opposing mass is zero</td>
+<td style="text-align: left;">Everything. No structure exists without main effects, and Theorem <a href="#thm:closure" data-reference-type="ref" data-reference="thm:closure">3</a> bounds all higher orders from first-order data</td>
+<td style="text-align: left;">Conjunctions, thresholds, sign-consistent networks</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Frustrated to depth <span class="math inline">\(d\)</span></td>
+<td style="text-align: left;">Signs settle once <span class="math inline">\(d\)</span> context features are fixed</td>
+<td style="text-align: left;">Everything above order <span class="math inline">\(d+1\)</span>, from measurements at order <span class="math inline">\(d+1\)</span>, once the context features are known</td>
+<td style="text-align: left;">Multiplexers, incoherent feed-forward loops, parity on <span class="math inline">\(d+1\)</span> bits</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cryptographic</td>
+<td style="text-align: left;">Sign changes nested to full depth, or keyed</td>
+<td style="text-align: left;">Nothing at a feasible budget</td>
+<td style="text-align: left;">Parity at prevalence <span class="math inline">\(\tfrac12\)</span>, pseudorandom generators, planted backdoors <span class="citation" data-cites="goldwasser2022"></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In the coherent realm, finding nothing at first order is knowledge that nothing is there. That is the precise sense in which “nothing to learn” is itself a result, and it stops being true exactly where sign changes begin.</p>
+<p>Number theory supplies the cleanest candidate for the third realm. The Möbius function is computed from the factorisation of <span class="math inline">\(n\)</span>, so an observer who can factor sees no randomness in it. Chowla’s conjecture says its correlations of every finite order vanish, and Sarnak’s conjecture says it is uncorrelated with every zero-entropy sequence <span class="citation" data-cites="sarnaksurvey lemanczyk"></span>. The Riemann hypothesis is the order-0 statement, that its partial sums cancel like a fair coin’s; a proof written in the Lean proof language was announced in November 2026 and is reported as certified <span class="citation" data-cites="natnews2026"></span>. The other two remain conjectures. Each says that the hidden-structure gap of one short program is total for a named class of observers.</p>
+<h2 id="sec:protocols">Protocols for AI evaluation and safety</h2>
+<p>The laws turn into six measurements that need query access to a model and no fitted interaction terms (Table <a href="#tab:protocols" data-reference-type="ref" data-reference="tab:protocols">19</a>). None has been run on a model in this note.</p>
+<div id="tab:protocols">
+<table>
+<caption>Measurements suggested by Sections <a href="#sec:field" data-reference-type="ref" data-reference="sec:field">13</a> to <a href="#sec:gapdegree" data-reference-type="ref" data-reference="sec:gapdegree">16</a>.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Protocol</th>
+<th style="text-align: left;">What to do</th>
+<th style="text-align: left;">What it returns</th>
+<th style="text-align: left;">Promise it needs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Masking sweep</td>
+<td style="text-align: left;">Keep each input feature with probability <span class="math inline">\(q\)</span>, sweep <span class="math inline">\(q\)</span>, and plot the log-odds of a behaviour against the log-odds of <span class="math inline">\(q\)</span></td>
+<td style="text-align: left;">The slope is the mean order of the behaviour’s dependence on features</td>
+<td style="text-align: left;">Exact for a deterministic unate dependence; masking makes the features independent</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Burden audit</td>
+<td style="text-align: left;">Compare feature counts between inputs that trigger a behaviour and inputs that do not</td>
+<td style="text-align: left;">For a rare behaviour, a gap above <span class="math inline">\(\lfloor(d+1)^2/4\rfloor\)</span> proves an interaction above order <span class="math inline">\(d\)</span>; for a deterministic one, a gap above <span class="math inline">\(d\)</span> does</td>
+<td style="text-align: left;">Unate dependence (Theorems <a href="#thm:burden" data-reference-type="ref" data-reference="thm:burden">1</a> and <a href="#thm:gapdegree" data-reference-type="ref" data-reference="thm:gapdegree">6</a>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Closure audit</td>
+<td style="text-align: left;">Flip each feature in sampled contexts; record its average effect and its opposing mass</td>
+<td style="text-align: left;">An upper bound on all variance above order 1</td>
+<td style="text-align: left;">Bounded effects; useful only when opposing mass is small</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reference-state ablation</td>
+<td style="text-align: left;">Remove one feature at a time from an input known to trigger the behaviour</td>
+<td style="text-align: left;">Every necessary feature, at first order</td>
+<td style="text-align: left;">A known triggering input</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Randomised-population audit</td>
+<td style="text-align: left;">Repeat a greedy low-order audit under randomly drawn masking rates</td>
+<td style="text-align: left;">Parents for every interaction, on average</td>
+<td style="text-align: left;">None (Theorem <a href="#thm:heredity" data-reference-type="ref" data-reference="thm:heredity">4</a>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Coherence by construction</td>
+<td style="text-align: left;">Constrain monitors and safety classifiers to be monotone in harm features</td>
+<td style="text-align: left;">First-order audits become sound upper bounds</td>
+<td style="text-align: left;">Enforced by the architecture</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h5 id="where-ai-can-work.">Where AI can work.</h5>
+<p>A steep dose–response slope marks a conjunctive mechanism, where additive and pairwise models must fail and where a reference state or a designed population is needed. A shallow slope marks a domain that low-order models already saturate.</p>
+<h5 id="why-query-access-matters.">Why query access matters.</h5>
+<p>A model can be queried at any population, so its order field can be measured. A patient cohort is one population, fixed by nature. Closed-loop experiments are valuable because they turn the second situation into the first.</p>
+<h5 id="what-safety-can-and-cannot-get.">What safety can and cannot get.</h5>
+<p>Under a coherence promise, cheap audits bound everything unseen. Without one, no behavioural audit can, since a backdoor can be made undetectable to any efficient observer <span class="citation" data-cites="goldwasser2022"></span>. The sustainable route is to build the promise into the system and to audit the sign-change mass that breaks it.</p>
+<h5 id="limits.">Limits.</h5>
+<p>Features of a trained network are independent only under the masking distribution, and item 5 of Table <a href="#tab:killed" data-reference-type="ref" data-reference="tab:killed">14</a> shows dependence can move the answer either way. The reference-state protocol finds what is necessary for one input, and the number of reference states needed can grow almost linearly with the number of features.</p>
+<h2 id="implications-for-ai-progress-and-ai-evaluation">Implications for AI progress and AI evaluation</h2>
+<p>These are proposed readings of the framework, not results.</p>
+<h5 id="progress-is-observer-growth.">Progress is observer growth.</h5>
+<p>A capability gain is real on a domain to the extent that it lowers <span class="math inline">\(H(O)\)</span> on sealed data from that domain. A self-improvement loop that optimises a visible score lowers <span class="math inline">\(H\)</span> where <span class="math inline">\(G\)</span> was already small. It enlarges the observer only if its gains persist on data the loop could not see.</p>
+<h5 id="where-to-apply-it.">Where to apply it.</h5>
+<p>The framework points to domains with three properties. Failure is currently booked as chance. The generating process is compressible, as with physics or evolution. Stepping stones or measurable hidden variables exist. Proposition <a href="#prop:visible" data-reference-type="ref" data-reference="prop:visible">7</a> then says which datasets are large enough.</p>
+<h5 id="evaluation-is-an-observer-too.">Evaluation is an observer too.</h5>
+<p>A test suite that probes one condition at a time is an order-1 observer of a system’s behaviour. By Proposition <a href="#prop:cert" data-reference-type="ref" data-reference="prop:cert">4</a> it certifies nothing about failures that need several conditions together. Combinatorial testing with covering arrays is the existing tool for raising that order.</p>
+<h5 id="sealed-scoring-keeps-the-evaluator-random-to-the-evaluated.">Sealed scoring keeps the evaluator random to the evaluated.</h5>
+<p>If a system can predict its evaluation, the evaluation is no longer random relative to that system, and its score stops measuring <span class="math inline">\(G\)</span>. Keeping the scoring data unseen restores the asymmetry.</p>
+<h5 id="oversight-needs-compressible-behaviour.">Oversight needs compressible behaviour.</h5>
+<p>A human overseer is a bounded observer. Oversight is meaningful when a description of the system’s behaviour fits inside the overseer’s budget. That is a constraint on <span class="math inline">\(S\)</span>, not on capability.</p>
+<h2 id="sec:critique">Critique: what a referee would say</h2>
+<p>The note is a sound working paper and not yet a publishable one. Its theory is mostly re-derivation, its two empirical sections are the original part, and two claims of its first version did not survive checking (Table <a href="#tab:critique" data-reference-type="ref" data-reference="tab:critique">20</a>). The laws for monotone mechanisms are proved, but they assume independent features.</p>
+<div id="tab:critique">
+<table>
+<caption>Weaknesses found in review and their status.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;">#</th>
+<th style="text-align: left;">Weakness</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">The claim that pairwise terms only pay off above a quarter of the data was an artefact of an unshrunken estimator</td>
+<td style="text-align: left;">Fixed: with shrinkage the gain is positive at every sample size</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">“Conjunctions leak downward” fails for rare features and for noisy outcomes</td>
+<td style="text-align: left;">Fixed: exact formula and a noise check replace it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Joint order and predictive order were mixed, and the spectrum ignored order 1</td>
+<td style="text-align: left;">Fixed: both conventions stated</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">“Conditioning can only simplify” ignored colliders</td>
+<td style="text-align: left;">Fixed: remark added</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Definition <a href="#def:twopart" data-reference-type="ref" data-reference="def:twopart">2</a> gives a sample-dependent <span class="math inline">\(H(O)\)</span></td>
+<td style="text-align: left;">Partly fixed: Definition 2<span class="math inline">\(&#39;\)</span> added; its link to held-out loss is unverified</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">Proposition <a href="#prop:visible" data-reference-type="ref" data-reference="prop:visible">7</a> read as a necessary condition</td>
+<td style="text-align: left;">Fixed: stated for one code, sufficient only</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: left;">The noise floor rested on one assumption and the steps had no errors</td>
+<td style="text-align: left;">Fixed: independent estimate of 0.00216 against 0.00212, and jackknife errors</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: left;">The theory has little novelty: Propositions <a href="#prop:reach" data-reference-type="ref" data-reference="prop:reach">1</a> to <a href="#prop:gap" data-reference-type="ref" data-reference="prop:gap">3</a> restate connected information and information geometry, the conditioning result is elementary, and low-order dominance is long known in quantitative genetics</td>
+<td style="text-align: left;">Partly answered: the order field, Theorems <a href="#thm:burden" data-reference-type="ref" data-reference="thm:burden">1</a> to <a href="#thm:mixture" data-reference-type="ref" data-reference="thm:mixture">5</a> and the gap–degree bound go beyond re-derivation, but most are short corollaries of cited inequalities and their novelty needs an expert check</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: left;">A spectrum can be misread as a statement about mechanism</td>
+<td style="text-align: left;">Reframed: the order field makes dependence on the population the object of study; any “biology is simple” reading stays unsupported</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: left;">The three budgets are never used together, and compute <span class="math inline">\(t\)</span> appears in no result</td>
+<td style="text-align: left;">Open; the population and the number of reference states now enter as a fourth budget, and compute still appears in no result</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td style="text-align: left;">The framework is associational, while drugs are interventions</td>
+<td style="text-align: left;">Partly fixed: Proposition <a href="#prop:taylor" data-reference-type="ref" data-reference="prop:taylor">8</a> makes first-order coefficients average causal effects; a version for dependent features is missing</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td style="text-align: left;">The evidence base is narrow: retina at 10 cells, yeast through a news summary, one screen of selected genes in a balanced design, a contested protein claim</td>
+<td style="text-align: left;">Open; rare features are covered in theory by Proposition <a href="#prop:product" data-reference-type="ref" data-reference="prop:product">9</a> and Theorem <a href="#thm:rarity" data-reference-type="ref" data-reference="thm:rarity">2</a>, and still by no dataset</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td style="text-align: left;">The AI section argues by analogy with no formal object</td>
+<td style="text-align: left;">Partly fixed: six protocols with stated promises replace the analogy; none has been run on a model</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">14</td>
+<td style="text-align: left;">Bits and variance tell different stories: pairwise terms are 4.7% of the variance and 15% of the bits in the screen</td>
+<td style="text-align: left;">Open: always report both</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td style="text-align: left;">Six references are cited from memory, one definition was not read, and the protein reanalysis is unreviewed code</td>
+<td style="text-align: left;">Open; newer references are marked by how they were checked, and the new proofs are unreviewed</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td style="text-align: left;">A badly fitting sigmoid could fake third-order structure and the parent pattern in the protein check</td>
+<td style="text-align: left;">Fixed: flexible-link control run; the result changes in two of ten datasets and one fit failed</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td style="text-align: left;">The laws for monotone mechanisms assume independent features, and Theorems <a href="#thm:burden" data-reference-type="ref" data-reference="thm:burden">1</a> and <a href="#thm:rarity" data-reference-type="ref" data-reference="thm:rarity">2</a> assume a deterministic outcome</td>
+<td style="text-align: left;">Open: dependence can move the non-additive share either way, and soft mechanisms are covered only by Theorems <a href="#thm:closure" data-reference-type="ref" data-reference="thm:closure">3</a> and <a href="#thm:gapdegree" data-reference-type="ref" data-reference="thm:gapdegree">6</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">18</td>
+<td style="text-align: left;">Proposition <a href="#prop:extremes" data-reference-type="ref" data-reference="prop:extremes">10</a> is checked only up to six features</td>
+<td style="text-align: left;">Open: general proofs are not written</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">19</td>
+<td style="text-align: left;">The gap–degree statement was first conjectured as a gap of at most <span class="math inline">\(d\)</span>, on the strength of tests with at most six features</td>
+<td style="text-align: left;">Fixed: it is false from order 3 once there are 78 or more features; Theorem <a href="#thm:gapdegree" data-reference-type="ref" data-reference="thm:gapdegree">6</a> replaces it. Small-system tests cannot stand in for a proof here</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h5 id="strongest-objection.">Strongest objection.</h5>
+<p>Items 8 and 9 together: the central empirical regularity is old, and it does not license claims about mechanism. The defensible contribution is narrower. It is a sealed-data protocol that reports structure in bits per order and separates scale, covariates and sample limits from real interaction.</p>
+<h5 id="what-would-raise-confidence-most.">What would raise confidence most.</h5>
+<p>The sharp constant in the gap–degree bound, a version of the monotone laws for dependent features, the expression data for the same screen, and one dataset with rare features, where the framework predicts that low-order terms should fail.</p>
+<h2 id="sec:open">Open problems</h2>
+<p>The joint observer is defined here but is not yet a theory. Nine questions stand between this note and a paper.</p>
+<ol>
+<li><p><strong>Monotonicity.</strong> Definition 2<span class="math inline">\(&#39;\)</span> is monotone in <span class="math inline">\(k\)</span>, <span class="math inline">\(t\)</span> and <span class="math inline">\(n\)</span> by construction. Still open: its link to held-out log-loss, and how the gap splits across the three axes.</p></li>
+<li><p><strong>Estimation.</strong> Find estimators of <span class="math inline">\(\Delta_k\)</span> with bounded bias for <span class="math inline">\(p\)</span> in the thousands.</p></li>
+<li><p><strong>Leap of real maps.</strong> In ten protein landscapes, 0.4% of detectable third-order terms lack a pairwise parent. A summary of the yeast work reports more than 30% of trigenic interactions not anticipated from pairs. Still open: a link-free test, and populations with rare features.</p></li>
+<li><p><strong>Coordinates.</strong> Sign-changing interactions are rare in ten protein landscapes. Still open: a test that separates scale from interaction without assuming a sigmoid.</p></li>
+<li><p><strong>Value.</strong> Price a bit of <span class="math inline">\(G\)</span> in a given decision, for example in trial success probability or stratum size.</p></li>
+<li><p><strong>Evaluation order.</strong> Define the order of a behavioural test suite and bound the number of tests needed to rule out order-<span class="math inline">\(k\)</span> failures.</p></li>
+<li><p><strong>Sharp gap–degree constant.</strong> Decide whether the case–control gap is at most <span class="math inline">\(\lfloor(d+1)^2/4\rfloor\)</span> at every outcome rate. Theorem <a href="#thm:gapdegree" data-reference-type="ref" data-reference="thm:gapdegree">6</a> carries an extra factor of up to <span class="math inline">\(\tfrac54\)</span>, and count-only mechanisms stay far below it at outcome rates between 5% and 95%.</p></li>
+<li><p><strong>Dependent features.</strong> Restate the burden law and the closure certificate for correlated features. The residual of each feature given the others replaces the feature itself in the covariance identity; what replaces interaction order is not settled.</p></li>
+<li><p><strong>Reference states.</strong> Characterise the smallest number of populations that make every feature of a mechanism first-order visible, and relate it to sensitivity and decision-tree depth.</p></li>
+</ol>
+<h2 id="sec:plan">Research plan for the open problems</h2>
+<p>Problem 1 comes first because it fixes the definition everything else rests on. Problem 2 turns the note into a tool. Problems 5 and 6 belong in a second paper.</p>
+<ol>
+<li><p><strong>Monotonicity.</strong> <em>Thinking:</em> change the definition instead of proving the theorem. Learning curves can rise with more data, so the two-part code is not monotone in <span class="math inline">\(n\)</span>; resolvability is. <em>Done:</em> Definition 2<span class="math inline">\(&#39;\)</span> added. <em>Next:</em> check the distance in which the Barron and Cover bound holds, and prove the log-loss link under bounded likelihood ratios. <em>Kill criterion:</em> a case where held-out loss departs from <span class="math inline">\(R(O)\)</span> by more than a constant factor.</p></li>
+<li><p><strong>Estimation.</strong> <em>Thinking:</em> use tree depth as the order budget, since boosted trees of depth <span class="math inline">\(k\)</span> express interactions of order at most <span class="math inline">\(k\)</span>. <em>Done:</em> not started. <em>Next:</em> validate a depth ladder against exact spectra on the toy systems, then run it on expression data. <em>Kill criterion:</em> depth ladder and exact ladder disagree where both can be computed.</p></li>
+<li><p><strong>Leap.</strong> <em>Thinking:</em> leap belongs to the function and the population together. Averaged coding shows footprints that a reference coding hides, and rare features shrink them. <em>Done:</em> the protein check, 0.4% orphan third-order terms against a 14.5% base rate. <em>Next:</em> repeat with a flexible link and test raw trigenic yeast data. <em>Kill criterion:</em> orphan rate near the base rate once the link is flexible.</p></li>
+<li><p><strong>Coordinates.</strong> <em>Thinking:</em> only rank-changing interactions are real under every scale. <em>Done:</em> the protein check, sign changes in at most 4.6% of testable pairs and a scale share between 4% and 97%. <em>Next:</em> a flexible monotone link and a test for qualitative interaction per pair <span class="citation" data-cites="gail1985"></span>. <em>Kill criterion:</em> third-order gain survives a flexible link.</p></li>
+<li><p><strong>Value.</strong> <em>Thinking:</em> take one decision, not a general theory. Kelly’s doubling rate is the ceiling for a bit of side information <span class="citation" data-cites="kelly1956"></span>. <em>Done:</em> not started. <em>Next:</em> work one enrichment design where stratum size trades against effect size. <em>Kill criterion:</em> the value of a bit varies by orders of magnitude across realistic designs.</p></li>
+<li><p><strong>Evaluation order.</strong> <em>Thinking:</em> measure before theorising. Software testing counts the conditions that must co-occur to trigger a failure: most failures need one or two, and all or nearly all need at most six <span class="citation" data-cites="nist kuhn2004"></span>. <em>Done:</em> not started. <em>Next:</em> ablate known AI failures to their minimal condition sets and plot the spectrum. <em>Kill criterion:</em> failures have no stable minimal set.</p></li>
+</ol>
+<p>Two habits apply to all six. Write the kill criterion before running the test. Report the interaction between budgets instead of removing it; Figure <a href="#fig:scaling" data-reference-type="ref" data-reference="fig:scaling">3</a> is one, since the value of order 2 depends on <span class="math inline">\(n\)</span>.</p>
+<p>Three housekeeping items remain: verify the six references cited from memory and read the formal definition of epiplexity; run the ladder on the single-cell expression data of the same screen; and find one dataset with rare features, where \(\eqref{eq:conj}\) predicts that first-order terms fail.</p>
+<h2 class="unnumbered" id="how-the-references-were-checked">How the references were checked</h2>
+<p>Entries marked [o] were opened while writing. Entries marked [s] were found in search results and not opened. Entries marked [m] are cited from memory and should be checked before reuse. The toy spectra, the threshold table and all numbers of Sections <a href="#sec:measured" data-reference-type="ref" data-reference="sec:measured">11</a> and <a href="#sec:protein" data-reference-type="ref" data-reference="sec:protein">12</a> were computed for this note, as were all checks in Tables <a href="#tab:checks" data-reference-type="ref" data-reference="tab:checks">13</a> and <a href="#tab:killed" data-reference-type="ref" data-reference="tab:killed">14</a> and the tests of Section <a href="#sec:gapdegree" data-reference-type="ref" data-reference="sec:gapdegree">16</a>.</p>
+<div class="thebibliography">
+<p><span>99</span></p>
+<p>[s] E. Abbe, E. Boix-Adserà, T. Misiakiewicz. The merged-staircase property: a necessary and nearly sufficient condition for SGD learning of sparse functions on two-layer neural networks. <em>COLT 2022</em>, PMLR 178:4782–4887. <a href="https://proceedings.mlr.press/v178/abbe22a.html" class="uri">https://proceedings.mlr.press/v178/abbe22a.html</a></p>
+<p>[o] E. Abbe, E. Boix-Adserà, T. Misiakiewicz. SGD learning on neural networks: leap complexity and saddle-to-saddle dynamics. <em>COLT 2023</em>, PMLR 195. arXiv:2302.11055.</p>
+<p>[o] C. Ahlmann-Eltze, W. Huber, S. Anders. Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines. <em>Nat. Methods</em> 22(8):1657–1661, 2025. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12328236/" class="uri">https://pmc.ncbi.nlm.nih.gov/articles/PMC12328236/</a></p>
+<p>[o] A. Alwani, E. Y. Wang. Virtual cell models inflate perturbation effect sizes and undermine causal gene regulatory network recovery. <em>ICML 2026</em>. <a href="https://icml.cc/virtual/2026/72094" class="uri">https://icml.cc/virtual/2026/72094</a></p>
+<p>[m] S. Amari. Information geometry on hierarchy of probability distributions. <em>IEEE Trans. Inf. Theory</em> 47(5):1701–1711, 2001.</p>
+<p>[o] B. Barak, B. L. Edelman, S. Goel, S. Kakade, E. Malach, C. Zhang. Hidden progress in deep learning: SGD learns parities near the computational limit. arXiv:2207.08799, 2022.</p>
+<p>[o] A. R. Barron, T. M. Cover. Minimum complexity density estimation. <em>IEEE Trans. Inf. Theory</em> 37(4):1034–1054, 1991. Only the published correction, which states the index of resolvability, was opened: <a href="https://isl.stanford.edu/~cover/papers/transIT/1738barr.pdf" class="uri">https://isl.stanford.edu/~cover/papers/transIT/1738barr.pdf</a></p>
+<p>[m] J. Bien, J. Taylor, R. Tibshirani. A lasso for hierarchical interactions. <em>Ann. Stat.</em> 41(3):1111–1141, 2013.</p>
+<p>[o] E. Caprioglio, P. A. M. Mediano, L. Berthouze. Synergistic motifs in Gaussian systems. <em>Phys. Rev. Lett.</em> 136, 127401, 2026. arXiv:2505.24686.</p>
+<p>[m] G. J. Chaitin. Information-theoretic limitations of formal systems. <em>J. ACM</em> 21(3):403–424, 1974.</p>
+<p>[m] I. Csiszár. <span class="math inline">\(I\)</span>-divergence geometry of probability distributions and minimization problems. <em>Ann. Probab.</em> 3(1):146–158, 1975.</p>
+<p>[o] M. Finzi, S. Qiu, Y. Jiang, P. Izmailov, J. Z. Kolter, A. G. Wilson. From entropy to epiplexity: rethinking information for computationally bounded intelligence. arXiv:2601.03220, 2026. Only the abstract and introduction were read; the formal definition was not.</p>
+<p>[s] M. Gail, R. Simon. Testing for qualitative interactions between treatment effects and patient subsets. <em>Biometrics</em> 41(2):361–372, 1985.</p>
+<p>[m] J. Håstad, R. Impagliazzo, L. A. Levin, M. Luby. A pseudorandom generator from any one-way function. <em>SIAM J. Comput.</em> 28(4):1364–1396, 1999.</p>
+<p>[o] W. G. Hill, M. E. Goddard, P. M. Visscher. Data and theory point to mainly additive genetic variance for complex traits. <em>PLoS Genet.</em> 4(2):e1000008, 2008.</p>
+<p>[o] W. Huang, T. F. C. Mackay. The genetic architecture of quantitative traits cannot be inferred from variance component analysis. <em>PLoS Genet.</em> 12(11):e1006421, 2016.</p>
+<p>[m] J. L. Kelly. A new interpretation of information rate. <em>Bell Syst. Tech. J.</em> 35(4):917–926, 1956.</p>
+<p>[s] D. R. Kuhn, D. R. Wallace, A. M. Gallo. Software fault interactions and implications for software testing. <em>IEEE Trans. Softw. Eng.</em> 30(6):418–421, 2004.</p>
+<p>[m] J. A. Nelder. A reformulation of linear models. <em>J. R. Stat. Soc. A</em> 140(1):48–76, 1977.</p>
+<p>[o] NIST. Interactions involved in software failures. Combinatorial Methods for Trust and Assurance. <a href="https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software/combinatorial-methods-in-testing/interactions-involved-in-software-failures" class="uri">https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software/combinatorial-methods-in-testing/interactions-involved-in-software-failures</a></p>
+<p>[o] T. M. Norman, M. A. Horlbeck, J. M. Replogle, A. Y. Ge, A. Xu, M. Jost, L. A. Gilbert, J. S. Weissman. Exploring genetic interaction manifolds constructed from rich single-cell phenotypes. <em>Science</em>, 2019. Data: <a href="https://github.com/thomasmaxwellnorman/Perturbseq_GI" class="uri">https://github.com/thomasmaxwellnorman/Perturbseq_GI</a>, files <code>final_emaps/filter15/CRISPRa_K562_replicate1_phenotypeMatrix.txt</code> and <code>replicate2</code>.</p>
+<p>[o] Y. Park, B. P. H. Metzger, J. W. Thornton. The simplicity of protein sequence-function relationships. <em>Nat. Commun.</em> 15:7953, 2024. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11390738" class="uri">https://pmc.ncbi.nlm.nih.gov/articles/PMC11390738</a></p>
+<p>[o] Y. Park, B. P. H. Metzger, J. W. Thornton. Data archive of <span class="citation" data-cites="park2024"></span>: <a href="https://github.com/JoeThorntonLab/RFA" class="uri">https://github.com/JoeThorntonLab/RFA</a>, file <code>Paper.tar.gz</code>, folder <code>Paper/data</code>.</p>
+<p>[o] Y. Park, B. P. H. Metzger, J. W. Thornton. On the analysis of protein genetic architecture: response to “Protein sequence landscapes are not so simple”. bioRxiv 2024.09.17.613512, 2024.</p>
+<p>[o] Y. Roudi, S. Nirenberg, P. E. Latham. Pairwise maximum entropy models for studying large biological systems: when they can work and when they can’t. <em>PLoS Comput. Biol.</em> 5(5):e1000380, 2009.</p>
+<p>[o] N. Rusk. Higher-order genetic interactions. <em>Nat. Methods</em> 15, 481, 2018. Summarises E. Kuzmin et al., <em>Science</em> 360, eaao1729, 2018.</p>
+<p>[o] E. Schneidman, S. Still, M. J. Berry II, W. Bialek. Network information and connected correlations. <em>Phys. Rev. Lett.</em> 91, 238701, 2003. arXiv:physics/0307072.</p>
+<p>[o] E. Schneidman, M. J. Berry II, R. Segev, W. Bialek. Weak pairwise correlations imply strongly correlated network states in a neural population. <em>Nature</em> 440:1007–1012, 2006.</p>
+<p>[o] G. S. Shieh. Harnessing synthetic lethal interactions for personalized medicine. <em>J. Pers. Med.</em> 12:98, 2022.</p>
+<p>[m] G. Szegő. <em>Orthogonal Polynomials</em>. American Mathematical Society, 1939. The Lukács representation and the kernel values used in Lemma <a href="#lem:endpoint" data-reference-type="ref" data-reference="lem:endpoint">1</a>; the constants were recomputed here in two ways.</p>
+<p>[s] N. Vereshchagin, A. Shen. Algorithmic statistics: forty years later. arXiv:1607.08077.</p>
+<p>[s] N. Vereshchagin, P. Vitányi. Kolmogorov’s structure functions and model selection. <em>IEEE Trans. Inf. Theory</em> 50(12):3265–3290, 2004.</p>
+<p>[s] P. Vitányi. Meaningful information. <em>IEEE Trans. Inf. Theory</em> 52(10), 2006.</p>
+<p>[s] D. Ellis, N. Keller, N. Lifshitz. On a biased edge isoperimetric inequality for the discrete cube. <em>J. Combin. Theory Ser. A</em> 163:118–162, 2019. arXiv:1702.01675.</p>
+<p>[s] S. Goldwasser, M. P. Kim, V. Vaikuntanathan, O. Zamir. Planting undetectable backdoors in machine learning models. <em>FOCS</em> 2022. arXiv:2204.06974.</p>
+<p>[s] J. Kahn, G. Kalai. Thresholds and expectation thresholds. arXiv:math/0603218, 2006.</p>
+<p>[o] A. T. Kalai, A. Samorodnitsky, S.-H. Teng. Learning and smoothed analysis. <em>FOCS</em> 2009. Lemma 3 of the long version.</p>
+<p>[s] M. Lemańczyk. Furstenberg disjointness, Ratner properties, and Sarnak’s conjecture. <em>Proc. Int. Cong. Math.</em> 2022.</p>
+<p>[s] Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis. <em>Nature</em> news, November 2026, doi:10.1038/d41586-026-03812-7. The page did not open; cited from its search listing.</p>
+<p>[m] R. O’Donnell. <em>Analysis of Boolean Functions</em>. Cambridge University Press, 2014. Total influence and biased Fourier analysis; also the equivalence of the Riemann hypothesis with square-root cancellation of the Möbius partial sums is cited from memory.</p>
+<p>[s] G. Owen. Multilinear extensions of games. <em>Management Science</em> 18(5):64–79, 1972. As stated in arXiv:2611.21504.</p>
+<p>[s] S. Ferenczi, J. Kułaga-Przymus, M. Lemańczyk. Sarnak’s conjecture: what’s new. arXiv:1710.04039, 2018.</p>
+<p>[s] E. D. Sontag. Monotone and near-monotone biochemical networks. <em>Syst. Synth. Biol.</em> 1(2):59–87, 2007.</p>
+</div>
+<aside id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Working draft for comments, prepared with Claude. Proofs are sketches. The status of every result is given in Table (see the PDF), and the way each reference was checked is marked in the bibliography.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+</article>
+<nav class="pager">
+<span><a href="six-tests.html">← Six tests</a></span>
+<span><a href="downloads.html">Downloads →</a></span>
+</nav>
+</main>
+<footer>Working papers by Suyash Mishra, prepared with Claude in December 2026. Not peer reviewed: see the limits stated on each page.</footer>
+</body>
+</html>
